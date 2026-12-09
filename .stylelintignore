@@ -1,1 +1,3 @@
 storybook-static/
+# Copies of CSS from other projects, kept for reference; not imported
+src/reference/

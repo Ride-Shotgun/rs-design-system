@@ -1,0 +1,62 @@
+/*
+ * Native <select>, used alongside .form-field, which supplies the border,
+ * type and states. The wrapper draws the chevron, because a <select>
+ * can't have pseudo-elements and an SVG background can't take its colour
+ * from a token.
+ *
+ * Pair it with a .form-label whose for matches the select's id.
+ */
+
+.select {
+  position: relative;
+
+  display: block;
+}
+
+/* Chevron: the SVG is only a mask shape, its colour comes from the token */
+
+.select::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: var(--rs-space-xs);
+  translate: 0 -50%;
+
+  width: 1.25rem;
+  height: 1.25rem;
+
+  background-color: var(--rs-form-select-icon-color);
+
+  pointer-events: none;
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,15.4l-6-6L7.4,8L12,12.6L16.6,8L18,9.4l-6,6Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Right padding keeps long option text clear of the chevron */
+
+.select__input {
+  height: 2rem;
+  padding: 0 var(--rs-space-xl) 0 var(--rs-space-sm);
+
+  line-height: 2rem;
+
+  cursor: pointer;
+  appearance: none;
+}
+
+/*
+ * Customisable select where supported: the open list can be styled too.
+ * The browser's own icon is hidden because the wrapper draws one.
+ */
+
+@supports (appearance: base-select) {
+  .select__input,
+  .select__input::picker(select) {
+    appearance: base-select;
+  }
+
+  .select__input::picker-icon {
+    display: none;
+  }
+}

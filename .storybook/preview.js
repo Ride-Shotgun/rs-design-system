@@ -64,6 +64,7 @@ const preview = {
           // components use tokens, patterns arrange components,
           // layouts give patterns and components a place on the page
           "Components",
+          ["Actions", "Forms"],
           "Patterns",
           "Layouts",
           "*",

@@ -1,0 +1,18 @@
+/*
+ * Help text for a field, placed directly after the control. Link it to
+ * the control with aria-describedby so screen readers read it with the
+ * field.
+ *
+ * Like .form-label, it owns the space between itself and the control.
+ *
+ * Provisional design: see TODO.md.
+ */
+
+.form-hint {
+  display: block;
+  margin-top: var(--rs-form-message-margin-top);
+
+  font-size: var(--rs-font-size-xs);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-form-hint-color);
+}

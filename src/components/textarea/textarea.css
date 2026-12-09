@@ -1,0 +1,18 @@
+/*
+ * Multi-line text field, used alongside .form-field, which supplies the
+ * border, type and states. This class adds what several lines need:
+ * padding on all sides, body line height, a minimum height, and
+ * vertical-only resizing so it can't be dragged wider than its container.
+ *
+ * Pair it with a .form-label whose for matches the textarea's id.
+ */
+
+.textarea {
+  display: block;
+  min-height: 15rem;
+  padding: var(--rs-space-sm);
+
+  line-height: var(--rs-line-height-body);
+
+  resize: vertical;
+}

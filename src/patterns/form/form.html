@@ -1,0 +1,137 @@
+<form class="form">
+  <div>
+    <label class="form-label form-label--required" for="project-name">
+      Project name
+    </label>
+    <input
+      class="form-field text-input form-field--error"
+      type="text"
+      id="project-name"
+      name="project-name"
+      required
+      aria-describedby="project-name-hint project-name-error"
+      aria-invalid="true"
+    />
+    <p class="form-hint" id="project-name-hint">
+      Shown on the dashboard and in reports.
+    </p>
+    <p class="form-error" id="project-name-error">Enter a project name.</p>
+  </div>
+
+  <div>
+    <label class="form-label form-label--required" for="category">
+      Category
+    </label>
+    <div class="select">
+      <select
+        class="form-field select__input form-field--error"
+        id="category"
+        name="category"
+        required
+        aria-describedby="category-error"
+        aria-invalid="true"
+      >
+        <option value="">Choose a category</option>
+        <option value="internal">Internal</option>
+        <option value="client">Client</option>
+        <option value="research">Research</option>
+      </select>
+    </div>
+    <p class="form-error" id="category-error">Choose a category.</p>
+  </div>
+
+  <div>
+    <label class="form-label" for="budget">Budget (£)</label>
+    <input
+      class="form-field text-input"
+      type="number"
+      id="budget"
+      name="budget"
+      min="0"
+      placeholder="0"
+    />
+  </div>
+
+  <div>
+    <label class="form-label" for="description">Description</label>
+    <textarea
+      class="form-field textarea"
+      id="description"
+      name="description"
+      aria-describedby="description-hint"
+    ></textarea>
+    <p class="form-hint" id="description-hint">
+      What the project is for and who it involves.
+    </p>
+  </div>
+
+  <fieldset class="radio-group radio-group--horizontal">
+    <legend class="form-label">Priority</legend>
+    <div class="radio-group__options">
+      <label class="radio">
+        <input class="radio__input" type="radio" name="priority" value="low" />
+        <span class="radio__label">Low</span>
+      </label>
+      <label class="radio">
+        <input
+          class="radio__input"
+          type="radio"
+          name="priority"
+          value="medium"
+          checked
+        />
+        <span class="radio__label">Medium</span>
+      </label>
+      <label class="radio">
+        <input class="radio__input" type="radio" name="priority" value="high" />
+        <span class="radio__label">High</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <fieldset class="checkbox-group checkbox-group--vertical">
+    <legend class="form-label">Notify me about</legend>
+    <div class="checkbox-group__options">
+      <label class="checkbox">
+        <input
+          class="checkbox__input"
+          type="checkbox"
+          name="notify"
+          value="comments"
+          checked
+        />
+        <span class="checkbox__label">New comments</span>
+      </label>
+      <label class="checkbox">
+        <input
+          class="checkbox__input"
+          type="checkbox"
+          name="notify"
+          value="status"
+        />
+        <span class="checkbox__label">Status changes</span>
+      </label>
+      <label class="checkbox">
+        <input
+          class="checkbox__input"
+          type="checkbox"
+          name="notify"
+          value="deadlines"
+        />
+        <span class="checkbox__label">Upcoming deadlines</span>
+      </label>
+    </div>
+  </fieldset>
+
+  <label class="checkbox">
+    <input class="checkbox__input" type="checkbox" name="private" />
+    <span class="checkbox__label">Only visible to project members</span>
+  </label>
+
+  <div class="btn-group">
+    <button class="btn btn--sm btn--primary" type="submit">
+      Create project
+    </button>
+    <button class="btn btn--sm btn--primary-stroke" type="reset">Cancel</button>
+  </div>
+</form>

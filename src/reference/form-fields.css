@@ -1,0 +1,106 @@
+label {
+  display: block;
+
+  font-weight: var(--font-weight-bold);
+  color: var(--rs-default-title-color);
+}
+
+label.required:after {
+  content: "*";
+
+  margin-left: 2px;
+
+  font-size: 75%;
+  color: red;
+  vertical-align: top;
+}
+
+input[type="text"],
+input[type="number"],
+select {
+  width: 100%;
+  height: 2rem;
+
+  border: var(--form-field-border-width) solid var(--form-field-border-color);
+
+  border-radius: var(--border-radius-sm);
+
+  font-size: var(--font-size-sm);
+  font-weight: var(--font-weight-bold);
+  line-height: 2rem;
+
+  color: var(--form-field-text-color);
+
+  &:hover {
+    border-color: var(--form-field-border-hover-color);
+  }
+
+  &:focus {
+    border-color: var(--form-field-border-focus-color);
+    outline: none;
+
+    color: var(--form-field-text-color);
+  }
+
+  &::placeholder {
+    color: var(--rs-color-grey-500);
+  }
+}
+
+input[type="text"],
+input[type="number"] {
+  padding: 0 var(--spacing-sm);
+
+  background: none;
+
+  &:focus {
+    background: none;
+  }
+}
+
+select {
+  padding: 0 0 0 var(--spacing-sm);
+
+  background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="hsl(1, 100%, 69%)"><path d="M12,15.4l-6-6L7.4,8L12,12.6L16.6,8L18,9.4l-6,6Z"/></svg>');
+  background-position: right 0.25rem center;
+  background-size: 1.25rem;
+
+  background-repeat: no-repeat;
+
+  appearance: none;
+
+  &:hover {
+    cursor: pointer;
+  }
+
+  &:focus {
+    background-color: transparent;
+  }
+}
+
+.checkbox {
+  display: flex;
+  align-items: start;
+  gap: var(--spacing-sm);
+
+  input {
+    flex-shrink: 0;
+  }
+
+  span {
+    flex: 1;
+
+    line-height: var(--line-height-default);
+  }
+}
+
+@supports (appearance: base-select) {
+  select,
+  ::picker(select) {
+    appearance: base-select;
+  }
+
+  select::picker-icon {
+    display: none;
+  }
+}

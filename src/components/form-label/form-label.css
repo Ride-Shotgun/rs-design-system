@@ -1,0 +1,29 @@
+/*
+ * Text style for anything that names a form control or group: <label>
+ * for a single field, <legend> for a fieldset. Keep the element that's
+ * semantically correct and add this class to it.
+ *
+ * It owns the space below it, so every field's label sits the same
+ * distance from its control.
+ */
+
+.form-label {
+  display: block;
+  margin-bottom: var(--rs-form-label-margin-bottom);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-bold);
+  color: var(--rs-form-field-text-color);
+}
+
+/* Visual marker only: also put the required attribute on the control */
+
+.form-label--required::after {
+  content: "*";
+
+  margin-left: var(--rs-space-xs);
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-form-label-required-color);
+  vertical-align: top;
+}

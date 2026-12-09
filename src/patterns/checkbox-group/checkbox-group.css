@@ -1,0 +1,26 @@
+/*
+ * Pattern: arranges .checkbox components. Owns layout only; the
+ * checkboxes inside keep their own component styles.
+ *
+ * A fieldset + legend names the group for screen readers. Layout goes on
+ * the inner __options element, because a fieldset doesn't reliably act
+ * as a flex container across browsers.
+ *
+ * The legend uses the .form-label component, which also sets the space
+ * between it and the options.
+ */
+
+.checkbox-group__options {
+  display: flex;
+}
+
+.checkbox-group--horizontal .checkbox-group__options {
+  flex-wrap: wrap;
+  gap: var(--rs-form-group-gap-horizontal);
+}
+
+.checkbox-group--vertical .checkbox-group__options {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--rs-form-group-gap-vertical);
+}

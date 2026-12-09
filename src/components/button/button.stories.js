@@ -4,22 +4,29 @@
 // result for copying.
 import button from "./button.html?raw"
 
-const render = ({ variant, appearance, size, icon }) => {
+const render = ({ variant, appearance, size, icon, iconPosition }) => {
   const template = document.createElement("template")
   template.innerHTML = button.trim()
   const el = template.content.firstElementChild
+  const svg = el.querySelector("svg")
 
   // Filled is the base variant class; stroked appends "-stroke"
   const suffix = appearance === "stroke" ? "-stroke" : ""
   el.classList.replace("btn--primary", `btn--${variant}${suffix}`)
   el.classList.replace("btn--lg", `btn--${size}`)
-  if (!icon) el.querySelector("svg")?.remove()
+
+  if (!icon) {
+    svg?.remove()
+  } else if (iconPosition === "end") {
+    // append() moves an existing node, so the icon goes after the label
+    el.append(svg)
+  }
 
   return el.outerHTML
 }
 
 export default {
-  title: "Components/Button",
+  title: "Components/Actions/Button",
   tags: ["autodocs"],
   render,
   argTypes: {
@@ -45,12 +52,21 @@ export default {
       options: ["lg", "sm"],
     },
     icon: { control: "boolean" },
+    iconPosition: {
+      control: {
+        type: "inline-radio",
+        labels: { start: "Start", end: "End" },
+      },
+      options: ["start", "end"],
+      if: { arg: "icon" }, // only shown when icon is on
+    },
   },
   args: {
     variant: "primary",
     appearance: "filled",
     size: "lg",
     icon: true,
+    iconPosition: "start",
   },
 }
 

@@ -87,6 +87,20 @@
       "$value": "{color.interactive.primary}"
     }
   },
+  "combobox": {
+    "popup-bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
+    "option-bg-hover": {
+      "$type": "color",
+      "$value": "{color.surface.hover}"
+    },
+    "option-check-color": {
+      "$type": "color",
+      "$value": "{color.interactive.primary}"
+    }
+  },
   "copy": {
     "flow-space": {
       "$type": "dimension",
@@ -129,6 +143,38 @@
     "field-text-color": {
       "$type": "color",
       "$value": "{color.text.strong}"
+    },
+    "label-margin-bottom": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "label-required-color": {
+      "$type": "color",
+      "$value": "{color.status.danger-text}"
+    },
+    "select-icon-color": {
+      "$type": "color",
+      "$value": "{color.interactive.accent}"
+    },
+    "group-gap-horizontal": {
+      "$type": "dimension",
+      "$value": "{space.md}"
+    },
+    "group-gap-vertical": {
+      "$type": "dimension",
+      "$value": "{space.sm}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "message-margin-top": {
+      "$type": "dimension",
+      "$value": "{space.xs}"
+    },
+    "hint-color": {
+      "$type": "color",
+      "$value": "{color.text.default}"
     },
     "error-bg": {
       "$type": "color",

@@ -1,0 +1,15 @@
+/*
+ * Pattern: stacks a form's fields, groups and actions with an even gap.
+ * Owns layout only; everything inside keeps its own component styles.
+ *
+ * Each field is a plain <div> holding its label, control, hint and error;
+ * those parts already own the space between them.
+ *
+ * Provisional gap: see TODO.md.
+ */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rs-form-gap);
+}

@@ -1,0 +1,25 @@
+/*
+ * Validation message for a field, placed directly after the control (and
+ * after any .form-hint). Link it to the control with aria-describedby,
+ * and give the control .form-field--error and aria-invalid="true".
+ *
+ * Like .form-label, it owns the space between itself and the control.
+ * Sized to its text rather than the field's width.
+ *
+ * Provisional design: see TODO.md.
+ */
+
+.form-error {
+  display: block;
+  width: fit-content;
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+  margin-top: var(--rs-form-message-margin-top);
+
+  background-color: var(--rs-form-error-bg);
+  border-radius: var(--rs-radius-xs);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-bold);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-form-error-text);
+}

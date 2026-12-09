@@ -1,7 +1,8 @@
 .btn {
   display: inline-flex;
   align-items: center;
-  gap: var(--rs-space-xs);
+  gap: var(--rs-space-sm);
+  padding: 0 var(--rs-space-sm);
 
   font-weight: var(--rs-font-weight-semibold);
   text-decoration: none;
@@ -16,8 +17,6 @@
 }
 
 .btn--sm {
-  padding: 0 var(--rs-space-sm);
-
   font-size: var(--rs-font-size-sm);
   line-height: 2rem;
 }
@@ -36,8 +35,6 @@
 }
 
 .btn--lg {
-  padding: 0 var(--rs-space-md);
-
   font-size: var(--rs-font-size-md);
   line-height: 2.5rem;
 }

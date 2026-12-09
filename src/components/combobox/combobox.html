@@ -1,0 +1,87 @@
+<div class="combobox">
+  <input
+    class="form-field text-input combobox__input"
+    type="text"
+    id="combobox"
+    placeholder="Type to find a client…"
+    autocomplete="off"
+    role="combobox"
+    aria-autocomplete="list"
+    aria-controls="combobox-listbox"
+    aria-expanded="false"
+  />
+  <input class="combobox__value" type="hidden" name="client" />
+  <div class="combobox__popup" hidden>
+    <ul
+      class="combobox__listbox"
+      id="combobox-listbox"
+      role="listbox"
+      aria-label="Clients"
+    >
+      <li
+        class="combobox__option"
+        id="combobox-option-1"
+        role="option"
+        aria-selected="false"
+        data-value="legacy-production"
+      >
+        00_Legacy production projects
+      </li>
+      <li
+        class="combobox__option"
+        id="combobox-option-2"
+        role="option"
+        aria-selected="true"
+        data-value="ride-shotgun-internal"
+      >
+        00_Ride Shotgun internal
+      </li>
+      <li
+        class="combobox__option"
+        id="combobox-option-3"
+        role="option"
+        aria-selected="false"
+        data-value="tech-pipeline"
+      >
+        00_Tech pipeline
+      </li>
+      <li
+        class="combobox__option"
+        id="combobox-option-4"
+        role="option"
+        aria-selected="false"
+        data-value="templates"
+      >
+        00_Templates
+      </li>
+      <li
+        class="combobox__option"
+        id="combobox-option-5"
+        role="option"
+        aria-selected="false"
+        data-value="34-st-john"
+      >
+        34 St John
+      </li>
+      <li
+        class="combobox__option"
+        id="combobox-option-6"
+        role="option"
+        aria-selected="false"
+        data-value="accora"
+      >
+        Accora
+      </li>
+      <li
+        class="combobox__option"
+        id="combobox-option-7"
+        role="option"
+        aria-selected="false"
+        data-value="akzonobel"
+      >
+        AkzoNobel
+      </li>
+    </ul>
+    <p class="combobox__empty" role="status" hidden>No clients found</p>
+  </div>
+</div>

@@ -1,0 +1,81 @@
+/*
+ * Native checkbox with appearance: none, so it keeps keyboard, form and
+ * screen reader behaviour. The label wraps the input, so clicking the
+ * text toggles it without needing an id/for pair.
+ */
+
+.checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-form-field-text-color);
+
+  cursor: pointer;
+}
+
+.checkbox__input {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 1rem;
+  height: 1rem;
+  margin: 0;
+
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-form-field-border-width) solid
+    var(--rs-form-field-border-color);
+  border-radius: var(--rs-radius-xs);
+
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Tick: the SVG is only a mask shape, its colour comes from the token */
+
+.checkbox__input::before {
+  content: "";
+
+  width: 75%;
+  height: 75%;
+
+  background-color: var(--rs-color-text-inverse);
+
+  visibility: hidden;
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.checkbox__input:hover {
+  border-color: var(--rs-form-field-border-color-hover);
+}
+
+/* Before the checked rules: once ticked, the filled box replaces the
+   error border */
+
+.checkbox--error .checkbox__input {
+  border-color: var(--rs-form-field-border-color-error);
+}
+
+.checkbox__input:focus-visible {
+  outline: var(--rs-border-width-md) solid
+    var(--rs-form-field-border-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.checkbox__input:checked {
+  background-color: var(--rs-color-interactive-primary);
+  border-color: var(--rs-color-interactive-primary);
+}
+
+.checkbox__input:checked:hover {
+  background-color: var(--rs-color-interactive-primary-hover);
+  border-color: var(--rs-color-interactive-primary-hover);
+}
+
+.checkbox__input:checked::before {
+  visibility: visible;
+}

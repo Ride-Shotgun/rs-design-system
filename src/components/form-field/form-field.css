@@ -1,0 +1,45 @@
+/*
+ * Base for every text-entry control: border, type and the hover, error
+ * and focus states. Use it alongside the control's own class, which adds
+ * only what's different (height, padding, line height):
+ *
+ *   <input class="form-field text-input">
+ *   <textarea class="form-field textarea">
+ *   <select class="form-field select__input">
+ *
+ * Mark an invalid field with .form-field--error plus aria-invalid="true".
+ */
+
+.form-field {
+  width: 100%;
+
+  background-color: transparent;
+  border: var(--rs-form-field-border-width) solid
+    var(--rs-form-field-border-color);
+  border-radius: var(--rs-radius-sm);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-bold);
+  color: var(--rs-form-field-text-color);
+}
+
+.form-field::placeholder {
+  color: var(--rs-form-field-placeholder-color);
+}
+
+.form-field:hover {
+  border-color: var(--rs-form-field-border-color-hover);
+}
+
+.form-field--error,
+.form-field--error:hover {
+  border-color: var(--rs-form-field-border-color-error);
+}
+
+/* After the error rules: focus wins while the field is being edited */
+
+.form-field:focus-visible {
+  border-color: var(--rs-form-field-border-color-focus);
+  outline: var(--rs-form-field-border-width) solid
+    var(--rs-form-field-border-color-focus);
+}

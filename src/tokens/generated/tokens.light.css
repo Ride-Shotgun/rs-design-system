@@ -114,6 +114,11 @@
   --rs-copy-flow-space: var(--rs-space-md);
   --rs-form-field-border-width: var(--rs-border-width-sm);
   --rs-form-field-border-color-error: var(--rs-color-red-700);
+  --rs-form-label-margin-bottom: var(--rs-space-sm);
+  --rs-form-group-gap-horizontal: var(--rs-space-md);
+  --rs-form-group-gap-vertical: var(--rs-space-sm);
+  --rs-form-gap: var(--rs-space-lg);
+  --rs-form-message-margin-top: var(--rs-space-xs);
   --rs-form-error-bg: var(--rs-color-red-700);
   --rs-login-bg: var(--rs-color-blue-500);
   --rs-modal-backdrop-bg: var(--rs-color-black-a50);
@@ -140,6 +145,9 @@
   );
   --rs-btn-secondary-stroke-bg-hover: var(--rs-color-surface-primary-subtle);
   --rs-btn-secondary-stroke-text: var(--rs-color-interactive-primary);
+  --rs-combobox-popup-bg: var(--rs-color-surface-raised);
+  --rs-combobox-option-bg-hover: var(--rs-color-surface-hover);
+  --rs-combobox-option-check-color: var(--rs-color-interactive-primary);
   --rs-copy-link-color: var(--rs-color-text-strong);
   --rs-copy-link-color-hover: var(--rs-color-interactive-accent);
   --rs-form-field-border-color: var(--rs-color-border-default);
@@ -147,6 +155,9 @@
   --rs-form-field-border-color-focus: var(--rs-color-focus);
   --rs-form-field-placeholder-color: var(--rs-color-text-subtle);
   --rs-form-field-text-color: var(--rs-color-text-strong);
+  --rs-form-label-required-color: var(--rs-color-status-danger-text);
+  --rs-form-select-icon-color: var(--rs-color-interactive-accent);
+  --rs-form-hint-color: var(--rs-color-text-default);
   --rs-form-error-text: var(--rs-color-text-inverse);
   --rs-nav-link-color: var(--rs-color-text-default);
   --rs-nav-link-color-hover: var(--rs-color-text-strong);

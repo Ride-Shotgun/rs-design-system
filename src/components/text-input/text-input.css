@@ -1,0 +1,14 @@
+/*
+ * Single-line text field: use on <input> types text, number, email,
+ * search, tel, url and password, alongside .form-field, which supplies
+ * the border, type and states. This class only sets the single-line size.
+ *
+ * Pair it with a .form-label whose for matches the input's id.
+ */
+
+.text-input {
+  height: 2rem;
+  padding: 0 var(--rs-space-sm);
+
+  line-height: 2rem;
+}

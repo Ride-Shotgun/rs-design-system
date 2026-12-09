@@ -1,0 +1,26 @@
+/*
+ * Search field with an attached submit button. Built from existing
+ * components: the input is a .form-field .text-input and the button is
+ * a .btn, so
+ * this file only joins them into one control.
+ */
+
+.search {
+  display: flex;
+}
+
+/* Square off the edge that meets the button and drop the doubled border */
+
+.search__input {
+  flex: 1;
+  min-width: 0;
+
+  border-right: none;
+  border-radius: var(--rs-radius-sm) 0 0 var(--rs-radius-sm);
+}
+
+.search__btn {
+  flex-shrink: 0;
+
+  border-radius: 0 var(--rs-radius-sm) var(--rs-radius-sm) 0;
+}

@@ -4,20 +4,27 @@
 // result for copying.
 import button from "./text-button.html?raw"
 
-const render = ({ variant, size, icon }) => {
+const render = ({ variant, size, icon, iconPosition }) => {
   const template = document.createElement("template")
   template.innerHTML = button.trim()
   const el = template.content.firstElementChild
+  const svg = el.querySelector("svg")
 
   el.classList.replace("text-btn--primary", `text-btn--${variant}`)
   el.classList.replace("text-btn--lg", `text-btn--${size}`)
-  if (!icon) el.querySelector("svg")?.remove()
+
+  if (!icon) {
+    svg?.remove()
+  } else if (iconPosition === "end") {
+    // append() moves an existing node, so the icon goes after the label
+    el.append(svg)
+  }
 
   return el.outerHTML
 }
 
 export default {
-  title: "Components/Text Button",
+  title: "Components/Actions/Text Button",
   tags: ["autodocs"],
   render,
   argTypes: {
@@ -36,11 +43,20 @@ export default {
       options: ["lg", "sm"],
     },
     icon: { control: "boolean" },
+    iconPosition: {
+      control: {
+        type: "inline-radio",
+        labels: { start: "Start", end: "End" },
+      },
+      options: ["start", "end"],
+      if: { arg: "icon" }, // only shown when icon is on
+    },
   },
   args: {
     variant: "primary",
     size: "lg",
     icon: true,
+    iconPosition: "start",
   },
 }
 
