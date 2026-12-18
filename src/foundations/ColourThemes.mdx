@@ -1,0 +1,65 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+import { renderColourThemes } from "./token-docs.js"
+
+<Meta title="Foundations/Colour/Themes" />
+
+# Colour themes
+
+<Lead>
+  A theme is a personal choice, like the picture on a desk. It changes the mood
+  of a tool, and never what anything in it means.
+</Lead>
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourThemes() }} />
+</Unstyled>
+
+The Ride Shotgun brand colours are the default. Six themes are scenes, with several
+colours in the window, and five are a single accent colour over a quiet one. Try them
+with the Colour theme menu in the toolbar above, or in the
+[Theme Picker](?path=/docs/components-navigation-theme-picker--docs), which is what
+people get in a tool.
+
+## What a theme may change
+
+<Table
+  label="What a theme may change"
+  head={["Changes", "Stays the same"]}
+  rows={[
+    ["The window behind the app", "Pages, cards, tables and fields"],
+    [
+      "The primary button, switches, links and focus",
+      "Status colours: red is trouble in every theme",
+    ],
+    ["", "Text, spacing, shape and motion"],
+  ]}
+/>
+
+People work in these tools together. They sit at each other's desks, share
+screens and send pictures of them. If a theme could change what a red label means,
+two people could look at the same page and see two different things.
+
+## Light, dark or system
+
+Light and dark are a separate choice from the theme, and every theme works in both.
+Until someone chooses, a tool follows the computer. They've already told their
+computer what they like, so don't ask again.
+
+## Use a theme
+
+Put both attributes on the `<html>` element. Leave `data-palette` out for the brand
+colours.
+
+```html
+<html lang="en" data-theme="dark" data-palette="bloom"></html>
+```
+
+## Add a theme
+
+1. Copy an entry in `tokens/themes.json` and change its colours. Every theme needs the same steps; the build stops if one is missing.
+2. Run `npm run tokens`, then `npm run check:contrast`. It measures every colour pair the components rely on, and fails if one is below WCAG AA.
+3. Add it to `theme-picker.html`.
+
+Add one only if it's clearly different from those that exist. Choosing between
+twenty themes is work, and nobody opened the tool to do that.

@@ -1,0 +1,105 @@
+/*
+ * Tabs: switches between views of the same thing without leaving the page.
+ * initTabs (tabs.js) adds the behaviour. If each view has its own address,
+ * use links instead.
+ */
+
+.tabs {
+  display: grid;
+  justify-items: start;
+  gap: var(--rs-space-md);
+}
+
+.tabs__list {
+  position: relative;
+
+  display: inline-flex;
+  max-width: 100%;
+  padding: var(--rs-border-width-md);
+
+  background-color: var(--rs-tabs-track-bg);
+  border-radius: var(--rs-tabs-radius);
+
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  anchor-scope: --rs-tab;
+}
+
+.tabs__tab {
+  position: relative;
+  z-index: 1;
+
+  flex-shrink: 0;
+  height: var(--rs-size-control-sm);
+  padding: 0 var(--rs-space-md);
+
+  background: none;
+  border-radius: var(--rs-tabs-radius);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-color-text-default);
+  white-space: nowrap;
+
+  transition: color var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+@media (hover: hover) {
+  .tabs__tab:hover {
+    color: var(--rs-color-text-strong);
+  }
+}
+
+.tabs__tab[aria-selected="true"] {
+  background-color: var(--rs-tabs-tab-bg-selected);
+  box-shadow: var(--rs-tabs-tab-shadow-selected);
+
+  color: var(--rs-color-text-strong);
+}
+
+/* Where the browser can, one highlight slides from tab to tab instead */
+
+@supports (anchor-scope: --rs-tab) {
+  .tabs__tab[aria-selected="true"] {
+    background: none;
+    box-shadow: none;
+
+    anchor-name: --rs-tab;
+  }
+
+  .tabs__list::before {
+    content: "";
+    position: absolute;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+
+    background-color: var(--rs-tabs-tab-bg-selected);
+    border-radius: var(--rs-tabs-radius);
+    box-shadow: var(--rs-tabs-tab-shadow-selected);
+
+    transition: inset var(--rs-motion-duration-spring)
+      var(--rs-motion-ease-spring);
+
+    position-anchor: --rs-tab;
+  }
+}
+
+/* Inside the edge, because the list clips what's outside it */
+
+.tabs__tab:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.tabs__panel {
+  width: 100%;
+
+  line-height: var(--rs-line-height-body);
+}
+
+.tabs__panel:focus-visible {
+  border-radius: var(--rs-radius-xs);
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}

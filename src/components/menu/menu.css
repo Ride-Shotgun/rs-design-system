@@ -1,0 +1,151 @@
+/*
+ * Dropdown menu: a list of actions that opens from a button. Built on
+ * .popover; initMenu (menu.js) adds the arrow keys. For choosing a value in
+ * a form use Select, and for links to pages use the Navigation Menu.
+ *
+ *   <div class="popover menu" popover role="menu">
+ *
+ * End an item's name with an ellipsis (…) when it asks for something more
+ * before it does anything: a dialog, or a confirmation.
+ */
+
+.menu {
+  min-width: var(--rs-menu-min-width);
+  padding: var(--rs-space-xs);
+}
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--rs-size-control-sm);
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+
+  background: none;
+  border-radius: var(--rs-menu-item-radius);
+
+  line-height: normal;
+  color: var(--rs-color-text-strong);
+  text-align: start;
+  text-decoration: none;
+}
+
+.menu__icon {
+  flex-shrink: 0;
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: var(--rs-color-text-subtle);
+}
+
+/* Who is signed in, at the top of the account menu */
+
+.menu__profile {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-sm);
+}
+
+.menu__profile-text {
+  min-width: 0;
+}
+
+.menu__profile-name {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+}
+
+.menu__shortcut {
+  margin-left: auto;
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+.menu__heading {
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-medium);
+  color: var(--rs-color-text-subtle);
+}
+
+.menu__separator {
+  height: var(--rs-border-width-sm);
+  margin: var(--rs-space-xs) var(--rs-space-sm);
+
+  background-color: var(--rs-color-border-default);
+  border: none;
+}
+
+/* Danger: last, after a separator */
+
+.menu__item--danger {
+  color: var(--rs-menu-danger-text);
+
+  .menu__icon {
+    fill: currentColor;
+  }
+}
+
+/* States */
+
+.menu__item:focus {
+  background-color: var(--rs-menu-item-bg-hover);
+  outline: none;
+}
+
+@media (hover: hover) {
+  .menu__item:hover {
+    background-color: var(--rs-menu-item-bg-hover);
+  }
+}
+
+.menu__item--danger:focus {
+  background-color: var(--rs-menu-danger-bg-hover);
+}
+
+@media (hover: hover) {
+  .menu__item--danger:hover {
+    background-color: var(--rs-menu-danger-bg-hover);
+  }
+}
+
+.menu__item:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.menu__item[aria-disabled="true"] {
+  opacity: var(--rs-opacity-disabled);
+
+  cursor: default;
+}
+
+/* Ticked item. The SVG is only a mask shape, its colour comes from the token */
+
+.menu__item[aria-checked="true"]::after {
+  content: "";
+
+  flex-shrink: 0;
+  width: var(--rs-size-xs);
+  height: var(--rs-size-xs);
+  margin-left: auto;
+
+  background-color: currentColor;
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* The button's chevron turns while its menu is open */
+
+.dropdown > .btn > svg:last-child {
+  transition: rotate var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+.dropdown:has(:popover-open) > .btn > svg:last-child {
+  rotate: 180deg;
+}

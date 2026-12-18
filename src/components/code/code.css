@@ -1,0 +1,12 @@
+/*
+ * Code: a value people copy or compare letter by letter, such as a client
+ * code, an ID or a folder name. Works inside any text and takes its size.
+ *
+ * It's for values, not for emphasis: use <strong> for that.
+ */
+
+.code {
+  font-family: var(--rs-font-family-mono);
+  color: var(--rs-color-text-strong);
+  overflow-wrap: anywhere;
+}

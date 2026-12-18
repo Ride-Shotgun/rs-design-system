@@ -1,0 +1,191 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import {
+  Do,
+  Dont,
+  Figure,
+  Lead,
+  Pair,
+  Table,
+} from "../../.storybook/docs-blocks.mdx"
+import { renderRadii, renderScale } from "./token-docs.js"
+
+<Meta title="Foundations/Size and shape" />
+
+# Size and shape
+
+<Lead>
+  A control has to say three things before anyone reads its label: that it can
+  be pressed, how important it is, and where its edges are. Size and shape say
+  all three.
+</Lead>
+
+## Two heights for everything
+
+Every control is **32px** or **40px** high: buttons, fields, selects, tabs, search
+and menu items. There is no third size.
+
+<Figure
+  html={`<div class="stack stack--row stack--sm" style="width: auto; margin-inline: var(--rs-space-lg)">
+      <input class="form-field text-input" type="text" aria-label="A field, 32px high" value="32px" style="width: 8rem" />
+      <span class="select select--pill"><select class="form-field select__input" aria-label="A select, 32px high"><option>32px</option></select></span>
+      <button class="btn btn--sm btn--secondary-stroke" type="button">32px</button>
+    </div>
+    <div class="stack stack--row stack--sm" style="width: auto; margin-inline: var(--rs-space-lg)">
+      <button class="btn btn--lg btn--secondary-stroke" type="button">40px</button>
+      <button class="btn btn--lg btn--primary" type="button">40px</button>
+    </div>`}
+>
+  Left: in a filter row or a card. Right: in a page header. Different controls
+  of one size always line up.
+</Figure>
+
+- **32px is the everyday size.** It's the smallest height that gives 14px text the space it needs above and below, and that a mouse hits without aiming. Use it inside things: cards, tables, toolbars, filters and forms.
+- **40px is for what matters most on the page.** Page headers, dialogs and empty states use it. The extra 8px is enough to see that it's more important, without making it louder.
+- **Don't mix the two in one row.** Controls in a row are equals. Two heights say that they aren't, and the row looks like a mistake.
+
+### Bigger for fingers
+
+A fingertip covers about 10mm of glass, and it hides what it's pressing. On a touch
+screen the two heights become **44px** and **48px**. You don't have to do anything:
+the sizes are tokens, and they change wherever the main pointer is a finger. It's
+the pointer that decides, not the size of the window, because a large tablet is
+used with fingers too.
+
+Text in fields grows to 16px at the same time. Below that, phones zoom in when a
+field is tapped, and people have to zoom out again by hand.
+
+<Table
+  label="Control sizes"
+  head={["Size", "With a mouse", "With a finger", "Use it for"]}
+  rows={[
+    ["Small", "32px", "44px", "Cards, tables, toolbars, filters, forms, menus"],
+    [
+      "Large",
+      "40px",
+      "48px",
+      "Page headers, dialogs, empty states, the main action",
+    ],
+  ]}
+/>
+
+**Keep at least 8px between two things to press.** A target is the control plus
+the space around it. When two touch each other, the nearest miss presses the
+wrong one.
+
+## Why buttons are capsules
+
+Buttons, tabs, badges, search and anything else you press or filter with have
+fully round ends. Cards, fields and tables have corners. That difference carries
+information.
+
+- **It's easy to tell what can be pressed.** Nearly everything on a page is a rectangle: cards, tables, pictures, fields. A shape with no corners isn't content. People learn it in a minute, and then find every button on a page without reading.
+- **It stays the same shape at any size.** A fixed corner looks tight on a tall button and loose on a short one. A round end is always half the height, so the 32px and the 40px button are clearly the same thing.
+- **It points at its label.** Round ends lead the eye towards the middle, where the words are. The sides never look like the edge of a box with something else in it.
+
+**Fields are not capsules**, because they're the opposite: a place to put something
+in. Their 8px corners and visible outline say _container_. Search is the exception,
+everywhere and not only here: people know the round field with a magnifier, and
+recognise it faster than any label.
+
+<Pair>
+  <Do
+    html={`<input class="form-field text-input" type="text" aria-label="Project name" value="Spring campaign" style="max-width: 14rem" />
+      <button class="btn btn--sm btn--primary" type="button">Save</button>`}
+  >
+    A field has corners, a button doesn't. You can tell them apart at a glance.
+  </Do>
+  <Dont
+    html={`<input class="form-field text-input" type="text" aria-label="Project name" value="Spring campaign" style="max-width: 14rem; border-radius: 999px" />
+      <button class="btn btn--sm btn--primary" type="button" style="border-radius: 4px">Save</button>`}
+  >
+    Swap the shapes. The button looks like a label, and the field like a button.
+  </Dont>
+</Pair>
+
+## Inside a button
+
+<Table
+  label="Button anatomy"
+  head={["Part", "Value", "Why"]}
+  rows={[
+    [
+      "Side padding",
+      "16px",
+      "Half the height or more on each side. Less, and the round ends squeeze the words; much more, and it looks empty.",
+    ],
+    [
+      "Side with an icon",
+      "12px",
+      "An icon has empty space around its shape. Taking 4px off that side puts the icon and the label in the visible middle.",
+    ],
+    ["Between icon and label", "4px", "Close enough to read as one thing."],
+    [
+      "Icon",
+      "20px",
+      "As tall as the line of text beside it, so neither looks bigger.",
+    ],
+    [
+      "Label",
+      "14px, medium",
+      "One step heavier than reading text. It says that it can be pressed, without shouting like bold.",
+    ],
+    [
+      "Icon alone",
+      "As wide as it's high",
+      "A circle. It always needs a name for screen readers, and a tooltip.",
+    ],
+  ]}
+/>
+
+A button is as wide as its words need. Don't stretch it to fill a column: a very
+wide button looks like a banner, and its label ends up far from what it belongs to.
+The exception is a phone, where a single main action may fill the width.
+
+## Corners
+
+Small things have small corners and large things have large ones, because a corner
+is seen in proportion to its side. The same 12px that's soft on a card would turn a
+checkbox into a circle.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderRadii() }} />
+</Unstyled>
+
+### Corners inside corners
+
+When one rounded thing sits close inside another, their corners share a centre. Take
+the padding off the outer corner, and you have the inner one. A menu has 12px
+corners and 4px padding, so its items have 8px corners.
+
+<Figure
+  html={`<div style="padding: var(--rs-space-md); border-radius: calc(var(--rs-radius-md) + var(--rs-space-md)); background-color: var(--rs-color-interactive-primary)"><div style="width: 9rem; height: 4rem; border-radius: var(--rs-radius-md); background-color: var(--rs-color-surface-raised)"></div></div>
+    <div style="padding: var(--rs-space-md); border-radius: var(--rs-radius-md); background-color: var(--rs-color-interactive-off)"><div style="width: 9rem; height: 4rem; border-radius: var(--rs-radius-md); background-color: var(--rs-color-surface-raised)"></div></div>`}
+>
+  Left: the corners share a centre, and the gap is the same all the way round.
+  Right: both have the same corner, so the gap grows thicker at the corners.
+</Figure>
+
+This only matters when the gap is 16px or less. Further apart, nobody sees the two
+corners together, and each can have its own.
+
+## Borders
+
+A line is the last choice for keeping two things apart. Try space first, then a
+lighter surface. Lines everywhere turn a page into a form.
+
+- **1px** between rows in a list or table, and around fields. A field needs its line: it's the only thing that shows where to click. That's why it's darker than other lines, at 3:1 against what's behind it.
+- **2px** for keyboard focus. It's drawn outside the control, with a gap, so it's seen on any colour and never moves the layout.
+- **3px** for the soft halo around a field that's being edited.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderScale("border-width") }} />
+</Unstyled>
+
+## Size tokens
+
+Icons, avatars and controls use this scale. Use `--rs-size-control-sm` and
+`--rs-size-control-lg` for anything that's pressed, so it grows for fingers too.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderScale("size") }} />
+</Unstyled>

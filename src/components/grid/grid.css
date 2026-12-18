@@ -1,0 +1,37 @@
+/*
+ * Grid: equal columns that fit as many items per row as there's room for,
+ * so it needs no breakpoints. The modifier sets how narrow an item may get
+ * before the row wraps.
+ *
+ *   --xs, --sm, --lg  narrower or wider items
+ *   --fit             stretches a few items to fill the row, where the others
+ *                     keep the room for more; goes with any size
+ */
+
+.grid {
+  --rs-grid-item-width: var(--rs-grid-item-width-md);
+  --rs-grid-repeat: auto-fill;
+
+  display: grid;
+  grid-template-columns: repeat(
+    var(--rs-grid-repeat),
+    minmax(min(var(--rs-grid-item-width), 100%), 1fr)
+  );
+  gap: var(--rs-space-md);
+}
+
+.grid--xs {
+  --rs-grid-item-width: var(--rs-grid-item-width-xs);
+}
+
+.grid--sm {
+  --rs-grid-item-width: var(--rs-grid-item-width-sm);
+}
+
+.grid--lg {
+  --rs-grid-item-width: var(--rs-grid-item-width-lg);
+}
+
+.grid--fit {
+  --rs-grid-repeat: auto-fit;
+}

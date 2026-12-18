@@ -1,0 +1,190 @@
+<header class="page-header">
+  <div class="page-header__text">
+    <h1 class="page-header__title">Good morning, Alex</h1>
+    <p class="page-header__description">
+      Three projects are in production, and one review is waiting for you.
+    </p>
+  </div>
+  <div data-include="search" data-placeholder="Search your projects"></div>
+</header>
+<div class="grid grid--xs grid--fit">
+  <dl class="stat">
+    <dt class="stat__label">In production</dt>
+    <dd class="stat__value">12</dd>
+    <dd class="stat__caption">across 5 clients</dd>
+  </dl>
+  <dl class="stat">
+    <dt class="stat__label">Waiting for review</dt>
+    <dd class="stat__value">3</dd>
+    <dd class="stat__caption">oldest from Tuesday</dd>
+  </dl>
+  <dl class="stat stat--warning">
+    <dt class="stat__label">Needs changes</dt>
+    <dd class="stat__value">2</dd>
+    <dd class="stat__caption">due this week</dd>
+  </dl>
+  <dl class="stat stat--danger">
+    <dt class="stat__label">Overdue</dt>
+    <dd class="stat__value">1</dd>
+    <dd class="stat__caption">since 10 March</dd>
+  </dl>
+</div>
+<section class="stack" aria-labelledby="yours">
+  <div class="stack stack--between">
+    <h2 class="card__title" id="yours">Your projects</h2>
+    <a class="text-btn text-btn--lg text-btn--secondary" href="#"
+      >All projects</a
+    >
+  </div>
+  <div class="grid grid--fit">
+    <section class="card card--interactive">
+      <header class="card__header">
+        <h3 class="card__title">
+          <a class="card__link" href="#">Spring campaign</a>
+        </h3>
+        <p class="card__description">Delivery 12 March</p>
+      </header>
+      <div class="card__body stack">
+        <div class="stack stack--row stack--sm">
+          <span class="badge badge--success"
+            ><span class="badge__dot badge__dot--live" aria-hidden="true"></span
+            >Rendering now</span
+          ><span class="avatar avatar--sm" aria-hidden="true">AM</span
+          ><span class="avatar avatar--sm" aria-hidden="true">JL</span>
+        </div>
+        <div class="progress">
+          <div class="progress__header">
+            <label class="progress__label" for="spring-campaign"
+              >Shots finished</label
+            ><span class="progress__value">70%</span>
+          </div>
+          <progress
+            class="progress__bar"
+            id="spring-campaign"
+            max="100"
+            value="70"
+          >
+            70%
+          </progress>
+        </div>
+      </div>
+    </section>
+    <section class="card card--interactive">
+      <header class="card__header">
+        <h3 class="card__title">
+          <a class="card__link" href="#">Product launch film</a>
+        </h3>
+        <p class="card__description">Delivery 2 April</p>
+      </header>
+      <div class="card__body stack">
+        <div class="stack stack--row stack--sm">
+          <span class="badge badge--warning">Needs changes</span
+          ><span class="avatar avatar--sm" aria-hidden="true">PK</span
+          ><span class="avatar avatar--sm" aria-hidden="true">RS</span
+          ><span class="avatar avatar--sm" aria-hidden="true">TW</span>
+        </div>
+        <div class="progress">
+          <div class="progress__header">
+            <label class="progress__label" for="product-launch-film"
+              >Shots finished</label
+            ><span class="progress__value">35%</span>
+          </div>
+          <progress
+            class="progress__bar"
+            id="product-launch-film"
+            max="100"
+            value="35"
+          >
+            35%
+          </progress>
+        </div>
+      </div>
+    </section>
+    <section class="card card--interactive">
+      <header class="card__header">
+        <h3 class="card__title">
+          <a class="card__link" href="#">Brand stills</a>
+        </h3>
+        <p class="card__description">Delivery 20 April</p>
+      </header>
+      <div class="card__body stack">
+        <div class="stack stack--row stack--sm">
+          <span class="badge badge--info">In progress</span
+          ><span class="avatar avatar--sm" aria-hidden="true">JL</span>
+        </div>
+        <div class="progress">
+          <div class="progress__header">
+            <label class="progress__label" for="brand-stills"
+              >Shots finished</label
+            ><span class="progress__value">55%</span>
+          </div>
+          <progress
+            class="progress__bar"
+            id="brand-stills"
+            max="100"
+            value="55"
+          >
+            55%
+          </progress>
+        </div>
+      </div>
+    </section>
+  </div>
+</section>
+<div class="grid grid--lg grid--fit">
+  <section class="card" aria-labelledby="deadlines">
+    <header class="card__header">
+      <h2 class="card__title" id="deadlines">Next deadlines</h2>
+      <p class="card__description">Delivery dates on your projects.</p>
+    </header>
+    <div class="card__body">
+      <div class="detail-list">
+        <dl class="detail-list__rows">
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Brand stills</dt>
+            <dd class="detail-list__value detail-list__value--warning">
+              Tomorrow
+            </dd>
+          </div>
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Spring campaign</dt>
+            <dd class="detail-list__value">12 March</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Product launch film</dt>
+            <dd class="detail-list__value">2 April</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+  <section class="card" aria-labelledby="review">
+    <header class="card__header">
+      <h2 class="card__title" id="review">Book a review</h2>
+      <p class="card__description">Everyone on the project is invited.</p>
+    </header>
+    <div class="card__body">
+      <div class="form">
+        <div>
+          <label class="form-label" for="date">Date</label>
+          <div data-include="date-picker"></div>
+        </div>
+        <label class="checkbox"
+          ><input class="checkbox__input" type="checkbox" checked />Send the
+          latest cut with the invite</label
+        >
+      </div>
+    </div>
+    <footer class="card__footer">
+      <button
+        class="btn btn--sm btn--primary"
+        type="button"
+        data-toast="success"
+      >
+        Send invites</button
+      ><button class="btn btn--sm btn--ghost" type="button" data-toast="danger">
+        Try a failed send
+      </button>
+    </footer>
+  </section>
+</div>

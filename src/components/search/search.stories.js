@@ -4,12 +4,13 @@
 // result for copying.
 import search from "./search.html?raw"
 
-const render = ({ placeholder, value }) => {
+const render = ({ placeholder, value, size }) => {
   const template = document.createElement("template")
   template.innerHTML = search.trim()
   const el = template.content.firstElementChild
   const input = el.querySelector(".search__input")
 
+  if (size) el.classList.add(`search--${size}`)
   input.setAttribute("placeholder", placeholder)
   // Set the attribute (not the property) so it shows in "Show code"
   if (value) input.setAttribute("value", value)
@@ -24,15 +25,21 @@ export default {
   argTypes: {
     placeholder: { control: "text" },
     value: { control: "text" },
+    size: { control: "inline-radio", options: ["", "lg"] },
   },
   args: {
-    placeholder: "Search",
+    placeholder: "Search projects",
     value: "",
+    size: "",
   },
 }
 
 export const Default = {}
 
 export const Filled = {
-  args: { value: "Search term" },
+  args: { value: "Spring campaign" },
+}
+
+export const Large = {
+  args: { size: "lg" },
 }

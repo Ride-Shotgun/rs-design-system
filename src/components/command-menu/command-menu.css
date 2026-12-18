@@ -1,0 +1,105 @@
+/*
+ * Command menu: jump to any page or action by typing a few letters. Opens
+ * with Ctrl+K (Cmd+K on a Mac). It's a shortcut for people who know the
+ * tool, so everything in it must also be reachable another way.
+ *
+ * Used with .dialog, which supplies the panel: initCommandMenu
+ * (command-menu.js) adds the filtering and the keys.
+ */
+
+.command-menu {
+  width: min(var(--rs-command-menu-width), calc(100% - 2 * var(--rs-space-md)));
+  margin-top: 12vh;
+}
+
+.command-menu__search {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--rs-space-sm);
+  padding: 0 var(--rs-space-md);
+
+  border-bottom: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+.command-menu__icon {
+  flex-shrink: 0;
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: var(--rs-color-text-subtle);
+}
+
+/* Focus never leaves the field while this is open and the caret shows it, so
+   there's no ring */
+
+.command-menu__input {
+  flex: 1;
+  min-width: 0;
+  height: var(--rs-space-2xl);
+  padding: 0;
+
+  background: none;
+  border: none;
+  outline: none;
+
+  font-size: var(--rs-font-size-md);
+  color: var(--rs-color-text-strong);
+}
+
+.command-menu__input::placeholder {
+  color: var(--rs-form-field-placeholder-color);
+}
+
+.command-menu__list {
+  position: relative;
+
+  max-height: var(--rs-command-menu-list-max-height);
+  padding: var(--rs-space-sm);
+
+  overflow-y: auto;
+}
+
+.command-menu__heading {
+  padding: var(--rs-space-sm) var(--rs-space-sm) var(--rs-space-xs);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-subtle);
+}
+
+.command-menu__option {
+  display: flex;
+  align-items: center;
+  min-height: var(--rs-size-control-lg);
+  gap: var(--rs-space-sm);
+  padding: 0 var(--rs-space-sm);
+
+  border-radius: var(--rs-menu-item-radius);
+
+  line-height: normal;
+  color: var(--rs-color-text-strong);
+
+  cursor: pointer;
+}
+
+.command-menu__option[hidden] {
+  display: none;
+}
+
+.command-menu__option--active {
+  background-color: var(--rs-menu-item-bg-hover);
+}
+
+.command-menu__hint {
+  margin-left: auto;
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+.command-menu__empty {
+  padding: var(--rs-space-lg) var(--rs-space-md);
+
+  text-align: center;
+}

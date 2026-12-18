@@ -1,0 +1,23 @@
+/*
+ * Container: centres a page's content and stops it getting too wide, with
+ * the page gutter on both sides.
+ *
+ *   default  most pages
+ *   --sm     forms and reading
+ *   --lg     tables and dashboards
+ */
+
+.container {
+  width: 100%;
+  max-width: var(--rs-container-width-md);
+  padding-inline: var(--rs-space-gutter);
+  margin-inline: auto;
+}
+
+.container--sm {
+  max-width: var(--rs-container-width-sm);
+}
+
+.container--lg {
+  max-width: var(--rs-container-width-lg);
+}

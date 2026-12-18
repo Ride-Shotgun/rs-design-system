@@ -1,0 +1,77 @@
+<header class="page-header">
+  <div class="page-header__text">
+    <h1 class="page-header__title">Settings</h1>
+    <p class="page-header__description">
+      Yours only. Nobody else sees a change here.
+    </p>
+  </div>
+</header>
+<div class="grid grid--lg grid--fit">
+  <section class="card" aria-labelledby="profile">
+    <header class="card__header">
+      <h2 class="card__title" id="profile">Profile</h2>
+      <p class="card__description">Shown beside your comments and approvals.</p>
+    </header>
+    <div class="card__body">
+      <div class="form">
+        <div>
+          <label class="form-label" for="full-name">Full name</label
+          ><input
+            class="form-field text-input"
+            type="text"
+            id="full-name"
+            name="name"
+            autocomplete="name"
+            value="Alex Morgan"
+          />
+        </div>
+        <div>
+          <label class="form-label" for="job-title">Job title</label
+          ><input
+            class="form-field text-input"
+            type="text"
+            id="job-title"
+            name="job-title"
+            autocomplete="organization-title"
+            value="Producer"
+          />
+        </div>
+      </div>
+    </div>
+    <footer class="card__footer">
+      <button class="btn btn--sm btn--primary" type="button" data-toast="saved">
+        Save changes
+      </button>
+    </footer>
+  </section>
+  <section class="card" aria-labelledby="alerts">
+    <header class="card__header">
+      <h2 class="card__title" id="alerts">Notifications</h2>
+      <p class="card__description">Changes are saved straight away.</p>
+    </header>
+    <div class="card__body">
+      <div class="form">
+        <label class="switch"
+          ><input
+            class="switch__input"
+            type="checkbox"
+            role="switch"
+            checked
+          /><span class="switch__label">Comments on my shots</span></label
+        ><label class="switch"
+          ><input
+            class="switch__input"
+            type="checkbox"
+            role="switch"
+            checked
+          /><span class="switch__label">Approvals</span></label
+        ><label class="switch"
+          ><input class="switch__input" type="checkbox" role="switch" /><span
+            class="switch__label"
+            >Weekly summary by email</span
+          ></label
+        >
+      </div>
+    </div>
+  </section>
+</div>

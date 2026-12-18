@@ -1,0 +1,79 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Foundations/Accessibility" />
+
+# Accessibility
+
+<Lead>
+  People have to use these tools to do their job. If someone can't, we haven't
+  left out a feature. We've left out a colleague.
+</Lead>
+
+The goal is WCAG 2.2, level AA. The components reach it on their own, and the tests
+check it for every example in Storybook, in light and dark. What they can't know is
+what you put in them. This page says which part is done and which is yours.
+
+## What's done for you
+
+<Table
+  label="What the components do"
+  head={["For people who", "The components"]}
+  rows={[
+    [
+      "Use a keyboard",
+      "Work with Tab, the arrow keys, Enter, Space and Escape, the way the same control works everywhere else. They show a clear ring where you are, and give focus back when something closes.",
+    ],
+    [
+      "Use a screen reader",
+      "Are real buttons, links, fields, dialogs and tables, and say their name, state and changes.",
+    ],
+    [
+      "See less well",
+      "Have text at 4.5:1 and edges at 3:1 or more, in every theme, and keep working at 400% zoom.",
+    ],
+    [
+      "Don't see some colours",
+      "Always have a word, an icon or a shape beside the colour.",
+    ],
+    [
+      "Use fingers, or have shaky hands",
+      "Grow to at least 44px on touch screens.",
+    ],
+    [
+      "Get dizzy from movement",
+      "Stand still when the computer asks for less motion.",
+    ],
+    [
+      "Need calmer or stronger colours",
+      "Follow the settings for less transparency, more contrast and forced colours.",
+    ],
+  ]}
+/>
+
+## What's yours
+
+1. **Give everything a name.** Every field has a visible label. A placeholder isn't one: it disappears when people start typing, which is when they need it. Every button that's only an icon has an `aria-label` and a [Tooltip](?path=/docs/components-data-display-tooltip--docs).
+2. **Write labels that make sense alone.** Screen readers can list all links and buttons of a page, without the text around them. Ten times _More_ says nothing. _Actions for Jo Lee_ does.
+3. **Use headings in order.** One `<h1>`, then `<h2>`, without a gap. Many people move through a page by its headings, like others do by scrolling.
+4. **Describe pictures that matter**, with `alt`. If a picture only decorates, use `alt=""`, so it's skipped.
+5. **Move focus when the page changes without loading.** If a place opens inside the same page, put focus on its `<h1>`. Otherwise people who can't see the change don't know that anything happened.
+6. **Say what changed.** A toast is announced by itself. If a result appears elsewhere, such as _12 projects_ after filtering, put it in an element with `role="status"`.
+7. **Don't put the only copy of something in a tooltip or behind hover.** Fingers and keyboards don't hover.
+8. **Set the language** with `<html lang="en">`, so it's read in the right voice.
+
+## Check it in five minutes
+
+Automatic tests find about a third of all problems. These find most of the rest.
+
+1. Put the mouse away. Can you do the whole job with the keyboard, and always see where you are?
+2. Zoom to 400%. Is everything still there, without scrolling sideways?
+3. Turn on a screen reader (VoiceOver with Cmd+F5, Narrator with Ctrl+Windows+Enter) and close your eyes. Can you still do it?
+4. Look at the page in greyscale. Can you still tell what's wrong and what's fine?
+5. Switch to dark mode, and to a phone.
+
+## The tests
+
+`npm test` runs the automatic checks on every story, light and dark, at 320px, and
+with less motion. `npm run check:contrast` measures the colours. Both run on every pull
+request. A new component is covered as soon as it has a story.

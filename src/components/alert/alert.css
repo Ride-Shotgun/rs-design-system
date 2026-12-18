@@ -1,0 +1,61 @@
+/*
+ * Alert: a message about the page or a part of it that stays until it no
+ * longer applies. For a short note that something worked, use a Toast.
+ *
+ * Add role="alert" only when it appears after the page has loaded, so it's
+ * read out straight away. An alert that was there from the start needs none.
+ */
+
+.alert {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--rs-space-sm);
+  padding: var(--rs-alert-padding);
+
+  border-radius: var(--rs-alert-radius);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+}
+
+.alert__icon {
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: currentColor;
+}
+
+.alert__content {
+  display: grid;
+  gap: var(--rs-space-xs);
+}
+
+.alert__title {
+  font-weight: var(--rs-font-weight-semibold);
+}
+
+/* Variants */
+
+.alert--info {
+  background-color: var(--rs-alert-info-bg);
+
+  color: var(--rs-alert-info-text);
+}
+
+.alert--success {
+  background-color: var(--rs-alert-success-bg);
+
+  color: var(--rs-alert-success-text);
+}
+
+.alert--warning {
+  background-color: var(--rs-alert-warning-bg);
+
+  color: var(--rs-alert-warning-text);
+}
+
+.alert--danger {
+  background-color: var(--rs-alert-danger-bg);
+
+  color: var(--rs-alert-danger-text);
+}

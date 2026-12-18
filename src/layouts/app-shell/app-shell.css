@@ -1,44 +1,203 @@
 /*
- * DEMO layout: shows how a layout defines page regions (slots) and
- * leaves their content to patterns and components.
+ * App shell: the frame every tool sits in. Navigation is on the window, with
+ * the theme's colours behind it, and the page is a solid pane beside it. The
+ * pane scrolls by itself, so the navigation is always there.
  *
- * Uses existing tokens only. A real app shell will need component
- * tokens for sizes such as sidebar width and header height, which
- * don't exist yet, so the sidebar is sized by its content for now.
+ *   sidebar  A Rail, or a Sidebar for tools with many places to go.
+ *   main     The page. Start it with a Page Header, or with a Section Bar when
+ *            the place has sections.
+ *   header   Phones only: the logo, and a Toolbar with Search, Notifications,
+ *            Appearance and Account.
+ *   tabs     Phones only: a Tab Bar, in place of the sidebar.
+ *
+ * What those open comes last in .app-shell, once: the Command Menu,
+ * Notifications, the Theme Picker, the account menu and the drawer behind
+ * More. The Rail and the header on phones open the same ones.
+ *
+ * When a place opens without loading a new page, move focus to its <h1>
+ * (tabindex="-1"), so people who can't see the change know where they are.
+ *
+ * "Skip navigation" is the first thing Tab reaches, and shows only then: it
+ * saves people who use the keyboard a dozen stops on every page.
  */
 
 .app-shell {
-  display: grid;
-  grid-template:
-    "header header" auto
-    "sidebar main" 1fr
-    / auto 1fr;
-  min-height: 100vh;
+  display: flex;
+  height: 100dvh;
+
+  overflow: hidden;
 }
 
-.app-shell__header {
-  display: flex;
-  grid-area: header;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--rs-space-md);
-  padding: var(--rs-space-md) var(--rs-space-gutter);
+/* The page scrolls inside the shell, so the window needs no room for a
+   scrollbar of its own (see reset.css) */
 
-  border-bottom: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+:root:has(.app-shell) {
+  scrollbar-gutter: auto;
+}
+
+.app-shell__skip {
+  position: absolute;
+  inset: var(--rs-space-md) auto auto var(--rs-space-md);
+  z-index: var(--rs-z-modal);
+}
+
+.app-shell__skip:not(:focus) {
+  clip-path: inset(50%);
 }
 
 .app-shell__sidebar {
-  grid-area: sidebar;
-  padding: var(--rs-space-md);
+  flex-shrink: 0;
+}
 
-  background-color: var(--rs-color-surface-raised);
-  border-right: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+.app-shell__content {
+  position: relative;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  margin: var(--rs-app-shell-gap) var(--rs-app-shell-gap)
+    var(--rs-app-shell-gap) 0;
+
+  background-color: var(--rs-app-shell-main-bg);
+  border-radius: var(--rs-app-shell-main-radius);
+  box-shadow: var(--rs-app-shell-main-shadow);
+
+  isolation: isolate;
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+}
+
+/* A faint wash of the window's colours at the top of the page. It scrolls
+   away with it. */
+
+.app-shell__content::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+
+  height: var(--rs-app-shell-wash-height);
+
+  background-image: var(--rs-gradient-backdrop);
+  opacity: var(--rs-app-shell-wash-opacity);
+
+  pointer-events: none;
+
+  mask: linear-gradient(black, transparent);
 }
 
 .app-shell__main {
-  display: flex;
-  grid-area: main;
-  flex-direction: column;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  width: 100%;
+  max-width: var(--rs-app-shell-page-width);
   gap: var(--rs-space-lg);
-  padding: var(--rs-space-lg) var(--rs-space-gutter);
+  padding: var(--rs-space-xl);
+  margin-inline: auto;
+}
+
+/* Only "Skip navigation" puts focus here. It isn't a control, so no ring. */
+
+.app-shell__main:focus {
+  outline: none;
+}
+
+.app-shell__header,
+.app-shell__tabs {
+  display: none;
+}
+
+.app-shell__home {
+  display: flex;
+  align-items: center;
+  min-height: var(--rs-size-control-sm);
+}
+
+.app-shell__logo {
+  display: block;
+  height: var(--rs-size-sm);
+
+  fill: var(--rs-app-logo-color);
+}
+
+/* Scroll edge: what scrolls under the header softens, so it stays easy to
+   read. It isn't there until the page has scrolled. */
+
+.app-shell__header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 calc(-1 * var(--rs-space-md));
+  z-index: -1;
+
+  background-image: linear-gradient(
+    var(--rs-app-shell-main-bg) 50%,
+    transparent
+  );
+  opacity: 0;
+
+  pointer-events: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  .app-shell__header::before {
+    animation: rs-app-shell-edge linear both;
+    animation-timeline: scroll(nearest);
+
+    animation-range: 0 3rem;
+  }
+}
+
+@keyframes rs-app-shell-edge {
+  to {
+    opacity: 1;
+  }
+}
+
+/* Phones: the page fills the window, and the bars float over it */
+
+@media (max-width: 767px) {
+  .app-shell__sidebar {
+    display: none;
+  }
+
+  .app-shell__content {
+    margin: 0;
+
+    border-radius: 0;
+    box-shadow: none;
+
+    /* What gets keyboard focus scrolls clear of both bars */
+    scroll-padding-block: calc(var(--rs-size-control-sm) + var(--rs-space-xl))
+      calc(var(--rs-tab-bar-item-height) + var(--rs-space-xl));
+  }
+
+  .app-shell__main {
+    padding: var(--rs-space-sm) var(--rs-space-md)
+      calc(var(--rs-tab-bar-item-height) + var(--rs-space-2xl));
+  }
+
+  .app-shell__header {
+    position: sticky;
+    top: 0;
+    z-index: var(--rs-z-nav);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--rs-space-md);
+    padding: var(--rs-space-sm) var(--rs-space-md);
+  }
+
+  .app-shell__tabs {
+    position: fixed;
+    inset: auto var(--rs-space-md)
+      max(var(--rs-space-sm), env(safe-area-inset-bottom));
+    z-index: var(--rs-z-nav);
+
+    display: block;
+  }
 }

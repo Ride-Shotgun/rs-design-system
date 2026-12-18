@@ -1,0 +1,82 @@
+<div class="dropdown">
+  <button
+    class="btn btn--lg btn--secondary-stroke"
+    type="button"
+    popovertarget="menu"
+    aria-haspopup="menu"
+  >
+    Actions
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path d="M12 15.4 6 9.4 7.4 8l4.6 4.6L16.6 8 18 9.4l-6 6Z" />
+    </svg>
+  </button>
+  <div class="popover menu" id="menu" popover role="menu" aria-label="Actions">
+    <button
+      class="menu__item"
+      type="button"
+      role="menuitem"
+      data-value="rename"
+    >
+      <svg
+        class="menu__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M5 19h1.4l9.8-9.8-1.4-1.4L5 17.6V19Zm-2 2v-4.2L16.2 3.6q.3-.3.7-.4.3-.2.7-.2t.8.2q.3.1.6.4l1.4 1.4q.3.3.4.7.2.3.2.7t-.2.8q-.1.3-.4.6L7.2 21H3Z"
+        />
+      </svg>
+      Rename…
+    </button>
+    <button class="menu__item" type="button" role="menuitem" data-value="copy">
+      <svg
+        class="menu__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          d="M9 18q-.8 0-1.4-.6T7 16V4q0-.8.6-1.4T9 2h9q.8 0 1.4.6T20 4v12q0 .8-.6 1.4T18 18H9Zm0-2h9V4H9v12Zm-4 6q-.8 0-1.4-.6T3 20V6h2v14h11v2H5Z"
+        />
+      </svg>
+      Duplicate
+    </button>
+    <button
+      class="menu__item"
+      type="button"
+      role="menuitem"
+      aria-disabled="true"
+    >
+      Move to another client…
+    </button>
+    <hr class="menu__separator" />
+    <button
+      class="menu__item menu__item--danger"
+      type="button"
+      role="menuitem"
+      data-value="delete"
+    >
+      <svg
+        class="menu__icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M7 21q-.8 0-1.4-.6T5 19V6H4V4h5V3h6v1h5v2h-1v13q0 .8-.6 1.4T17 21H7ZM17 6H7v13h10V6ZM9 17h2V8H9v9Zm4 0h2V8h-2v9Z"
+        />
+      </svg>
+      Delete project…
+    </button>
+  </div>
+</div>

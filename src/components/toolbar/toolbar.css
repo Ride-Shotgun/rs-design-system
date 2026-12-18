@@ -1,0 +1,42 @@
+/*
+ * Toolbar: controls that belong together, on one capsule of glass that floats
+ * over the page. Use ghost buttons in it, never glass ones, and at most one
+ * primary button, last.
+ *
+ *   <div class="toolbar" role="group" aria-label="Project">
+ */
+
+.toolbar {
+  position: relative;
+
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  gap: var(--rs-border-width-md);
+  padding: var(--rs-space-xs);
+
+  background-color: var(--rs-toolbar-bg);
+  border-radius: var(--rs-toolbar-radius);
+  box-shadow: var(--rs-toolbar-shadow);
+}
+
+.toolbar__title {
+  padding-inline: var(--rs-space-md) var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-medium);
+  color: var(--rs-color-text-strong);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+.toolbar__separator {
+  align-self: stretch;
+  width: var(--rs-border-width-sm);
+  margin: var(--rs-space-xs);
+
+  background-color: var(--rs-color-surface-hover-overlay);
+  border: none;
+}

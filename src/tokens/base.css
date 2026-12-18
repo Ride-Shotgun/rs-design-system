@@ -5,10 +5,173 @@
 
 :root {
   color-scheme: light;
+
+  /*
+   * The spring: for things that travel, such as the highlight in Tabs or a
+   * Drawer. It settles without overshooting. DTCG has no type for linear()
+   * easing. The curve was sampled for this duration, so use the two together.
+   */
+  --rs-motion-duration-spring: 420ms;
+  --rs-motion-ease-spring: linear(
+    0,
+    0.006 1.3%,
+    0.021 2.5%,
+    0.083 5.4%,
+    0.155 7.9%,
+    0.367 14.6%,
+    0.467 17.9%,
+    0.557 21.3%,
+    0.636 24.6%,
+    0.703 27.9%,
+    0.76 31.3%,
+    0.812 35%,
+    0.854 38.8%,
+    0.894 43.3%,
+    0.925 48.3%,
+    0.949 53.8%,
+    0.968 60%,
+    0.99 75%,
+    1
+  );
+
+  /*
+   * Glass tints: the raised surface, let through by the amounts in
+   * tokens/semantic.*.json (glass.opacity…). Mixed here so they follow every
+   * colour theme. npm run check:contrast reads the same amounts.
+   *   glass          bars over a solid page
+   *   glass-thick    menus, popovers and toasts, which hold small text
+   *   glass-dense    dialogs and drawers, which hold forms
+   *   glass-clear    only over pictures
+   *   glass-inverse  tooltips
+   */
+  --rs-color-glass: color-mix(
+    in srgb,
+    var(--rs-color-surface-raised) calc(var(--rs-glass-opacity) * 100%),
+    transparent
+  );
+  --rs-color-glass-thick: color-mix(
+    in srgb,
+    var(--rs-color-surface-raised) calc(var(--rs-glass-opacity-thick) * 100%),
+    transparent
+  );
+  --rs-color-glass-dense: color-mix(
+    in srgb,
+    var(--rs-color-surface-raised) calc(var(--rs-glass-opacity-dense) * 100%),
+    transparent
+  );
+  --rs-color-glass-clear: color-mix(
+    in srgb,
+    var(--rs-color-white) calc(var(--rs-glass-opacity-clear) * 100%),
+    transparent
+  );
+  --rs-color-glass-inverse: color-mix(
+    in srgb,
+    var(--rs-color-text-strong) calc(var(--rs-glass-opacity-dense) * 100%),
+    transparent
+  );
+
+  /* Light catching the edge: brightest at the top left, and an echo opposite */
+  --rs-gradient-glass-rim: linear-gradient(
+    145deg,
+    var(--rs-glass-highlight),
+    transparent 35%,
+    transparent 65%,
+    var(--rs-glass-highlight)
+  );
+}
+
+/*
+ * The theme's colours, gathered in the corners of the window behind the app
+ * (.backdrop). DTCG gradients have no radial type. Mixed again wherever
+ * data-palette is set, because a variable keeps the colours of the element
+ * it's written on.
+ */
+
+:root,
+:root [data-palette] {
+  --rs-gradient-backdrop:
+    radial-gradient(
+      70% 60% at 0% 100%,
+      var(--rs-color-backdrop-start),
+      transparent 75%
+    ),
+    radial-gradient(
+      70% 50% at 0% 0%,
+      var(--rs-color-backdrop-end),
+      transparent 75%
+    ),
+    radial-gradient(
+      55% 60% at 100% 0%,
+      var(--rs-color-backdrop-middle),
+      transparent 75%
+    );
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
+}
+
+/*
+ * Fingers: where the main pointer is a finger, small controls grow from 32px
+ * to 44px and large ones from 40px to 48px. Every field, button, tab and menu
+ * item is sized from these two, so nothing else has to change.
+ */
+
+@media (pointer: coarse) {
+  :root {
+    --rs-size-control-sm: 2.75rem;
+    --rs-size-control-lg: var(--rs-size-2xl);
+  }
+}
+
+/*
+ * Less transparency: glass turns into the solid surface it's tinted with.
+ * data-glass="off" does the same for everyone, on <html>.
+ */
+
+:root[data-glass="off"] {
+  --rs-glass-opacity: 1;
+  --rs-glass-opacity-thick: 1;
+  --rs-glass-opacity-dense: 1;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  :root:root {
+    --rs-glass-opacity: 1;
+    --rs-glass-opacity-thick: 1;
+    --rs-glass-opacity-dense: 1;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root:root {
+    --rs-color-text-subtle: var(--rs-color-text-default);
+    --rs-color-border-default: var(--rs-color-border-control);
+    --rs-color-border-control: var(--rs-color-text-default);
+    --rs-glass-opacity: 0.94;
+    --rs-glass-opacity-thick: 0.96;
+    --rs-glass-opacity-dense: 0.98;
+  }
+}
+
+/*
+ * Reduced motion: state changes still show, but nothing travels or scales.
+ * Done here because the reset's "transition-duration: 0s" only reaches
+ * elements, not pseudo-elements such as the switch's knob.
+ */
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --rs-motion-duration-press: 0s;
+    --rs-motion-duration-state: 0s;
+    --rs-motion-duration-enter: 0s;
+    --rs-motion-duration-exit: 0s;
+    --rs-motion-duration-spring: 0s;
+    --rs-motion-scale-press: 1;
+    --rs-motion-scale-enter: 1;
+    --rs-motion-distance-sm: 0rem;
+    --rs-motion-distance-md: 0rem;
+  }
 }
 
 /* Responsive: horizontal page gutter */

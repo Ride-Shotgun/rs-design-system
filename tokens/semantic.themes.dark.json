@@ -1,0 +1,94 @@
+{
+  "color": {
+    "surface": {
+      "window": {
+        "$type": "color",
+        "$value": "{color.theme.950}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.white-a10}"
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "{color.theme.500-a20}"
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "{color.theme.500-a20}"
+      },
+      "accent-subtle-hover": {
+        "$type": "color",
+        "$value": "{color.theme.500-a30}"
+      }
+    },
+    "text": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.white}"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.theme.950}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.theme.200}"
+      },
+      "link-accent": {
+        "$type": "color",
+        "$value": "{color.theme.300}"
+      }
+    },
+    "border": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.theme.400}"
+      }
+    },
+    "interactive": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.theme.control}"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.theme.control-hover}"
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{color.theme.control-active}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.theme.400}"
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{color.theme.300}"
+      },
+      "accent-active": {
+        "$type": "color",
+        "$value": "{color.theme.200}"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.theme.400}"
+    },
+    "backdrop": {
+      "start": {
+        "$type": "color",
+        "$value": "{color.theme.backdrop-dark-start}"
+      },
+      "middle": {
+        "$type": "color",
+        "$value": "{color.theme.backdrop-dark-middle}"
+      },
+      "end": {
+        "$type": "color",
+        "$value": "{color.theme.backdrop-dark-end}"
+      }
+    }
+  }
+}

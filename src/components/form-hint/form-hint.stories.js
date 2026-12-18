@@ -50,3 +50,23 @@ export const Default = {}
 export const WithField = {
   args: { withField: true },
 }
+
+// Says what will be saved as someone types, and offers the way back. Update
+// the value from the page; aria-live reads it out when they pause.
+export const WithAValueAndAnAction = {
+  render: () => `<label class="form-label" for="client-name">Name</label>
+<input
+  class="form-field text-input"
+  type="text"
+  id="client-name"
+  value="John Lewis"
+  aria-describedby="client-name-hint"
+/>
+<p class="form-hint" id="client-name-hint">
+  Saved as <code class="code" aria-live="polite">JOHN_LEWIS</code>. The
+  original name is <code class="code">JOHN_LEWIS_PLC</code>.
+  <button class="text-btn text-btn--sm text-btn--primary" type="button">
+    Use the original name
+  </button>
+</p>`,
+}

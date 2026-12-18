@@ -1,0 +1,109 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Figure, Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Choosing a control" />
+
+# Choosing a control
+
+<Lead>
+  The right control shows people what their answer can be. Choose it by the
+  question you're asking, not by the space you have.
+</Lead>
+
+<Table
+  label="Choosing a control"
+  head={["The question", "Use", "Because"]}
+  rows={[
+    [
+      "On or off, starting now?",
+      <a href="?path=/docs/components-forms-switch--docs">Switch</a>,
+      "Like a light switch: it works at once, so there's no Save button",
+    ],
+    [
+      "Yes or no, as part of a form?",
+      <a href="?path=/docs/components-forms-checkbox--docs">Checkbox</a>,
+      "It waits for the form to be saved",
+    ],
+    [
+      "Which of these, any number of them?",
+      <a href="?path=/docs/patterns-checkbox-group--docs">Checkbox group</a>,
+      "Every answer is visible, and they don't affect each other",
+    ],
+    [
+      "Which one of two to five, and the page changes?",
+      <a href="?path=/docs/components-forms-segmented-control--docs">
+        Segmented control
+      </a>,
+      "All options in view, one press, and the result is right below",
+    ],
+    [
+      "Which one of two to five, in a form?",
+      <a href="?path=/docs/patterns-radio-group--docs">Radio group</a>,
+      "There's room for longer labels, and for a hint under each",
+    ],
+    [
+      "Which one of six to fifteen?",
+      <a href="?path=/docs/components-forms-select--docs">Select</a>,
+      "Short when it's closed. People know roughly what's in it",
+    ],
+    [
+      "Which one of many?",
+      <a href="?path=/docs/components-forms-combobox--docs">Combobox</a>,
+      "Typing three letters is quicker than reading a hundred lines",
+    ],
+    [
+      "Which day?",
+      <a href="?path=/docs/components-forms-date-picker--docs">Date picker</a>,
+      "A calendar answers the next question too: which day of the week is that?",
+    ],
+    [
+      "A few words, or a number?",
+      <a href="?path=/docs/components-forms-text-input--docs">Text input</a>,
+      "With the right type, phones show the right keyboard",
+    ],
+    [
+      "A few sentences?",
+      <a href="?path=/docs/components-forms-textarea--docs">Textarea</a>,
+      "Its height says how much is expected",
+    ],
+    [
+      "Find something in this list?",
+      <a href="?path=/docs/components-forms-search--docs">Search</a>,
+      "Directly above the list",
+    ],
+  ]}
+/>
+
+## Switch or checkbox?
+
+They answer the same question at different times. A **switch** acts immediately. A
+**checkbox** is a note for later, and nothing happens until someone presses Save. Mixing
+them up is the most common mistake in settings: a switch in a form with a Save button
+leaves people wondering whether it's on.
+
+<Figure
+  html={`<div class="form" style="width: 16rem"><label class="switch"><input class="switch__input" type="checkbox" role="switch" checked /><span class="switch__label">Desktop alerts</span></label></div>
+  <div class="form" style="width: 16rem"><label class="checkbox"><input class="checkbox__input" type="checkbox" checked /><span class="checkbox__label">Send the latest cut with the invite</span></label><div><button class="btn btn--sm btn--primary" type="button">Send invites</button></div></div>`}
+>
+  Left: it's on as soon as it's pressed. Right: it's part of what will be sent.
+</Figure>
+
+## Show the options if you can
+
+A closed list hides what's in it. Radio buttons and segmented controls show everything,
+so people choose by looking instead of by opening, reading and remembering. Up to five
+options, showing them is nearly always better. Beyond that, reading them all takes
+longer than opening a list.
+
+## Segmented control or tabs?
+
+They look alike, and one is an answer while the other is a place. A **segmented control**
+changes how the same thing is shown or filtered: list or board, all or unread.
+**Tabs** switch to other content: Overview, Shots, Files.
+
+## Start with a good answer
+
+- **Choose the most likely option for people**, if there is one, and make it a safe one. Most never change it.
+- **If there's no obvious one, choose none**, and say so: _Choose a category_. A wrong default is worse than an empty field, because nobody notices it.
+- **Never preselect something that costs money, sends a message or shares something.**
+- **Don't ask what you already know**, or could work out.

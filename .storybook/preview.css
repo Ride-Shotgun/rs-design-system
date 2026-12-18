@@ -1,6 +1,6 @@
 /*
  * Storybook chrome inside the preview iframe: make the canvas and docs
- * pages follow the active theme instead of Storybook's white defaults.
+ * pages follow the active theme instead of Storybook's defaults.
  */
 
 body {
@@ -14,4 +14,149 @@ body {
 .sbdocs.sbdocs-wrapper,
 .docs-story {
   background-color: var(--rs-color-surface-page);
+}
+
+/*
+ * Words on the docs pages, in the same styles as the product. Samples and
+ * previews are inside .sb-unstyled, and keep their own.
+ */
+
+.sbdocs-content :is(h1, h2, h3):not(.sb-unstyled *) {
+  border: none;
+
+  font-family: var(--rs-font-family-heading);
+  letter-spacing: var(--rs-letter-spacing-tight);
+  color: var(--rs-color-text-strong);
+}
+
+.sbdocs-content h1:not(.sb-unstyled *) {
+  margin: 0 0 var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-xl);
+  font-weight: var(--rs-font-weight-bold);
+}
+
+.sbdocs-content h2:not(.sb-unstyled *) {
+  padding: 0;
+  margin: var(--rs-space-2xl) 0 var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-lg);
+  font-weight: var(--rs-font-weight-semibold);
+  text-transform: none;
+}
+
+.sbdocs-content h3:not(.sb-unstyled *) {
+  font-size: var(--rs-font-size-md);
+  font-weight: var(--rs-font-weight-semibold);
+}
+
+.sbdocs-content :is(p, li):not(.sb-unstyled *) {
+  max-width: 44rem;
+
+  font-size: var(--rs-font-size-md);
+  line-height: 1.5;
+  color: var(--rs-color-text-default);
+}
+
+.sbdocs-content ol:not(.sb-unstyled *) {
+  list-style: decimal;
+}
+
+.sbdocs-content strong:not(.sb-unstyled *) {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+}
+
+.sbdocs-content em:not(.sb-unstyled *) {
+  font-weight: var(--rs-font-weight-medium);
+  font-style: normal;
+  color: var(--rs-color-text-strong);
+}
+
+.sbdocs-content :is(p, li) code:not(.sb-unstyled *) {
+  padding: 0 var(--rs-space-xs);
+
+  background-color: var(--rs-color-surface-hover-overlay);
+  border: none;
+  border-radius: var(--rs-radius-xs);
+
+  font-size: 0.875em;
+  color: var(--rs-color-text-strong);
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.sbdocs-content a:not(.sb-unstyled *),
+.sbdocs-content a[href^="?path="] {
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--rs-color-text-link);
+}
+
+.sbdocs-content a[href^="?path="]:hover {
+  text-decoration: underline;
+}
+
+/* Tables in a component's guide */
+
+.sbdocs-content table:not(.sb-unstyled *, .docblock-argstable) {
+  width: 100%;
+  max-width: 44rem;
+
+  border-collapse: collapse;
+
+  font-size: var(--rs-font-size-md);
+}
+
+.sbdocs-content table:not(.sb-unstyled *, .docblock-argstable) :is(th, td, tr) {
+  padding: var(--rs-space-sm) var(--rs-space-md) var(--rs-space-sm) 0;
+
+  background-color: transparent;
+  border: none;
+
+  color: var(--rs-color-text-default);
+  text-align: left;
+  vertical-align: top;
+}
+
+.sbdocs-content table:not(.sb-unstyled *, .docblock-argstable) tbody tr {
+  border-top: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+/* Storybook's table of controls is wider than a phone: it scrolls by itself */
+
+@media (max-width: 767px) {
+  .sbdocs-content .docblock-argstable {
+    display: block;
+
+    overflow-x: auto;
+  }
+}
+
+/* Previews, code and controls: the same quiet cards as everything else */
+
+.sbdocs.sbdocs-preview,
+.sbdocs-content .docblock-source {
+  background-color: var(--rs-color-surface-raised);
+  border: none;
+  border-radius: var(--rs-card-radius);
+  box-shadow: var(--rs-card-shadow);
+}
+
+.sbdocs-content .docblock-argstable-body {
+  border-radius: var(--rs-card-radius);
+  box-shadow: var(--rs-card-shadow);
+  filter: none;
+}
+
+.sbdocs-content .docblock-argstable-body td {
+  background-color: var(--rs-color-surface-raised);
+}
+
+/* parameters.backdrop: see preview.js */
+
+.sb-backdrop {
+  padding: var(--rs-space-xl);
+
+  border-radius: var(--rs-radius-md);
 }

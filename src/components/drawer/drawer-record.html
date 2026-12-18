@@ -1,0 +1,79 @@
+<button
+  class="btn btn--lg btn--secondary-stroke"
+  type="button"
+  command="show-modal"
+  commandfor="client"
+>
+  John Lewis
+</button>
+<dialog class="dialog drawer" id="client" aria-labelledby="client-title">
+  <form class="dialog__form" method="dialog">
+    <header class="dialog__header">
+      <h2 class="dialog__title" id="client-title">John Lewis</h2>
+      <p><code class="code">JOH01</code></p>
+    </header>
+    <div class="dialog__body stack">
+      <div class="stack stack--row stack--sm">
+        <button class="btn btn--sm btn--secondary" type="button">Edit</button>
+        <a class="btn btn--sm btn--secondary-stroke" href="#">Drive folder</a>
+      </div>
+      <section class="detail-list" aria-labelledby="client-about">
+        <h3 class="detail-list__title" id="client-about">Client</h3>
+        <dl class="detail-list__rows">
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Also known as</dt>
+            <dd class="detail-list__value">JL, John Lewis Partnership</dd>
+          </div>
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Original name</dt>
+            <dd class="detail-list__value">
+              <code class="code">JOHN_LEWIS_PLC</code>
+              <span class="detail-list__note">renamed here</span>
+            </dd>
+          </div>
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Team ID</dt>
+            <dd class="detail-list__value detail-list__value--empty">
+              Not set
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section class="detail-list" aria-labelledby="client-storage">
+        <h3 class="detail-list__title" id="client-storage">Storage</h3>
+        <dl class="detail-list__rows">
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Sofia folder</dt>
+            <dd class="detail-list__value">
+              <code class="code">JOHN_LEWIS</code>
+            </dd>
+          </div>
+          <div class="detail-list__row">
+            <dt class="detail-list__label">Leeds folder</dt>
+            <dd class="detail-list__value detail-list__value--warning">
+              Not set
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </div>
+  </form>
+  <button
+    class="btn btn--icon-sm btn--ghost dialog__close"
+    type="button"
+    command="close"
+    commandfor="client"
+    aria-label="Close"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19Z"
+      />
+    </svg>
+  </button>
+</dialog>

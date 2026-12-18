@@ -1,0 +1,57 @@
+/*
+ * Breadcrumbs: where this page sits, with links to the pages above it. The
+ * last item is the current page: plain text with aria-current="page".
+ */
+
+.breadcrumbs__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rs-space-xs);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: normal;
+}
+
+.breadcrumbs__item {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-xs);
+
+  color: var(--rs-color-text-strong);
+}
+
+/* Chevron: the SVG is only a mask shape, its colour comes from the token */
+
+.breadcrumbs__item:not(:last-child)::after {
+  content: "";
+
+  width: var(--rs-size-xs);
+  height: var(--rs-size-xs);
+
+  background-color: var(--rs-breadcrumb-link-color);
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9.4 18 8 16.6l4.6-4.6L8 7.4 9.4 6l6 6z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.breadcrumbs__link {
+  padding: var(--rs-space-xs) 0;
+
+  border-radius: var(--rs-radius-xs);
+
+  color: var(--rs-breadcrumb-link-color);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .breadcrumbs__link:hover {
+    color: var(--rs-breadcrumb-link-color-hover);
+    text-decoration: underline;
+  }
+}
+
+.breadcrumbs__link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}

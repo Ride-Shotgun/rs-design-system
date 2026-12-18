@@ -1,0 +1,319 @@
+<nav class="rail" aria-label="Main">
+  <a class="rail__brand" href="#" aria-label="Ride Shotgun, home"
+    ><svg
+      class="rail__logo"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 800 230"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M501.98 6.44h67.19v24.44h-38.1v13.29h32.61v23h-32.61v14.86h40.14v24.44h-69.23ZM587.64 127.94h29.13v59c0 10.55 5.16 16.52 15.89 16.52s15.89-6 15.89-16.52v-59h29.28v62.23c0 23.75-16.59 39.85-45.17 39.85-28.43 0-45-16.1-45-39.85ZM741.04 183.06v44.85H712.6V126.55h1.38l57.43 46.24v-44.85h28.57V229.3h-1.26ZM250.74 106.42l-14.76-31.1h-8.23v31.1h-28.44v-100h37.77c24.68 0 42.1 11.52 42.1 35.13 0 14.16-6.69 23.74-17.7 29l19.5 35.87Zm-23-75.53v21.38h10.88c5.85 0 11.15-2.5 11.15-10.69 0-7.92-5.3-10.69-11.15-10.69ZM73.32 199.59c0 19-14.22 30.41-40.43 30.41-11.29 0-22.86-2.08-30.66-5.42v-27.77c9.34 5.14 20.49 7.92 29.13 7.92s13.52-1.56 13.52-5.14c0-4.17-6.55-6.11-17.28-10.27C11.43 183.07-.02 176.4-.02 157.24c0-18.75 15.47-31.38 39.31-31.38 10 0 20.35 1.8 27.32 4.72v26.66c-6.14-4-15.48-6.39-24.82-6.39-8.22 0-13.24 2.36-13.24 6.39 0 3.61 6.14 6.11 16.31 10.28 16.19 6.65 28.46 13.46 28.46 32.07ZM167.31 227.92v-38.6h-33.33v38.6h-29.11v-100h29.11V165h33.31v-37.06h29.28v100ZM280.19 125.86c31.64 0 53.67 23.47 53.67 52.07 0 29-22 52.07-53.67 52.07s-53.53-23.05-53.53-52.07c0-28.6 22.03-52.07 53.53-52.07Zm0 77.62c14.78 0 24.25-12.08 24.25-25.55 0-13.19-9.47-25.55-24.25-25.55s-24.21 12.36-24.21 25.55c0 13.47 9.57 25.55 24.21 25.55ZM417.96 127.94h-59.94v24.44h25.65v75.54h29.27v-75.54h24.76l-19.74-24.44zM313.69 0v106.42h29.14V36.06L313.69 0zM524.31 180.17v23.19a66.71 66.71 0 0 1-7.67.42c-16.73 0-25.65-12.36-25.65-25.83 0-13.19 9.34-25.55 27.18-25.55a72.38 72.38 0 0 1 30 6.39v-26.41c-7.8-3.61-18.4-6.53-32.89-6.53-31.51 0-53.53 23.47-53.53 52.07 0 1.54.07 3.05.19 4.55l36.35 44.9a63.66 63.66 0 0 0 18.38 2.62c12.41 0 25.65-2.77 35.41-7.5v-42.32ZM400.35 106.42h14.63c36 0 57.85-21.25 57.85-50s-21.89-50-57.85-50h-35.15v74.65Zm8.63-75.54h5.57c19.38 0 28.86 12.36 28.86 25.55s-9.48 25.55-28.86 25.55h-5.57Z"
+      /></svg
+  ></a>
+
+  <div class="rail__actions">
+    <span class="tooltip tooltip--side"
+      ><button
+        class="rail__action"
+        type="button"
+        command="show-modal"
+        commandfor="command-menu"
+        aria-label="Search"
+        aria-keyshortcuts="Control+K Meta+K"
+      >
+        <svg
+          class="rail__icon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            fill-rule="evenodd"
+            d="m19.6 21-6.3-6.3A6.5 6.5 0 1 1 14.7 13.3l6.3 6.3-1.4 1.4ZM9.5 14a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9Z"
+          />
+        </svg></button
+      ><span class="tooltip__bubble" popover="manual" aria-hidden="true"
+        >Search, Ctrl+K</span
+      ></span
+    >
+    <div class="dropdown">
+      <span class="tooltip tooltip--side"
+        ><button
+          class="rail__action rail__action--primary"
+          type="button"
+          popovertarget="create"
+          aria-haspopup="menu"
+          aria-label="Create"
+        >
+          <svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path fill-rule="evenodd" d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z" />
+          </svg></button
+        ><span class="tooltip__bubble" popover="manual" aria-hidden="true"
+          >Create</span
+        ></span
+      >
+      <div
+        class="popover popover--side menu"
+        id="create"
+        popover
+        role="menu"
+        aria-label="Create"
+      >
+        <button
+          class="menu__item"
+          type="button"
+          role="menuitem"
+          data-value="project"
+        >
+          <svg
+            class="menu__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M9.17 6l2 2H20v10H4V6h5.17M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2Z"
+            /></svg
+          >New project…
+        </button>
+        <button
+          class="menu__item"
+          type="button"
+          role="menuitem"
+          data-value="review"
+        >
+          <svg
+            class="menu__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M20 3h-1V1h-2v2H7V1H5v2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 18H4V10h16v11Zm0-13H4V5h16v3Z"
+            /></svg
+          >New review…
+        </button>
+        <button
+          class="menu__item"
+          type="button"
+          role="menuitem"
+          data-value="people"
+        >
+          <svg
+            class="menu__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5ZM4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25H4.34ZM9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44ZM15 12a3.5 3.5 0 1 0-1.5-6.65 5.48 5.48 0 0 1 0 6.3c.46.22.96.35 1.5.35Z"
+            /></svg
+          >Invite people…
+        </button>
+      </div>
+    </div>
+  </div>
+  <ul class="rail__list">
+    <li>
+      <a class="rail__link" href="#"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M12 5.7 18 10.2V19h-3v-6H9v6H6v-8.8l6-4.5M12 3.2l-8 6V21h7v-6h2v6h7V9.2l-8-6Z"
+            /></svg></span
+        >Home</a
+      >
+    </li>
+    <li>
+      <a class="rail__link" href="#" aria-current="page"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M9.17 6l2 2H20v10H4V6h5.17M10 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-8l-2-2Z"
+            /></svg></span
+        >Projects</a
+      >
+    </li>
+    <li>
+      <a class="rail__link" href="#"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M20 3h-1V1h-2v2H7V1H5v2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 18H4V10h16v11Zm0-13H4V5h16v3Z"
+            /></svg
+          ><span class="badge badge--count rail__count" aria-hidden="true"
+            >2</span
+          ></span
+        >Schedule<span class="visually-hidden">, 2 waiting</span></a
+      >
+    </li>
+    <li>
+      <a class="rail__link" href="#"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M5 20v-9h3v9H5Zm5.5 0V4h3v16h-3Zm5.5 0v-6h3v6h-3Z"
+            /></svg></span
+        >Reports</a
+      >
+    </li>
+    <li>
+      <a class="rail__link" href="#"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M12 2 4 5v6.09c0 5.05 3.41 9.76 8 10.91 4.59-1.15 8-5.86 8-10.91V5l-8-3Zm6 9.09c0 4-2.55 7.7-6 8.83-3.45-1.13-6-4.82-6-8.83v-4.7l6-2.25 6 2.25v4.7Z"
+            /></svg></span
+        >Admin</a
+      >
+    </li>
+  </ul>
+  <ul class="rail__list rail__list--end">
+    <li>
+      <a class="rail__link" href="#"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M11 18h2v-2h-2v2Zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm0-14a4 4 0 0 0-4 4h2a2 2 0 1 1 4 0c0 2-3 1.75-3 5h2c0-2.25 3-2.5 3-5a4 4 0 0 0-4-4Z"
+            /></svg></span
+        >Help</a
+      >
+    </li>
+    <li>
+      <a class="rail__link" href="#"
+        ><span class="rail__chip"
+          ><svg
+            class="rail__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M3 17v2h6v-2H3ZM3 5v2h10V5H3Zm10 16v-2h8v-2h-8v-2h-2v6h2ZM7 9v2H3v2h4v2h2V9H7Zm14 4v-2H11v2h10Zm-6-4h2V7h4V5h-4V3h-2v6Z"
+            /></svg></span
+        >Settings</a
+      >
+    </li>
+  </ul>
+  <div class="rail__tools">
+    <span class="tooltip tooltip--side"
+      ><button
+        class="btn btn--icon-sm btn--ghost"
+        type="button"
+        popovertarget="notifications"
+        aria-haspopup="dialog"
+        aria-label="Notifications, 2 unread"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2Zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4a1.5 1.5 0 0 0-3 0v.68C7.63 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2Zm-2 1H8v-6c0-2.48 1.51-4.5 4-4.5s4 2.02 4 4.5v6Z"
+          /></svg
+        ><span class="badge badge--count btn__count" aria-hidden="true"
+          >2</span
+        ></button
+      ><span class="tooltip__bubble" popover="manual" aria-hidden="true"
+        >Notifications</span
+      ></span
+    >
+    <span class="tooltip tooltip--side"
+      ><button
+        class="btn btn--icon-sm btn--ghost"
+        type="button"
+        popovertarget="appearance"
+        aria-haspopup="dialog"
+        aria-label="Appearance"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path
+            fill-rule="evenodd"
+            d="M12 22a10 10 0 1 1 10-11c0 3.31-2.69 6-6 6h-1.77a.5.5 0 0 0-.37.83c.41.47.64 1.06.64 1.67A2.5 2.5 0 0 1 12 22Zm0-18a8 8 0 1 0 0 16 .5.5 0 0 0 .36-.85 2.5 2.5 0 0 1 1.87-4.15H16c2.21 0 4-1.79 4-4 0-3.86-3.59-7-8-7ZM6.5 13a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm3-4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm5 0a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Zm3 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3Z"
+          />
+        </svg></button
+      ><span class="tooltip__bubble" popover="manual" aria-hidden="true"
+        >Appearance</span
+      ></span
+    >
+    <span class="tooltip tooltip--side"
+      ><button
+        class="avatar"
+        type="button"
+        popovertarget="account"
+        aria-haspopup="menu"
+        aria-label="AM, Alex Morgan, account"
+      >
+        AM</button
+      ><span class="tooltip__bubble" popover="manual" aria-hidden="true"
+        >Account</span
+      ></span
+    >
+  </div>
+</nav>

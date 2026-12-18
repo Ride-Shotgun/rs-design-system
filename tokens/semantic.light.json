@@ -1,84 +1,197 @@
 {
   "color": {
     "surface": {
+      "window": {
+        "$type": "color",
+        "$value": "{color.blue.150}",
+        "$description": "Behind the app, where navigation sits. The only surface a colour theme tints"
+      },
       "page": {
         "$type": "color",
-        "$value": "{color.blue.50}"
+        "$value": "{color.blue.50}",
+        "$description": "The page itself"
       },
       "raised": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.white}",
+        "$description": "What lies on the page: cards, tables, fields"
       },
       "hover": {
         "$type": "color",
-        "$value": "{color.blue.50}"
+        "$value": "{color.blue.50}",
+        "$description": "A row under the pointer"
       },
       "selected": {
         "$type": "color",
-        "$value": "{color.blue.100}"
+        "$value": "{color.blue.100}",
+        "$description": "A row that's chosen"
       },
       "primary-subtle": {
         "$type": "color",
-        "$value": "{color.blue.50}"
+        "$value": "{color.blue.50}",
+        "$description": "A quiet tint of the primary colour"
       },
       "accent-subtle": {
         "$type": "color",
-        "$value": "{color.pink.50}"
+        "$value": "{color.pink.50}",
+        "$description": "A quiet tint of the accent colour"
+      },
+      "hover-overlay": {
+        "$type": "color",
+        "$value": "{color.blue.500-a10}",
+        "$description": "Hover on any surface, glass included"
+      },
+      "group": {
+        "$type": "color",
+        "$value": "{color.black-a5}",
+        "$description": "A quiet group of rows inside a card or dialog"
+      },
+      "accent-subtle-hover": {
+        "$type": "color",
+        "$value": "{color.pink.200}",
+        "$description": "Hover on the accent tint"
+      },
+      "track": {
+        "$type": "color",
+        "$value": "{color.grey.300}",
+        "$description": "The empty part of a progress bar"
+      },
+      "scrim": {
+        "$type": "color",
+        "$value": "{color.black-a25}",
+        "$description": "Dims the page behind a dialog"
       }
     },
     "text": {
       "default": {
         "$type": "color",
-        "$value": "{color.grey.700}"
+        "$value": "{color.grey.700}",
+        "$description": "Body text"
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.black}"
+        "$value": "{color.black}",
+        "$description": "Headings, labels and anything that matters most"
       },
       "subtle": {
         "$type": "color",
-        "$value": "{color.grey.500}"
+        "$value": "{color.grey.650}",
+        "$description": "Hints, captions and placeholders"
       },
       "inverse": {
         "$type": "color",
-        "$value": "{color.white}"
+        "$value": "{color.white}",
+        "$description": "On the opposite of the page"
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.pink.600}"
+        "$value": "{color.pink.800}",
+        "$description": "Accent-coloured text"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.blue.900}",
+        "$description": "On an accent fill"
+      },
+      "on-primary": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$description": "On a primary fill"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.interactive.primary}",
+        "$description": "Links"
+      },
+      "link-accent": {
+        "$type": "color",
+        "$value": "{color.pink.800}",
+        "$description": "Links under the pointer"
+      },
+      "on-danger": {
+        "$type": "color",
+        "$value": "{color.white}",
+        "$description": "On a danger fill"
       }
     },
     "border": {
       "default": {
         "$type": "color",
-        "$value": "{color.grey.300}"
+        "$value": "{color.grey.300}",
+        "$description": "Lines between things"
+      },
+      "control": {
+        "$type": "color",
+        "$value": "{color.grey.450}",
+        "$description": "The edge of a field or checkbox: 3:1 against any surface"
       },
       "strong": {
         "$type": "color",
-        "$value": "{color.grey.500}"
+        "$value": "{color.grey.500}",
+        "$description": "The edge of a field under the pointer"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.pink.600}",
+        "$description": "An accent-coloured edge"
       }
     },
     "interactive": {
       "primary": {
         "$type": "color",
-        "$value": "{color.blue.500}"
+        "$value": "{color.blue.500}",
+        "$description": "Switches, checkboxes, the secondary button"
       },
       "primary-hover": {
         "$type": "color",
-        "$value": "{color.blue.600}"
+        "$value": "{color.blue.600}",
+        "$description": "Under the pointer"
       },
       "accent": {
         "$type": "color",
-        "$value": "{color.pink.500}"
+        "$value": "{color.pink.500}",
+        "$description": "The one main action on a page"
       },
       "accent-hover": {
         "$type": "color",
-        "$value": "{color.pink.600}"
+        "$value": "{color.pink.600}",
+        "$description": "Under the pointer"
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{color.blue.700}",
+        "$description": "While pressed"
+      },
+      "accent-active": {
+        "$type": "color",
+        "$value": "{color.pink.700}",
+        "$description": "While pressed"
+      },
+      "off": {
+        "$type": "color",
+        "$value": "{color.grey.500}",
+        "$description": "A switch that's off"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.700}",
+        "$description": "Actions that can't be undone"
+      },
+      "danger-hover": {
+        "$type": "color",
+        "$value": "{color.red.800}",
+        "$description": "Under the pointer"
+      },
+      "danger-active": {
+        "$type": "color",
+        "$value": "{color.red.900}",
+        "$description": "While pressed"
       }
     },
     "focus": {
       "$type": "color",
-      "$value": "{color.pink.500}"
+      "$value": "{color.interactive.primary}",
+      "$description": "The focus ring, on every control"
     },
     "status": {
       "neutral-bg": {
@@ -137,12 +250,263 @@
         "$type": "color",
         "$value": "{color.red.700}"
       }
+    },
+    "backdrop": {
+      "start": {
+        "$type": "color",
+        "$value": "{color.pink.500-a30}",
+        "$description": "Bottom left of the window"
+      },
+      "middle": {
+        "$type": "color",
+        "$value": "{color.violet.800-a20}",
+        "$description": "Top right of the window"
+      },
+      "end": {
+        "$type": "color",
+        "$value": "{color.blue.300-a20}",
+        "$description": "Top left of the window"
+      }
     }
   },
   "space": {
     "gutter": {
       "$type": "dimension",
-      "$value": "{space.sm}"
+      "$value": "{space.sm}",
+      "$description": "The page's side margins on small screens"
+    }
+  },
+  "size": {
+    "control-sm": {
+      "$type": "dimension",
+      "$value": "{size.lg}",
+      "$description": "Height of fields and small buttons"
+    },
+    "control-lg": {
+      "$type": "dimension",
+      "$value": "{size.xl}",
+      "$description": "Height of large buttons"
+    }
+  },
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": "{opacity.50}",
+      "$description": "Anything that can't be used"
+    }
+  },
+  "motion": {
+    "duration-press": {
+      "$type": "duration",
+      "$value": "{duration.100}",
+      "$description": "Going down under a press"
+    },
+    "duration-state": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "A change of colour or shade"
+    },
+    "ease-state": {
+      "$type": "cubicBezier",
+      "$value": "{ease.standard}",
+      "$description": "Goes with duration-state"
+    },
+    "scale-press": {
+      "$type": "number",
+      "$value": 0.97,
+      "$description": "How far a pressed button shrinks"
+    },
+    "duration-enter": {
+      "$type": "duration",
+      "$value": "{duration.300}",
+      "$description": "Something new fading in"
+    },
+    "duration-loop": {
+      "$type": "duration",
+      "$value": "{duration.1500}",
+      "$description": "One turn of a loop, such as a skeleton"
+    },
+    "ease-enter": {
+      "$type": "cubicBezier",
+      "$value": "{ease.emphasized}",
+      "$description": "Goes with duration-enter"
+    },
+    "scale-enter": {
+      "$type": "number",
+      "$value": 0.96,
+      "$description": "How small a menu or dialog starts"
+    },
+    "distance-sm": {
+      "$type": "dimension",
+      "$value": "{space.xs}",
+      "$description": "A small shift"
+    },
+    "distance-md": {
+      "$type": "dimension",
+      "$value": "{space.sm}",
+      "$description": "How far a toast rises"
+    },
+    "duration-exit": {
+      "$type": "duration",
+      "$value": "{duration.200}",
+      "$description": "Leaving: quicker than arriving"
+    }
+  },
+  "shadow": {
+    "raised": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "0",
+          "blur": "0",
+          "spread": "1px",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "1px",
+          "blur": "2px",
+          "spread": "0",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "4px",
+          "blur": "14px",
+          "spread": "-8px",
+          "color": "{color.black-a10}"
+        }
+      ],
+      "$description": "Cards, tables and the page itself"
+    },
+    "raised-hover": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "0",
+          "blur": "0",
+          "spread": "1px",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "4px",
+          "blur": "16px",
+          "spread": "0",
+          "color": "{color.black-a10}"
+        }
+      ],
+      "$description": "A card under the pointer"
+    },
+    "glass": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "0",
+          "blur": "0",
+          "spread": "1px",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "1px",
+          "blur": "3px",
+          "spread": "0",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "8px",
+          "blur": "24px",
+          "spread": "0",
+          "color": "{color.black-a10}"
+        }
+      ],
+      "$description": "Toolbars and the tab bar"
+    },
+    "overlay": {
+      "$type": "shadow",
+      "$value": [
+        {
+          "offsetX": "0",
+          "offsetY": "0",
+          "blur": "0",
+          "spread": "1px",
+          "color": "{color.black-a5}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "2px",
+          "blur": "8px",
+          "spread": "0",
+          "color": "{color.black-a10}"
+        },
+        {
+          "offsetX": "0",
+          "offsetY": "12px",
+          "blur": "40px",
+          "spread": "0",
+          "color": "{color.black-a15}"
+        }
+      ],
+      "$description": "Menus, dialogs and toasts"
+    }
+  },
+  "glass": {
+    "opacity": {
+      "$type": "number",
+      "$value": 0.62,
+      "$description": "Bars over a solid page"
+    },
+    "opacity-thick": {
+      "$type": "number",
+      "$value": 0.8,
+      "$description": "Menus, popovers and toasts, which hold small text"
+    },
+    "opacity-dense": {
+      "$type": "number",
+      "$value": 0.86,
+      "$description": "Dialogs and drawers, which hold forms"
+    },
+    "opacity-clear": {
+      "$type": "number",
+      "$value": 0.16,
+      "$description": "Over pictures only"
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.md}",
+      "$description": "Behind bars"
+    },
+    "blur-thick": {
+      "$type": "dimension",
+      "$value": "{blur.lg}",
+      "$description": "Behind menus and dialogs"
+    },
+    "blur-clear": {
+      "$type": "dimension",
+      "$value": "{blur.sm}",
+      "$description": "Over pictures"
+    },
+    "saturation": {
+      "$type": "number",
+      "$value": 1.8,
+      "$description": "Keeps colours alive behind the blur"
+    },
+    "highlight": {
+      "$type": "color",
+      "$value": "{color.white-a80}",
+      "$description": "The thin line of light along the edge"
     }
   }
 }

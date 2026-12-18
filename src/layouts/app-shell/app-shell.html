@@ -1,5 +1,16 @@
-<div class="app-shell">
-  <header class="app-shell__header" data-slot="header"></header>
-  <aside class="app-shell__sidebar" data-slot="sidebar"></aside>
-  <main class="app-shell__main" data-slot="main"></main>
+<div class="app-shell backdrop">
+  <a class="btn btn--lg btn--secondary app-shell__skip" href="#main"
+    >Skip navigation</a
+  >
+  <div class="app-shell__sidebar" data-slot="sidebar"></div>
+  <div class="app-shell__content">
+    <header class="app-shell__header" data-slot="header"></header>
+    <main
+      class="app-shell__main"
+      id="main"
+      tabindex="-1"
+      data-slot="main"
+    ></main>
+  </div>
+  <div class="app-shell__tabs" data-slot="tabs"></div>
 </div>

@@ -1,0 +1,120 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Do, Dont, Lead, Pair, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Forms" />
+
+# Forms
+
+<Lead>
+  Nobody enjoys a form. The best ones are short, remember what they've been
+  told, and never make people do the same thing twice.
+</Lead>
+
+The [Form pattern](?path=/docs/patterns-form--docs) puts everything on this page
+together.
+
+## Ask for less
+
+Every field costs time, and every field can be wrong. Before you add one, ask who will
+use the answer. If nobody can say, leave it out. If it can wait, ask for it when it's
+needed: a project needs a name today and a delivery date next week.
+
+## One column
+
+People fill in a form from top to bottom. Two columns make them choose a direction, and
+some will miss the right-hand side altogether. The exception is two halves of one
+answer, such as a start and an end date.
+
+- **Labels go above their field.** The eye moves straight down, and there's room for long words in any window.
+- **A field is as wide as its answer.** A year doesn't need half a screen. The width is a hint at what's expected.
+- **Group fields** with a heading when there are more than about seven.
+
+## Labels, hints and placeholders
+
+<Table
+  label="Text around a field"
+  head={["Text", "What it's for", "When it's visible"]}
+  rows={[
+    ["Label", "What to enter. One to three words", "Always"],
+    [
+      "Hint",
+      "What people need to know before they answer, such as a format",
+      "Always, under the field",
+    ],
+    [
+      "Placeholder",
+      "An example, if one helps. Never anything that's needed",
+      "Only while the field is empty",
+    ],
+    [
+      "Error",
+      "What's wrong and how to fix it",
+      "From the mistake until it's fixed",
+    ],
+  ]}
+/>
+
+<Pair>
+  <Do
+    html={`<div style="width: 16rem"><label class="form-label" for="label-do">Delivery address</label><input class="form-field text-input" id="label-do" type="text" /><p class="form-hint">Where the drive should be sent.</p></div>`}
+  >
+    The label and the hint stay while people type, and when they check their
+    answers.
+  </Do>
+  <Dont
+    html={`<div style="width: 16rem"><input class="form-field text-input" aria-label="Delivery address" type="text" placeholder="Delivery address, where to send the drive" /></div>`}
+  >
+    Use the placeholder as the label. It's gone as soon as it's needed.
+  </Dont>
+</Pair>
+
+**Mark what's required** with an asterisk, and leave the rest alone. If nearly everything
+is required, mark what's optional instead, in words: _Job title (optional)_.
+
+## Help before it goes wrong
+
+- **Accept what people type.** Spaces in a phone number, a comma in an amount, a capital in an email address: clean them up yourself.
+- **Use the right type** (`email`, `tel`, `number`, `date`) and `autocomplete`. The browser then fills in half of it, and phones show the right keyboard.
+- **Say the limits first.** _Up to 2 GB_ belongs in the hint, not in the error.
+
+## When something is wrong
+
+- **Check a field when people leave it**, not while they're typing. Nobody's email address is valid after three letters.
+- **Once there's an error, check on every key.** It should go away at the moment it's fixed.
+- **Check everything on Save**, and move focus to the first field with an error.
+- **Put the message under the field**, and say what to do: _Enter a date after 12 March 2027_. The red border helps to find it; the words do the work.
+- **Never empty a field that was wrong.** People want to correct it, not start again.
+
+In HTML, an error needs three things: the class, `aria-invalid="true"`, and
+`aria-describedby` with the id of the message. See
+[Form Error](?path=/docs/components-forms-form-error--docs).
+
+## Saving
+
+<Table
+  label="How a form is saved"
+  head={["If people are", "Save", "Because"]}
+  rows={[
+    [
+      "Changing one setting",
+      "At once, with no button",
+      "One change is one decision",
+    ],
+    [
+      "Filling in something that belongs together",
+      "With a button",
+      "Half an answer isn't an answer, and they may want to think again",
+    ],
+    [
+      "Writing for a long time",
+      "As they go, and say when it was saved",
+      "Losing an hour of work is worse than anything else a tool can do",
+    ],
+  ]}
+/>
+
+**Protect what's been typed.** If someone leaves a form with changes in it, ask first:
+_Leave without saving?_ with _Keep editing_ and _Leave_. If they haven't changed
+anything, let them go without a word.
+
+If saving fails, everything stays where it was, with a message saying so.

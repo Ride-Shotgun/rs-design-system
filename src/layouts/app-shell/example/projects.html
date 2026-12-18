@@ -1,0 +1,73 @@
+<header class="page-header">
+  <div class="page-header__text">
+    <h1 class="page-header__title">Projects</h1>
+    <p class="page-header__description">
+      Everything in production, newest first.
+    </p>
+  </div>
+  <div class="page-header__actions">
+    <button
+      class="btn btn--lg btn--primary"
+      type="button"
+      command="show-modal"
+      commandfor="new-project"
+    >
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z"
+        /></svg
+      >New project
+    </button>
+  </div>
+</header>
+<div class="grid grid--xs grid--fit">
+  <dl class="stat">
+    <dt class="stat__label">In production</dt>
+    <dd class="stat__value">12</dd>
+    <dd class="stat__caption">across 5 clients</dd>
+  </dl>
+  <dl class="stat">
+    <dt class="stat__label">Waiting for review</dt>
+    <dd class="stat__value">3</dd>
+    <dd class="stat__caption">oldest from Tuesday</dd>
+  </dl>
+  <dl class="stat stat--warning">
+    <dt class="stat__label">Needs changes</dt>
+    <dd class="stat__value">2</dd>
+    <dd class="stat__caption">due this week</dd>
+  </dl>
+  <dl class="stat stat--danger">
+    <dt class="stat__label">Overdue</dt>
+    <dd class="stat__value">1</dd>
+    <dd class="stat__caption">since 10 March</dd>
+  </dl>
+</div>
+<div class="stack">
+  <div class="stack stack--row stack--sm">
+    <div data-include="search" data-placeholder="Search projects"></div>
+    <span class="select select--pill"
+      ><select class="form-field select__input" aria-label="Status">
+        <option>Any status</option>
+        <option>In progress</option>
+        <option>Needs changes</option>
+        <option>Approved</option>
+      </select></span
+    >
+    <span class="select select--pill"
+      ><select class="form-field select__input" aria-label="Client">
+        <option>Any client</option>
+        <option>Accora</option>
+        <option>AkzoNobel</option>
+        <option>34 St John</option>
+      </select></span
+    >
+  </div>
+  <div data-include="data-table"></div>
+</div>
+<div data-include="pagination"></div>

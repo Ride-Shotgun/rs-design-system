@@ -1,0 +1,37 @@
+/*
+ * Empty state: what to show when there's nothing yet. Say what will appear
+ * here and offer the way to add the first one. For a search with no
+ * results, say so and offer to clear it instead.
+ */
+
+.empty-state {
+  display: grid;
+  justify-items: center;
+  max-width: var(--rs-empty-state-max-width);
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-xl) var(--rs-space-md);
+  margin-inline: auto;
+
+  line-height: var(--rs-line-height-body);
+  text-align: center;
+}
+
+.empty-state__icon {
+  width: var(--rs-size-xl);
+  height: var(--rs-size-xl);
+
+  fill: var(--rs-color-text-subtle);
+}
+
+.empty-state__title {
+  font-size: var(--rs-font-size-md);
+  font-weight: var(--rs-font-weight-semibold);
+}
+
+.empty-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--rs-space-sm);
+  margin-top: var(--rs-space-sm);
+}

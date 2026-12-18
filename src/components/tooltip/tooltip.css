@@ -1,0 +1,67 @@
+/*
+ * Tooltip: a few words that name or explain a control, on hover and on
+ * keyboard focus. Touch screens have no hover, so never put anything in a
+ * tooltip that people need to get the job done.
+ *
+ * initTooltip (tooltip.js) shows and hides it. On an icon button the tooltip
+ * repeats the aria-label, so it's aria-hidden. When it adds something else,
+ * give it an id and point the control's aria-describedby at it.
+ *
+ *   --side  opens beside the control, for the Rail
+ */
+
+.tooltip {
+  display: inline-flex;
+
+  anchor-name: --rs-tooltip;
+  anchor-scope: --rs-tooltip;
+}
+
+.tooltip__bubble {
+  width: max-content;
+  max-width: var(--rs-tooltip-max-width);
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+
+  background-color: var(--rs-tooltip-bg);
+  border: none;
+  border-radius: var(--rs-tooltip-radius);
+  opacity: 0;
+
+  font-size: var(--rs-font-size-xs);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-tooltip-text);
+
+  transition:
+    opacity var(--rs-motion-duration-press) var(--rs-motion-ease-state),
+    display var(--rs-motion-duration-press) allow-discrete,
+    overlay var(--rs-motion-duration-press) allow-discrete;
+}
+
+.tooltip__bubble:popover-open {
+  opacity: 1;
+}
+
+@starting-style {
+  .tooltip__bubble:popover-open {
+    opacity: 0;
+  }
+}
+
+@supports (position-area: block-start) {
+  .tooltip__bubble {
+    inset: auto;
+
+    margin: var(--rs-space-xs) 0;
+
+    position-anchor: --rs-tooltip;
+    position-area: block-start;
+    position-try-fallbacks: flip-block;
+  }
+
+  .tooltip--side .tooltip__bubble {
+    margin: 0 var(--rs-space-sm);
+
+    position-area: inline-end;
+    position-try-fallbacks: flip-inline;
+  }
+}

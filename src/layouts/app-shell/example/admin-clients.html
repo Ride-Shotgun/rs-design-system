@@ -1,0 +1,166 @@
+<header class="page-header">
+  <div class="page-header__text">
+    <h1 class="page-header__title">Clients</h1>
+    <p class="page-header__description">
+      Who the work is for. Every project belongs to one.
+    </p>
+  </div>
+  <div class="page-header__actions">
+    <button class="btn btn--lg btn--primary" type="button">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z"
+        /></svg
+      >New client
+    </button>
+  </div>
+</header>
+<div class="stack">
+  <div class="stack stack--row stack--sm">
+    <div data-include="search" data-placeholder="Search clients"></div>
+    <span class="select select--pill"
+      ><select class="form-field select__input" aria-label="Status">
+        <option>Any status</option>
+        <option>Active</option>
+        <option>Paused</option>
+      </select></span
+    >
+  </div>
+  <div class="data-table">
+    <div class="data-table__toolbar">
+      <p data-count role="status">4 clients</p>
+    </div>
+    <div class="table-wrapper" role="region" aria-label="Clients" tabindex="0">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Client<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Code<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Status<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Last change<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading table__heading--number" scope="col">
+              <button class="data-table__sort" type="button">
+                Projects<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table__row">
+            <th class="table__cell table__cell--title" scope="row">
+              <a class="table__link" href="#">34 St John</a>
+            </th>
+            <td class="table__cell"><code class="code">34SJ</code></td>
+            <td class="table__cell">
+              <span class="badge badge--muted">Paused</span>
+            </td>
+            <td class="table__cell" data-sort-value="2026-12-01">
+              December 2026
+            </td>
+            <td class="table__cell table__cell--number">1</td>
+          </tr>
+          <tr class="table__row">
+            <th class="table__cell table__cell--title" scope="row">
+              <a class="table__link" href="#">Accora</a>
+            </th>
+            <td class="table__cell"><code class="code">ACC</code></td>
+            <td class="table__cell">
+              <span class="badge badge--success">Active</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-03-09">Today</td>
+            <td class="table__cell table__cell--number">3</td>
+          </tr>
+          <tr class="table__row">
+            <th class="table__cell table__cell--title" scope="row">
+              <a class="table__link" href="#">AkzoNobel</a>
+            </th>
+            <td class="table__cell"><code class="code">AKZ</code></td>
+            <td class="table__cell">
+              <span class="badge badge--success">Active</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-03-04">4 March</td>
+            <td class="table__cell table__cell--number">2</td>
+          </tr>
+          <tr class="table__row">
+            <th class="table__cell table__cell--title" scope="row">
+              <a class="table__link" href="#">John Lewis</a>
+            </th>
+            <td class="table__cell"><code class="code">JL</code></td>
+            <td class="table__cell">
+              <span class="badge badge--success">Active</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-03-09">Today</td>
+            <td class="table__cell table__cell--number">6</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

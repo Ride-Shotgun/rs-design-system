@@ -1,0 +1,160 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Feedback" />
+
+# Feedback
+
+<Lead>
+  After everything people do, they wonder: did it work? Answer before they have
+  to ask, in the place where they're looking, and no louder than it deserves.
+</Lead>
+
+## Which message?
+
+<Table
+  label="Choosing a message"
+  head={["What you want to say", "Use", "How long it stays"]}
+  rows={[
+    [
+      "It worked, and you can see it",
+      "Nothing. The new row in the table is the message",
+      "",
+    ],
+    [
+      "It worked, and you can't see it",
+      <a href="?path=/docs/components-feedback-toast--docs">Toast</a>,
+      "Six seconds, and longer while the pointer or the keyboard is on it. With an Undo button, until it's closed",
+    ],
+    [
+      "It didn't work",
+      <>
+        <a href="?path=/docs/components-feedback-toast--docs">Toast</a>, or an
+        error under the field
+      </>,
+      "Until it's closed or fixed",
+    ],
+    [
+      "Something on this page needs attention",
+      <a href="?path=/docs/components-feedback-alert--docs">Alert</a>,
+      "As long as it's true",
+    ],
+    [
+      "This will be gone for good. Are you sure?",
+      <a href="?path=/docs/components-feedback-confirmation--docs">
+        Confirmation
+      </a>,
+      "Until it's answered",
+    ],
+    [
+      "Something happened while you were away",
+      <a href="?path=/docs/components-feedback-notifications--docs">
+        Notifications
+      </a>,
+      "Until it's read",
+    ],
+    [
+      "This is how it's going",
+      <a href="?path=/docs/components-data-display-badge--docs">Badge</a>,
+      "As long as the thing itself",
+    ],
+  ]}
+/>
+
+**Say it once.** A toast, a notification and an email about the same comment are two
+messages too many.
+
+**A toast isn't the place for anything important.** It goes away, and people look
+elsewhere. If they have to act on it, it belongs on the page.
+
+## Waiting
+
+How long something takes decides what to show. The same spinner that's reassuring after
+two seconds is annoying after a tenth of one.
+
+<Table
+  label="What to show while people wait"
+  head={["It takes", "Show", "Because"]}
+  rows={[
+    ["Up to 0.1 s", "The result", "It feels like they did it themselves"],
+    [
+      "Up to half a second",
+      "Nothing extra",
+      "They notice, and don't mind. A spinner would only flash",
+    ],
+    [
+      "Up to five seconds",
+      <>
+        A{" "}
+        <a href="?path=/docs/components-data-display-skeleton--docs">
+          Skeleton
+        </a>{" "}
+        for content, a busy button for an action
+      </>,
+      "They need to know that it's working",
+    ],
+    [
+      "Longer",
+      <>
+        A <a href="?path=/docs/components-feedback-progress--docs">Progress</a>{" "}
+        bar, and how much is left if you know it
+      </>,
+      "They want to decide whether to wait or get a coffee",
+    ],
+    [
+      "Minutes",
+      "Let them leave, and send a notification when it's done",
+      "Nobody should have to watch a bar",
+    ],
+  ]}
+/>
+
+- **A skeleton has the shape of what's coming**, so that nothing jumps when it arrives.
+- **Never invent progress.** A bar that stops at 99% is the end of trust in bars.
+- **Keep the old content while you refresh it.** Grey lines in place of a table that was fine a second ago look like something was lost.
+
+## When it goes wrong
+
+1. Say what happened and what to do. See [Writing](?path=/docs/foundations-writing--docs).
+2. Say it where people are looking: under the field, in the card, on the page. A toast only if the place is gone.
+3. Keep everything they entered.
+4. Offer the next step as a button: _Try again_.
+
+If only one part of a page fails, only that part shows it. The rest keeps working.
+
+## Nothing to show
+
+An [Empty State](?path=/docs/components-data-display-empty-state--docs) isn't an error. There
+are three kinds, and each needs other words.
+
+<Table
+  label="Kinds of empty"
+  head={["Why it's empty", "Say", "Offer"]}
+  rows={[
+    [
+      "Nothing has been made yet",
+      "What will be here",
+      "The way to make the first one",
+    ],
+    [
+      "Nothing matches the search or filters",
+      "What was searched for",
+      "Clear search, or Clear filters",
+    ],
+    [
+      "Everything is done",
+      "That it's done: You're all caught up",
+      "Nothing. Let them enjoy it",
+    ],
+  ]}
+/>
+
+## Notifications
+
+A notification asks for a moment of someone's day. Send one when **another person** did
+something, or something **finished or failed** while they weren't looking, and it
+concerns them. Not for what they did themselves, and not to bring them back to the tool.
+
+- **Let people choose** what they hear about, in Settings.
+- **Ask for desktop alerts only when someone turns them on.** A browser's question on the first visit is always answered with no, and that answer is hard to take back.
+- **Every one leads somewhere**: to the comment itself, not to a page where it can be searched for.

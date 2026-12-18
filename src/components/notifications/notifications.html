@@ -1,0 +1,190 @@
+<div
+  class="popover popover--side notifications"
+  id="notifications"
+  popover
+  role="dialog"
+  aria-labelledby="notifications-title"
+>
+  <header class="notifications__header">
+    <div class="notifications__heading">
+      <h2 class="notifications__title" id="notifications-title">
+        Notifications
+      </h2>
+      <p class="notifications__summary" role="status">2 unread</p>
+    </div>
+    <div class="notifications__controls">
+      <fieldset class="segmented">
+        <legend class="visually-hidden">Show</legend>
+        <label class="segmented__option"
+          ><input
+            class="visually-hidden"
+            type="radio"
+            name="notifications-show"
+            value="all"
+            checked
+          />All</label
+        >
+        <label class="segmented__option"
+          ><input
+            class="visually-hidden"
+            type="radio"
+            name="notifications-show"
+            value="unread"
+          />Unread</label
+        >
+      </fieldset>
+      <span class="tooltip"
+        ><button
+          class="btn btn--icon-sm btn--ghost"
+          type="button"
+          data-read-all
+          aria-label="Mark all as read"
+        >
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="m18 7-1.41-1.41-6.34 6.34 1.41 1.41L18 7Zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41ZM.41 13.41 6 19l1.41-1.41L1.83 12 .41 13.41Z"
+            />
+          </svg></button
+        ><span class="tooltip__bubble" popover="manual" aria-hidden="true"
+          >Mark all as read</span
+        ></span
+      >
+    </div>
+  </header>
+  <ul class="notifications__list">
+    <li class="notifications__item notifications__item--unread" data-id="1">
+      <a class="notifications__link" href="#"
+        ><span class="notifications__icon"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M20 2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h14l4 4V4a2 2 0 0 0-2-2Zm0 15.17L18.83 16H4V4h16v13.17Z"
+            /></svg></span
+        ><span class="notifications__content"
+          ><span class="notifications__subject"
+            >Jo Lee commented on Spring campaign</span
+          ><span
+            >“The grade on shot 12 is close. Can we warm it up a little?”</span
+          ><time class="notifications__time" datetime="2027-03-09T14:20"
+            >10 minutes ago</time
+          ></span
+        ><span class="notifications__unread"
+          ><span class="visually-hidden">Unread</span></span
+        ></a
+      >
+    </li>
+    <li class="notifications__item notifications__item--unread" data-id="2">
+      <a class="notifications__link" href="#"
+        ><span class="notifications__icon notifications__icon--success"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm4.59-12.42L10 14.17l-2.59-2.58L6 13l4 4 8-8-1.41-1.42Z"
+            /></svg></span
+        ><span class="notifications__content"
+          ><span class="notifications__subject"
+            >Accora approved Product launch film</span
+          ><span>All 20 shots are approved and ready to deliver.</span
+          ><time class="notifications__time" datetime="2027-03-09T13:05"
+            >1 hour ago</time
+          ></span
+        ><span class="notifications__unread"
+          ><span class="visually-hidden">Unread</span></span
+        ></a
+      >
+    </li>
+    <li class="notifications__item" data-id="3">
+      <a class="notifications__link" href="#"
+        ><span class="notifications__icon notifications__icon--warning"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M20 3h-1V1h-2v2H7V1H5v2H4a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Zm0 18H4V10h16v11Zm0-13H4V5h16v3Z"
+            /></svg></span
+        ><span class="notifications__content"
+          ><span class="notifications__subject"
+            >Brand stills is due tomorrow</span
+          ><span>Three shots still need changes.</span
+          ><time class="notifications__time" datetime="2027-03-08T09:00"
+            >Yesterday</time
+          ></span
+        ><span class="notifications__unread"
+          ><span class="visually-hidden">Unread</span></span
+        ></a
+      >
+    </li>
+    <li class="notifications__item" data-id="4">
+      <a class="notifications__link" href="#"
+        ><span class="notifications__icon"
+          ><svg
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path
+              fill-rule="evenodd"
+              d="M9 13.75c-2.34 0-7 1.17-7 3.5V19h14v-1.75c0-2.33-4.66-3.5-7-3.5ZM4.34 17c.84-.58 2.87-1.25 4.66-1.25s3.82.67 4.66 1.25H4.34ZM9 12a3.5 3.5 0 1 0 0-7 3.5 3.5 0 0 0 0 7Zm0-5a1.5 1.5 0 1 1 0 3 1.5 1.5 0 0 1 0-3Zm7.04 6.81c1.16.84 1.96 1.96 1.96 3.44V19h4v-1.75c0-2.02-3.5-3.17-5.96-3.44ZM15 12a3.5 3.5 0 1 0-1.5-6.65 5.48 5.48 0 0 1 0 6.3c.46.22.96.35 1.5.35Z"
+            /></svg></span
+        ><span class="notifications__content"
+          ><span class="notifications__subject"
+            >Priya Kaur added you to Winter lookbook</span
+          ><span>You can edit shots and invite reviewers.</span
+          ><time class="notifications__time" datetime="2027-03-07T16:40"
+            >7 March</time
+          ></span
+        ><span class="notifications__unread"
+          ><span class="visually-hidden">Unread</span></span
+        ></a
+      >
+    </li>
+  </ul>
+  <div class="empty-state notifications__empty" hidden>
+    <svg
+      class="empty-state__icon"
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill-rule="evenodd"
+        d="m18 7-1.41-1.41-6.34 6.34 1.41 1.41L18 7Zm4.24-1.41L11.66 16.17 7.48 12l-1.41 1.41L11.66 19l12-12-1.42-1.41ZM.41 13.41 6 19l1.41-1.41L1.83 12 .41 13.41Z"
+      />
+    </svg>
+    <p class="empty-state__title">You're all caught up</p>
+    <p>Comments, approvals and deadlines on your projects appear here.</p>
+  </div>
+  <footer class="notifications__footer">
+    <label class="switch"
+      ><input
+        class="switch__input"
+        type="checkbox"
+        role="switch"
+        name="desktop-alerts"
+      /><span class="switch__label">Desktop alerts</span></label
+    >
+    <a class="text-btn text-btn--lg text-btn--secondary" href="#">View all</a>
+  </footer>
+</div>

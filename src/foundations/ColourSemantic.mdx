@@ -1,12 +1,190 @@
 import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
-import { renderSemanticColours } from "./token-docs.js"
+import { Do, Dont, Lead, Pair, Table } from "../../.storybook/docs-blocks.mdx"
+import {
+  renderColourRoles,
+  renderStatuses,
+  renderSurfaces,
+} from "./token-docs.js"
 
-<Meta title="Foundations/Colour/Semantic" />
+<Meta title="Foundations/Colour/Using colour" />
+
+# Using colour
+
+<Lead>
+  Colour is the loudest thing an interface can say. We use it for three
+  messages: this is the main action, this is what you chose, and this is how
+  it's going. Everything else is neutral.
+</Lead>
+
+## Four jobs
+
+Every colour has a job, and it has no other. That's what makes colour mean
+something: if pink is only ever the main action, people find the main action without
+reading.
+
+<Table
+  label="What each colour is for"
+  head={["Colour", "Its job", "Where you see it", "Never for"]}
+  rows={[
+    [
+      "Accent",
+      "The one main action, and what's new",
+      "The primary button, counts, the dot on something unread",
+      "Headings, decoration, large areas",
+    ],
+    [
+      "Primary",
+      "What can be switched or chosen, and is",
+      "Switches, checkboxes, the chosen day, links, progress",
+      "A second main action",
+    ],
+    [
+      "Status",
+      "How something is going",
+      "Badges, alerts, errors",
+      "Anything that isn't a status",
+    ],
+    ["Neutral", "Everything else", "Pages, cards, text, lines", ""],
+  ]}
+/>
+
+**Choose by the job, not by the look.** The names say what a colour does:
+`--rs-color-text-subtle`, not _light grey_. The value behind a name changes in dark
+mode and in every theme, and only the job stays the same. If you pick one because it
+happens to look right, it will look wrong somewhere else.
+
+## Colour is never alone
+
+About one man in twelve sees red and green as nearly the same, and everybody loses
+colour in bright sun or on a poor projector. So colour repeats a message that's
+already there in words, an icon or a shape. It never carries one by itself.
+
+<Pair>
+  <Do
+    html={`<div class="stack stack--row stack--sm"><span class="badge badge--success">Approved</span><span class="badge badge--danger">Overdue</span></div>`}
+  >
+    The word says it. The colour makes it quick to find.
+  </Do>
+  <Dont
+    html={`<div class="stack stack--row"><span class="badge badge--success" style="width: 1.5rem; padding: 0"></span><span class="badge badge--danger" style="width: 1.5rem; padding: 0"></span></div>`}
+  >
+    Leave it to the colour. Some people see two dots that look the same.
+  </Dont>
+</Pair>
+
+## Surfaces
+
+A page has three levels, each a little lighter than the one behind it. Lighter means
+nearer, in light and in dark, as if there were a lamp above the screen. The window
+carries the theme's colour; the page and everything on it stay neutral, so that the
+colours in the work look right.
 
 <Unstyled>
-  <div className="rs-docs">
-    <h1 className="rs-docs__title">Colour: semantic</h1>
-    <p className="rs-docs__lead">Colours named by what they do. Each one references a primitive, and the reference can change per theme. A dash in the Dark column means the light reference is used in both themes. The swatches follow the theme toggle in the toolbar.</p>
-    <div className="rs-docs__body" dangerouslySetInnerHTML={{ __html: renderSemanticColours() }} />
-  </div>
+  <div dangerouslySetInnerHTML={{ __html: renderSurfaces() }} />
 </Unstyled>
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("surface") }} />
+</Unstyled>
+
+## Text
+
+Three strengths do nearly everything. Use _strong_ for what people look for,
+_default_ for what they read, and _subtle_ for what they can skip. If everything is
+strong, nothing is; on most pages, only titles, names and numbers are.
+
+All three reach 4.5:1 against every surface they're used on, subtle text too. Quiet
+doesn't mean hard to read.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("text") }} />
+</Unstyled>
+
+## Borders
+
+Lines between things are faint, because they only help the eye along. The edge of a
+field is darker, at 3:1, because it's the only thing that shows where the field is.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("border") }} />
+</Unstyled>
+
+## Controls
+
+_Accent_ is for the one main action. _Primary_ is for everything else that can be
+switched, ticked or chosen. Keeping them apart means that a page full of settings
+doesn't look like a page full of main actions.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("interactive") }} />
+</Unstyled>
+
+## Status
+
+Status colours are the same in every theme. Someone who likes green can have a green
+app, and red still means trouble in it.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderStatuses() }} />
+</Unstyled>
+
+<Table
+  label="What each status means"
+  head={["Status", "Means", "For example"]}
+  rows={[
+    [
+      "Success",
+      "Finished, and nothing more to do",
+      "Approved, Delivered, Active",
+    ],
+    ["Warning", "Someone should act soon", "Needs changes, Due tomorrow"],
+    ["Danger", "Something is wrong now", "Overdue, Failed, Rejected"],
+    ["Info", "It's going on, and that's fine", "In progress, Invited"],
+    ["Discovery", "New, or worth a look", "Beta, New"],
+    ["Neutral", "A plain label", "Draft, a type or a category"],
+    ["Muted", "Over, or out of use", "Archived, Suspended, Paused"],
+  ]}
+/>
+
+Use _danger_ sparingly. A table where half the rows are red has no red rows.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("status") }} />
+</Unstyled>
+
+## Focus
+
+One colour for the ring around whatever the keyboard is on. It's the primary colour
+and not the accent, so a focused button isn't mistaken for a more important one.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("focus") }} />
+</Unstyled>
+
+## Backdrop
+
+The theme's colours in the corners of the window. They're the only place where
+colour is there for its own sake, which is why they stay behind the navigation and
+fade out at the top of the page. See
+[Backdrop](?path=/docs/components-layout-backdrop--docs).
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderColourRoles("backdrop") }} />
+</Unstyled>
+
+## Dark mode
+
+Dark isn't light turned inside out. Only the window is black. Pages and cards are dark
+grey, because white text on pure black seems to glow. What's nearer is lighter, since a
+shadow can't be seen on a dark page. Colours are softer, because strong ones vibrate
+against a dark background.
+
+You get this by using semantic colours. Don't write styles for dark mode in a
+component: if something looks wrong there, the token is wrong.
+
+## Checked, not estimated
+
+`npm run check:contrast` measures every pair of colours the components use, in every
+theme, light and dark, also through glass. It fails when text is below 4.5:1 or the
+edge of a control is below 3:1. When you add a colour to a component, add its pair
+to the script.

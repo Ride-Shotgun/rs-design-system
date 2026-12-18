@@ -1,0 +1,40 @@
+/*
+ * Drawer: a dialog that slides in from the side, for details or filters that
+ * need more height than a dialog has. Use it with .dialog, which supplies
+ * everything except the shape and the movement:
+ *
+ *   <dialog class="dialog drawer">
+ *
+ *   --start  from the left, for navigation
+ */
+
+.drawer {
+  --rs-drawer-offset: calc(100% + var(--rs-space-md));
+
+  width: min(var(--rs-drawer-width), calc(100% - 2 * var(--rs-space-sm)));
+  height: calc(100dvh - 2 * var(--rs-space-sm));
+  max-height: none;
+  margin: var(--rs-space-sm) var(--rs-space-sm) var(--rs-space-sm) auto;
+}
+
+.drawer--start {
+  --rs-drawer-offset: calc(-100% - var(--rs-space-md));
+
+  margin: var(--rs-space-sm) auto var(--rs-space-sm) var(--rs-space-sm);
+}
+
+/* It leaves the way it came */
+
+.drawer:not([open]) {
+  translate: var(--rs-drawer-offset) 0;
+  scale: 1;
+}
+
+@starting-style {
+  .drawer[open] {
+    translate: var(--rs-drawer-offset) 0;
+    scale: 1;
+
+    opacity: 1;
+  }
+}

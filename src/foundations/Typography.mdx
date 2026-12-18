@@ -1,12 +1,102 @@
 import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
-import { renderTypography } from "./token-docs.js"
+import { Do, Dont, Lead, Pair, Table } from "../../.storybook/docs-blocks.mdx"
+import { renderTextStyles, renderTypography } from "./token-docs.js"
 
 <Meta title="Foundations/Typography" />
 
+# Typography
+
+<Lead>
+  Most of every tool is text. If the sizes and weights are right, people find
+  what they need without noticing that they were led there.
+</Lead>
+
+## Two typefaces, two jobs
+
+**DM Sans** is for titles. Its round, open shapes have the character of the brand, and
+at large sizes that character shows.
+
+**Inter Tight** is for everything else. It was drawn for screens, with tall small
+letters that stay clear at 12 and 14px, and figures that are easy to tell apart. It's
+narrow, so more fits in a table without making the text smaller.
+
+Two are enough. A third one wouldn't add a level; it would only make people wonder
+what's different about that text.
+
+Codes, IDs and file names use the monospaced font of the computer itself. In those, an
+`l`, a `1` and an `I` have to look different. See
+[Code](?path=/docs/components-data-display-code--docs).
+
+## Six text styles
+
+A style is a size, a weight and a typeface chosen to go together. Use a style rather
+than a size of your own: people read a difference in size as a difference in
+importance, and one that means nothing is confusing.
+
 <Unstyled>
-  <div className="rs-docs">
-    <h1 className="rs-docs__title">Typography</h1>
-    <p className="rs-docs__lead">Font families, sizes, weights, line heights and letter spacing, each shown as live sample text.</p>
-    <div className="rs-docs__body" dangerouslySetInnerHTML={{ __html: renderTypography() }} />
-  </div>
+  <div dangerouslySetInnerHTML={{ __html: renderTextStyles() }} />
+</Unstyled>
+
+<Table
+  label="Why the text styles are what they are"
+  head={["Choice", "Why"]}
+  rows={[
+    [
+      "Body is 14px",
+      "People compare rows and scan lists all day. At 14px, a table shows a few more rows than at 16px, and stays comfortable at arm's length. On a touch screen, fields use 16px.",
+    ],
+    [
+      "Nothing is smaller than 12px",
+      "Below that, letters lose their shape on an ordinary screen. If there's no room at 12px, there are too many words.",
+    ],
+    [
+      "The steps grow: 12, 14, 16, 20, 28",
+      "Near the bottom, 2px is enough to see. Higher up, a step has to be larger to look like one.",
+    ],
+    [
+      "Titles are bold and a little tight",
+      "Large letters look further apart than small ones. Bringing them closer makes a title one shape.",
+    ],
+    [
+      "Line height is 1.35",
+      "Enough to follow a line of 70 characters, and still compact in a table.",
+    ],
+  ]}
+/>
+
+## Show what matters
+
+**Change one thing at a time.** To make something more important, go up a size _or_ a
+weight. Both at once, with a colour on top, is three signals for one message.
+
+<Pair>
+  <Do
+    html={`<div><p style="font-weight: var(--rs-font-weight-semibold); color: var(--rs-color-text-strong)">Spring campaign</p><p style="color: var(--rs-color-text-default)">John Lewis, 20 shots</p><p style="font-size: var(--rs-font-size-xs); color: var(--rs-color-text-subtle)">Delivery 12 March</p></div>`}
+  >
+    Name, facts, detail. Three levels, and each is one step from the next.
+  </Do>
+  <Dont
+    html={`<div><p style="font-weight: 700; color: var(--rs-color-text-strong)">Spring campaign</p><p style="font-weight: 700; color: var(--rs-color-text-strong)">John Lewis, <u>20 shots</u></p><p style="font-weight: 700; color: var(--rs-color-status-danger-text)">DELIVERY 12 MARCH</p></div>`}
+  >
+    Make every line strong. People have to read all of it to find the name.
+  </Dont>
+</Pair>
+
+- **One large title per page.** It answers _where am I?_, and that has one answer.
+- **Step down one style at a time.** Large title, then headline for cards. A skipped step looks like a missing heading, and for a screen reader it is one.
+- **Weights have jobs.** Regular is for reading, medium for things to press, semibold for headlines and bold for titles.
+- **No capitals for whole words.** We recognise words by their outline, and capitals take it away. They're also read out letter by letter by some screen readers.
+- **Don't underline anything but a link.** Everyone has learned to click on it.
+
+## Reading
+
+- **Keep lines under about 70 characters.** See [Layout and spacing](?path=/docs/foundations-layout-and-spacing--docs).
+- **Let text wrap.** Cut it off with an ellipsis only where the whole text is one click away, and never cut off a number, a date or a name that's needed to tell two things apart.
+- **Make room for larger text.** Sizes are in `rem`, so they follow the size people set in their browser. Never give a box with text a fixed height.
+- **Line up numbers** in tables with `font-variant: tabular-nums`. All digits are then equally wide, so 1,120 is visibly longer than 980. Table does it for you.
+
+## Tokens
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderTypography() }} />
 </Unstyled>

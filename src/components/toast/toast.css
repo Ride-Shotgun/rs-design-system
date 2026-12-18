@@ -1,0 +1,103 @@
+/*
+ * Toast: a short note that something just happened, which goes away by
+ * itself. showToast (toast.js) creates it. Never use one for something people
+ * must read or act on; use an Alert or a Dialog.
+ */
+
+.toast-region {
+  inset: auto 0 0 auto;
+
+  width: min(var(--rs-toast-width), calc(100vw - 2 * var(--rs-space-md)));
+  padding: 0;
+  margin: var(--rs-space-md);
+
+  background: none;
+  border: none;
+
+  overflow: visible;
+}
+
+.toast-region__list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rs-space-sm);
+}
+
+.toast {
+  position: relative;
+
+  display: grid;
+  grid-template-columns: auto 1fr auto auto;
+  align-items: center;
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-sm) var(--rs-space-sm) var(--rs-space-sm)
+    var(--rs-space-md);
+
+  background-color: var(--rs-toast-bg);
+  border-radius: var(--rs-toast-radius);
+  box-shadow: var(--rs-toast-shadow);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+
+  transition:
+    opacity var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    translate var(--rs-motion-duration-spring) var(--rs-motion-ease-spring);
+}
+
+@starting-style {
+  .toast {
+    translate: 0 var(--rs-motion-distance-md);
+
+    opacity: 0;
+  }
+}
+
+/* toast.js moves the others into its place */
+
+.toast--leaving {
+  opacity: 0;
+
+  transition-duration: var(--rs-motion-duration-exit);
+
+  transition-timing-function: var(--rs-motion-ease-state);
+}
+
+.toast__content {
+  grid-column: 2;
+}
+
+.toast__title {
+  font-weight: var(--rs-font-weight-medium);
+  color: var(--rs-color-text-strong);
+}
+
+.toast__icon {
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: currentColor;
+}
+
+.toast__close {
+  grid-column: 4;
+}
+
+/* Variants: the icon's colour */
+
+.toast--info .toast__icon {
+  color: var(--rs-color-status-info-text);
+}
+
+.toast--success .toast__icon {
+  color: var(--rs-color-status-success-text);
+}
+
+.toast--warning .toast__icon {
+  color: var(--rs-color-status-warning-text);
+}
+
+.toast--danger .toast__icon {
+  color: var(--rs-color-status-danger-text);
+}

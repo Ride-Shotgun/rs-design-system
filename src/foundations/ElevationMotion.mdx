@@ -1,0 +1,109 @@
+import { Canvas, Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+import { renderLayers, renderShadows, renderValues } from "./token-docs.js"
+import * as GlassStories from "../components/glass/glass.stories.js"
+
+<Meta title="Foundations/Depth and glass" />
+
+# Depth and glass
+
+<Lead>
+  Depth answers two questions: what belongs together, and what's on top right
+  now. If something looks raised, it can be picked up, opened or put away.
+</Lead>
+
+## Four levels
+
+<Table
+  label="Levels of depth"
+  head={["Level", "What's on it", "How it looks", "Why"]}
+  rows={[
+    [
+      "Window",
+      "Navigation",
+      "The theme's colour, no shadow",
+      "It's always there, so it doesn't need to say so",
+    ],
+    [
+      "Page",
+      "The place you're in",
+      "Solid, with a hairline and a faint shadow",
+      "A sheet that slides over the window",
+    ],
+    [
+      "Raised",
+      "Cards and tables",
+      "Solid and lighter, with the same faint shadow",
+      "The content. People read here for hours, so nothing shines through",
+    ],
+    [
+      "Floating",
+      "Menus, dialogs, toasts, tooltips, bars on phones",
+      "Glass, with a deeper shadow",
+      "It's temporary. You can still see what it covers, and that it will go away",
+    ],
+  ]}
+/>
+
+**Don't put a card on a card.** Each level has to mean something, and a fourth shade
+of white doesn't. Inside a card, use space, a heading or a
+[Detail List](?path=/docs/components-data-display-detail-list--docs).
+
+## Shadows
+
+The lighter surface does most of the work; the shadow only softens the edge. Shadows
+are grey, because a coloured one looks like a light, and nothing here glows.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderShadows() }} />
+</Unstyled>
+
+In dark mode a shadow hardly shows, so a lighter surface and a thin light edge take
+over.
+
+## Glass
+
+What floats over the page lets a little of it through. That isn't decoration: it
+tells people that they're still in the same place, and that the page is waiting
+behind the menu. A solid panel looks like a new page.
+
+Glass has a price, which is that text on it is harder to read. So it's used only for
+what's open for a short time, and it's thicker the more there is to read: bars let 38%
+through, menus 20% and dialogs 14%.
+
+<Canvas of={GlassStories.Default} />
+
+- **Use the components.** Each one already has the right thickness. `.glass` is for the few surfaces that have no component.
+- **Don't put glass inside glass.** Two layers of blur are only mud. Buttons in a toolbar or a dialog are ghost or filled.
+- **Don't make cards or tables of it.** They're for reading.
+- **Keep the clear kind for pictures.** `.glass--clear` hardly covers anything, so its text needs a dark picture behind it.
+
+### When people don't want it
+
+Glass turns solid when someone has asked their computer for less transparency,
+nearly solid for more contrast, and gets an outline in forced colours. To switch it
+off for everyone, for example on slow computers, set `data-glass="off"` on `<html>`.
+Try it with the Glass button in the toolbar above.
+
+## Layers
+
+Dialogs, menus, popovers and tooltips open in the browser's own top layer, above
+everything, so they need no `z-index`. Four layers are left for what's on the page
+itself. Use these and no raw numbers: a page with `z-index: 9999` in it soon has
+another one with `10000`.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderLayers() }} />
+</Unstyled>
+
+## Tokens
+
+The glass colours are mixed from these in `src/tokens/base.css`.
+
+<Unstyled>
+  <div
+    dangerouslySetInnerHTML={{
+      __html: renderValues("glass", "blur", "opacity"),
+    }}
+  />
+</Unstyled>

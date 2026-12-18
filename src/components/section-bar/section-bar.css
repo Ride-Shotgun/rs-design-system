@@ -1,0 +1,23 @@
+/*
+ * Section bar: the sections of one place in the app, such as Admin. It sits
+ * at the top of the page, above the Page Header, on every page of that place.
+ *
+ * Each section is a page with its own address, so these are links, with
+ * aria-current="page" on the one that's open. For views of the same page use
+ * Tabs. Leave out the sections someone can't open, and the whole bar when
+ * only one is left.
+ *
+ * It looks like a Segmented Control because it does the same job: one of a
+ * few, all visible. When they don't fit, the bar scrolls sideways.
+ */
+
+.section-bar {
+  display: flex;
+  min-width: 0;
+}
+
+/* On phones, start scrolled to the section that's open */
+
+.section-bar .segmented__option[aria-current="page"] {
+  scroll-initial-target: nearest;
+}

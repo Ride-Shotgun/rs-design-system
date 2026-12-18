@@ -1,0 +1,28 @@
+/*
+ * Link: goes to another page, from inside a sentence. Always underlined, so
+ * colour is never the only sign that it's a link.
+ *
+ * For an action use a button; for a standalone link use .text-btn.
+ */
+
+.link {
+  border-radius: var(--rs-radius-xs);
+
+  color: var(--rs-link-color);
+  text-decoration: underline;
+  text-decoration-thickness: var(--rs-border-width-sm);
+
+  transition: text-decoration-thickness var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: var(--rs-border-width-md);
+  }
+}
+
+.link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}

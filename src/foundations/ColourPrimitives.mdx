@@ -1,12 +1,24 @@
 import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
-import { renderPrimitiveColours } from "./token-docs.js"
+import { Lead } from "../../.storybook/docs-blocks.mdx"
+import { renderPalette } from "./token-docs.js"
 
 <Meta title="Foundations/Colour/Primitives" />
 
+# Colour primitives
+
+<Lead>
+  Every colour the system has, grouped by hue. These are the paint, not the
+  picture.
+</Lead>
+
+Semantic colours are made from these, and they're what components use. Come here to
+choose a value for a new semantic colour, and for nothing else: a primitive looks the
+same in every theme and in dark mode, which is nearly always wrong. See
+[Using colour](?path=/docs/foundations-colour-using-colour--docs).
+
+Put `--rs-color-` in front of a name to use it as a variable. The numbers run from light
+to dark. Names ending in `-a10` are see-through, here at 10%.
+
 <Unstyled>
-  <div className="rs-docs">
-    <h1 className="rs-docs__title">Colour: primitives</h1>
-    <p className="rs-docs__lead">Raw colour values, grouped by hue. Don't use these in component CSS: reference a semantic token instead.</p>
-    <div className="rs-docs__body" dangerouslySetInnerHTML={{ __html: renderPrimitiveColours() }} />
-  </div>
+  <div dangerouslySetInnerHTML={{ __html: renderPalette() }} />
 </Unstyled>

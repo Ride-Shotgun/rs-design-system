@@ -16,6 +16,14 @@
   cursor: pointer;
 }
 
+/* The label is the target, so for fingers the whole row is taller */
+
+@media (pointer: coarse) {
+  .checkbox {
+    min-height: var(--rs-size-control-sm);
+  }
+}
+
 .checkbox__input {
   display: grid;
   flex-shrink: 0;
@@ -29,11 +37,23 @@
     var(--rs-form-field-border-color);
   border-radius: var(--rs-radius-xs);
 
+  transition:
+    background-color var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    border-color var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+
   cursor: pointer;
   appearance: none;
 }
 
-/* Tick: the SVG is only a mask shape, its colour comes from the token */
+.checkbox__input:active {
+  scale: var(--rs-motion-scale-press);
+
+  transition-duration: var(--rs-motion-duration-press);
+}
+
+/* Tick: the SVG is only a mask shape, its colour comes from the token. It
+   draws itself from the left. */
 
 .checkbox__input::before {
   content: "";
@@ -43,14 +63,19 @@
 
   background-color: var(--rs-color-text-inverse);
 
-  visibility: hidden;
+  transition: clip-path var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+
+  clip-path: inset(0 100% 0 0);
 
   mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z'/%3E%3C/svg%3E")
     center / contain no-repeat;
 }
 
-.checkbox__input:hover {
-  border-color: var(--rs-form-field-border-color-hover);
+@media (hover: hover) {
+  .checkbox__input:hover {
+    border-color: var(--rs-form-field-border-color-hover);
+  }
 }
 
 /* Before the checked rules: once ticked, the filled box replaces the
@@ -66,16 +91,41 @@
   outline-offset: var(--rs-border-width-md);
 }
 
-.checkbox__input:checked {
+.checkbox__input:checked,
+.checkbox__input:indeterminate {
   background-color: var(--rs-color-interactive-primary);
   border-color: var(--rs-color-interactive-primary);
 }
 
-.checkbox__input:checked:hover {
-  background-color: var(--rs-color-interactive-primary-hover);
-  border-color: var(--rs-color-interactive-primary-hover);
+@media (hover: hover) {
+  .checkbox__input:checked:hover,
+  .checkbox__input:indeterminate:hover {
+    background-color: var(--rs-color-interactive-primary-hover);
+    border-color: var(--rs-color-interactive-primary-hover);
+  }
 }
 
-.checkbox__input:checked::before {
-  visibility: visible;
+.checkbox__input:checked::before,
+.checkbox__input:indeterminate::before {
+  clip-path: inset(0);
+}
+
+/* Some but not all selected: a dash. Set from JavaScript with
+   input.indeterminate = true; there's no HTML attribute for it. */
+
+.checkbox__input:indeterminate::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 11h14v2H5z'/%3E%3C/svg%3E");
+}
+
+/* Forced colours drops the fills, so redraw them with system colours */
+
+@media (forced-colors: active) {
+  .checkbox__input:checked,
+  .checkbox__input:indeterminate {
+    background-color: Highlight;
+  }
+
+  .checkbox__input::before {
+    background-color: HighlightText;
+  }
 }

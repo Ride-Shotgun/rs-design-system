@@ -1,0 +1,246 @@
+/*
+ * Rail: the main navigation of a tool, down the left edge of the window. Each
+ * place is an icon with its name under it, so nobody has to guess or hover.
+ *
+ * Every tool has the same things in the same order, from top to bottom:
+ *
+ *   logo           goes home
+ *   Search         always: opens the Command Menu
+ *   Create         only where there's something to create
+ *   Home           always
+ *   the tool's own places, three or four, with names of one word
+ *   Admin          last of the places, only for people who can open it
+ *   Help           only where there is help
+ *   Settings       always
+ *   Notifications, Appearance, Account: always
+ *
+ * Admin is one place, however many sections it has. They're in a Section Bar
+ * on its pages. Mark the current place with aria-current="page", on all the
+ * pages inside it.
+ *
+ * It sits straight on the Backdrop and has no surface of its own. On phones
+ * the Tab Bar and the header take over. See App Shell for the whole page.
+ */
+
+.rail {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: var(--rs-rail-width);
+  height: 100%;
+  gap: var(--rs-space-md);
+  padding: var(--rs-space-md) 0;
+
+  isolation: isolate;
+
+  overflow-y: auto;
+  scrollbar-width: none;
+
+  anchor-scope: --rs-rail-chip;
+}
+
+.rail__brand {
+  border-radius: var(--rs-radius-xs);
+}
+
+.rail__logo {
+  display: block;
+  width: var(--rs-rail-chip-width);
+
+  fill: var(--rs-app-logo-color);
+}
+
+/* Search and Create */
+
+.rail__actions {
+  display: grid;
+  gap: var(--rs-space-sm);
+}
+
+.rail__action {
+  display: grid;
+  place-items: center;
+  width: var(--rs-rail-chip-width);
+  height: var(--rs-size-control-lg);
+
+  background-color: var(--rs-color-glass);
+  border-radius: var(--rs-rail-chip-radius);
+  box-shadow: var(--rs-shadow-raised);
+
+  color: var(--rs-rail-link-color-active);
+
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+.rail__action--primary {
+  background-color: var(--rs-rail-chip-bg-active);
+
+  color: var(--rs-rail-chip-icon-active);
+}
+
+/* Places */
+
+.rail__list {
+  display: grid;
+  width: 100%;
+  gap: var(--rs-space-xs);
+}
+
+.rail__list--end {
+  margin-top: auto;
+}
+
+.rail__link {
+  display: grid;
+  justify-items: center;
+  gap: var(--rs-border-width-md);
+  padding: var(--rs-border-width-md) 0;
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-rail-link-color);
+  text-decoration: none;
+}
+
+.rail__chip {
+  position: relative;
+
+  display: grid;
+  place-items: center;
+  width: var(--rs-rail-chip-width);
+  height: var(--rs-size-control-sm);
+
+  border-radius: var(--rs-rail-chip-radius);
+
+  transition:
+    background-color var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    color var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+.rail__icon {
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: currentColor;
+}
+
+.rail__count {
+  position: absolute;
+  top: calc(-1 * var(--rs-space-xs));
+  right: calc(-1 * var(--rs-space-xs));
+}
+
+.rail__tools {
+  display: grid;
+  justify-items: center;
+  gap: var(--rs-space-sm);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .rail__action:hover {
+    background-color: var(--rs-color-glass-dense);
+  }
+
+  .rail__action--primary:hover {
+    background-color: var(--rs-rail-chip-bg-active);
+  }
+
+  .rail__link:hover {
+    color: var(--rs-rail-link-color-active);
+
+    .rail__chip {
+      background-color: var(--rs-rail-chip-bg-hover);
+    }
+  }
+}
+
+.rail__link[aria-current="page"] {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-rail-link-color-active);
+
+  .rail__chip {
+    background-color: var(--rs-rail-chip-bg-active);
+
+    color: var(--rs-rail-chip-icon-active);
+  }
+}
+
+.rail__brand:focus-visible,
+.rail__action:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.rail__link:focus-visible {
+  outline: none;
+
+  .rail__chip {
+    outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+    outline-offset: var(--rs-border-width-md);
+  }
+}
+
+/* Short windows: everything stays in view by moving closer together */
+
+@media (max-height: 47rem) {
+  .rail {
+    gap: var(--rs-space-sm);
+    padding-block: var(--rs-space-sm);
+  }
+
+  .rail__actions,
+  .rail__tools {
+    gap: var(--rs-space-xs);
+  }
+
+  .rail__action {
+    height: var(--rs-size-control-sm);
+  }
+
+  .rail__list {
+    gap: 0;
+  }
+
+  .rail__link {
+    gap: 0;
+  }
+}
+
+/* Where the browser can, one highlight slides from place to place instead */
+
+@supports (anchor-scope: --rs-rail-chip) {
+  .rail::before {
+    content: "";
+    position: absolute;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+    z-index: -1;
+
+    background-color: var(--rs-rail-chip-bg-active);
+    border-radius: var(--rs-rail-chip-radius);
+
+    transition: inset var(--rs-motion-duration-spring)
+      var(--rs-motion-ease-spring);
+
+    position-anchor: --rs-rail-chip;
+  }
+
+  .rail__link[aria-current="page"] .rail__chip {
+    background: none;
+
+    anchor-name: --rs-rail-chip;
+  }
+}
+
+/* Forced colours drops the fills, so show the current place another way */
+
+@media (forced-colors: active) {
+  .rail__link[aria-current="page"] .rail__chip {
+    outline: var(--rs-border-width-md) solid Highlight;
+  }
+}

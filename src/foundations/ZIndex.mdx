@@ -1,12 +1,16 @@
 import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
-import { renderZIndex } from "./token-docs.js"
+import { renderLayers } from "./token-docs.js"
 
 <Meta title="Foundations/Z-index" />
 
+# Z-index
+
+Four layers, highest first. Use these instead of raw numbers, and add a layer
+only when none of them fits.
+
 <Unstyled>
-  <div className="rs-docs">
-    <h1 className="rs-docs__title">Z-index</h1>
-    <p className="rs-docs__lead">Stacking order for layered UI. Use these instead of raw z-index numbers.</p>
-    <div className="rs-docs__body" dangerouslySetInnerHTML={{ __html: renderZIndex() }} />
-  </div>
+  <div dangerouslySetInnerHTML={{ __html: renderLayers() }} />
 </Unstyled>
+
+Dialogs, menus and popovers open in the browser's top layer, above everything
+here, so most components need no z-index at all.

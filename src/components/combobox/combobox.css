@@ -18,24 +18,37 @@
   position: relative;
 }
 
-/* No z-index token for popups yet: see TODO.md */
-
 .combobox__popup {
   position: absolute;
   top: 100%;
   right: 0;
   left: 0;
+  z-index: var(--rs-z-dropdown);
+  transform-origin: top;
 
   padding: var(--rs-space-xs);
   margin-top: var(--rs-space-xs);
 
   background-color: var(--rs-combobox-popup-bg);
-  border: var(--rs-form-field-border-width) solid
-    var(--rs-form-field-border-color);
-  border-radius: var(--rs-radius-sm);
+  border-radius: var(--rs-popover-radius);
+  box-shadow: var(--rs-combobox-popup-shadow);
+
+  transition:
+    opacity var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-spring) var(--rs-motion-ease-spring);
+}
+
+@starting-style {
+  .combobox__popup {
+    scale: var(--rs-motion-scale-enter);
+
+    opacity: 0;
+  }
 }
 
 .combobox__listbox {
+  position: relative;
+
   max-height: 15rem;
   padding: 0;
   margin: 0;
@@ -48,13 +61,14 @@
 .combobox__option {
   display: flex;
   align-items: center;
+  min-height: var(--rs-size-control-sm);
   gap: var(--rs-space-sm);
   padding: var(--rs-space-xs) var(--rs-space-sm);
 
-  border-radius: var(--rs-radius-xs);
+  border-radius: var(--rs-menu-item-radius);
 
   font-size: var(--rs-font-size-sm);
-  line-height: var(--rs-line-height-body);
+  line-height: normal;
   color: var(--rs-form-field-text-color);
 
   cursor: pointer;
@@ -66,9 +80,14 @@
   display: none;
 }
 
-.combobox__option:hover,
 .combobox__option--active {
   background-color: var(--rs-combobox-option-bg-hover);
+}
+
+@media (hover: hover) {
+  .combobox__option:hover {
+    background-color: var(--rs-combobox-option-bg-hover);
+  }
 }
 
 /* Tick: the SVG is only a mask shape, its colour comes from the token */

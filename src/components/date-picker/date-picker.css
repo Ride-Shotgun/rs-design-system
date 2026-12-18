@@ -1,0 +1,143 @@
+/*
+ * Date picker: a date field with a calendar. The field is the browser's own
+ * <input type="date">, so typing, the local date format, min and max, and
+ * submitting all work without JavaScript. initDatePicker (date-picker.js)
+ * draws the calendar in the design system's style.
+ */
+
+.date-picker {
+  position: relative;
+
+  anchor-name: --rs-date-picker;
+  anchor-scope: --rs-date-picker;
+}
+
+.date-picker__input {
+  height: var(--rs-size-control-sm);
+  padding: 0 var(--rs-space-xl) 0 var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-sm);
+}
+
+/* Touch: 16px text, because iOS zooms in on anything smaller, and larger days
+   where seven of them fit beside each other */
+
+@media (pointer: coarse) {
+  .date-picker__input {
+    font-size: var(--rs-font-size-md);
+  }
+}
+
+@media (pointer: coarse) and (min-width: 360px) {
+  .date-picker__popover {
+    --rs-calendar-cell-size: var(--rs-size-xl);
+  }
+}
+
+/* Our button replaces the browser's */
+
+.date-picker__input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.date-picker__button {
+  position: absolute;
+  top: 0;
+  right: 0;
+}
+
+/* Firefox can't hide its own button, so there it opens its own calendar */
+
+@supports (-moz-appearance: none) {
+  .date-picker__button {
+    display: none;
+  }
+
+  .date-picker__input {
+    padding-right: var(--rs-space-sm);
+  }
+}
+
+@supports (position-area: block-end) {
+  .date-picker__popover {
+    position-anchor: --rs-date-picker;
+  }
+}
+
+/* Calendar */
+
+.calendar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--rs-space-sm);
+}
+
+.calendar__title {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+}
+
+.calendar__grid {
+  border-collapse: collapse;
+}
+
+.calendar__weekday {
+  width: var(--rs-calendar-cell-size);
+  height: var(--rs-calendar-cell-size);
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+  text-align: center;
+}
+
+.calendar__day {
+  display: grid;
+  place-items: center;
+  width: var(--rs-calendar-cell-size);
+  height: var(--rs-calendar-cell-size);
+
+  background: none;
+  border: var(--rs-border-width-sm) solid transparent;
+  border-radius: var(--rs-radius-full);
+
+  font-variant: tabular-nums;
+  line-height: normal;
+  color: var(--rs-color-text-strong);
+
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .calendar__day:hover {
+    background-color: var(--rs-calendar-day-bg-hover);
+  }
+}
+
+.calendar__day--outside {
+  color: var(--rs-color-text-subtle);
+}
+
+.calendar__day[aria-current="date"] {
+  border-color: var(--rs-calendar-today-border-color);
+}
+
+[aria-selected="true"] > .calendar__day {
+  background-color: var(--rs-calendar-day-bg-selected);
+
+  color: var(--rs-calendar-day-text-selected);
+}
+
+.calendar__day:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.calendar__day:disabled {
+  opacity: var(--rs-opacity-disabled);
+
+  pointer-events: none;
+}

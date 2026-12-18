@@ -1,0 +1,93 @@
+/*
+ * Card: a raised surface for content that belongs together. Every part is
+ * optional; the card spaces whichever ones it's given.
+ *
+ *   .card__header  title and description, with an optional action beside them
+ *   .card__body    the content
+ *   .card__footer  actions
+ *
+ * Use the heading level that fits the page for .card__title.
+ *
+ * .card--interactive makes the whole card one link. Put .card__link on the
+ * <a> in the title: it stretches over the card, so the link keeps a short
+ * name for screen readers. Don't put other controls in that kind of card.
+ */
+
+.card {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--rs-card-gap);
+  padding: var(--rs-card-padding);
+
+  background-color: var(--rs-card-bg);
+  border-radius: var(--rs-card-radius);
+  box-shadow: var(--rs-card-shadow);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+}
+
+.card__header {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: var(--rs-space-xs) var(--rs-space-md);
+}
+
+.card__title {
+  font-size: var(--rs-font-size-md);
+  font-weight: var(--rs-font-weight-semibold);
+}
+
+.card__description {
+  grid-column: 1;
+}
+
+.card__action {
+  grid-area: 1 / 2 / span 2;
+}
+
+.card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-sm);
+}
+
+/* Interactive: the shadow deepens under the pointer */
+
+.card--interactive {
+  transition: box-shadow var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+@media (hover: hover) {
+  .card--interactive:hover {
+    box-shadow: var(--rs-card-shadow-hover);
+  }
+}
+
+.card__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card__link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  border-radius: var(--rs-card-radius);
+}
+
+/* The ring goes around the whole card, because all of it is the link */
+
+.card__link:focus-visible {
+  outline: none;
+}
+
+.card__link:focus-visible::after {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}

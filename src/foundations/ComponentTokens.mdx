@@ -3,10 +3,12 @@ import { renderComponentTokens } from "./token-docs.js"
 
 <Meta title="Foundations/Component tokens" />
 
+# Component tokens
+
+Tokens for one part of one component. Change one here to adjust a component
+everywhere, without touching its CSS. _Same_ means light and dark share a
+value.
+
 <Unstyled>
-  <div className="rs-docs">
-    <h1 className="rs-docs__title">Component tokens</h1>
-    <p className="rs-docs__lead">Tokens scoped to a single component, grouped by component. A dash in the Dark column means the light reference is used in both themes.</p>
-    <div className="rs-docs__body" dangerouslySetInnerHTML={{ __html: renderComponentTokens() }} />
-  </div>
+  <div dangerouslySetInnerHTML={{ __html: renderComponentTokens() }} />
 </Unstyled>

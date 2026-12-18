@@ -1,0 +1,146 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Do, Dont, Lead, Pair, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Actions" />
+
+# Actions
+
+<Lead>
+  On every page, people should be able to answer three questions without
+  reading: what can I do here, what should I do first, and what will happen?
+</Lead>
+
+## How strong should it be?
+
+The variants of [Button](?path=/docs/components-actions-button--docs) are steps of
+importance. Choose by how often the action is the right next step, not by how
+proud we are of it.
+
+<Table
+  label="Button variants"
+  head={["Variant", "Use it for", "How many"]}
+  rows={[
+    [
+      "Primary",
+      "The one thing most people came to do",
+      "One on a page, and one in a dialog",
+    ],
+    [
+      "Secondary",
+      "An important action on a page whose main action is something else",
+      "Rarely more than one",
+    ],
+    [
+      "Stroke",
+      "Ordinary actions beside the main one, such as Export",
+      "Two or three. The rest go in a menu",
+    ],
+    [
+      "Ghost",
+      "Cancel, and anything in a toolbar, a table row or a card",
+      "As many as the place needs",
+    ],
+    [
+      "Danger",
+      "The last step of something that can't be undone, in the question that asks for it",
+      "One, and never on a page itself",
+    ],
+    [
+      <a href="?path=/docs/components-actions-text-button--docs">
+        Text button
+      </a>,
+      "The quietest: View all, Clear, Copy ID",
+      "Beside what they belong to",
+    ],
+  ]}
+/>
+
+**When nothing is the main action, have no primary button.** A page with a report on it
+is there to be read.
+
+## Where do they go?
+
+- **At the top right, what's for the whole page.** It's on the title's line, always in the same corner, so people reach for it without looking.
+- **Next to a thing, what's for that thing.** Nobody should have to select something here and press a button over there. For several rows at once, the toolbar above the table appears when they're selected.
+- **At the bottom right of a dialog**, main action last. People read a dialog from top to bottom, and that's where they end.
+- **At the bottom left of a form**, main action first. A form is a column, and the button is the next thing in it, straight below the last field.
+
+## Order in a dialog
+
+Cancel first, then the main action at the end. In a question, focus starts on Cancel,
+so that pressing Enter too early does nothing bad.
+
+<Pair>
+  <Do
+    html={`<button class="btn btn--lg btn--ghost" type="button">Cancel</button><button class="btn btn--lg btn--danger" type="button">Delete project</button>`}
+  >
+    The safe way out is quiet, and the button says what it does.
+  </Do>
+  <Dont
+    html={`<button class="btn btn--lg btn--danger" type="button">Yes</button><button class="btn btn--lg btn--secondary" type="button">No</button>`}
+  >
+    Yes to what? And two filled buttons look equally right.
+  </Dont>
+</Pair>
+
+## Menus
+
+A [Dropdown Menu](?path=/docs/components-actions-dropdown-menu--docs) is a cupboard. It
+keeps a page tidy, and nobody knows what's in it until they look. So it's for what's
+needed now and then, and never for the main action.
+
+- **Put what's used most at the top**, and what deletes at the bottom, in red, after a line. The line stops a hand that slips.
+- **Seven items are plenty.** Group them with lines if there are more.
+- **Don't hide an item that can't be used right now.** Show it greyed out, so people learn that it exists and where it lives. Leave it out only if this person can never use it.
+- **A menu does things; it doesn't store a choice.** To choose a value, use a [Select](?path=/docs/components-forms-select--docs).
+
+## Actions that destroy something
+
+Choose by what it costs to be wrong.
+
+<Table
+  label="Protecting people from mistakes"
+  head={["If it", "Then", "For example"]}
+  rows={[
+    [
+      "Can be undone",
+      "Just do it, and offer Undo in a toast",
+      "Archive, remove from a list",
+    ],
+    [
+      "Can't be undone, and only affects one thing",
+      "Ask once, and name the thing",
+      "Delete a draft",
+    ],
+    [
+      "Can't be undone, and affects other people",
+      "Ask, and say who and how much",
+      "Delete a project with 20 shots",
+    ],
+  ]}
+/>
+
+**Undo is better than a question.** A question costs everyone a moment, every time, and
+after a week people press it away without reading. Undo costs only the one who made the
+mistake.
+
+## While it's working
+
+- **Under half a second:** show nothing. A spinner that flashes makes a quick thing feel slow.
+- **Longer:** the button gets `aria-busy="true"`. It keeps its width and its name, and shows a spinner, so nothing jumps and nobody wonders whether it worked.
+- **Longer than about five seconds:** show how far it is with a [Progress bar](?path=/docs/components-feedback-progress--docs), and let people leave the page.
+
+When it's done, show it in the place where it happened. If that's not on the screen any
+more, use a [Toast](?path=/docs/components-feedback-toast--docs).
+
+## Buttons that can't be pressed
+
+Avoid them where you can. A grey button says _no_ without saying why. In a form, leave
+the button alive, and when it's pressed, show what's missing. Use a disabled button only
+if the reason is right beside it: nothing is selected, or there's nothing to undo.
+
+## Button or link?
+
+A **button** does something. A **link** goes somewhere. It matters more than it seems:
+a link can be opened in a new tab, copied and bookmarked, and a screen reader tells
+people which one to expect. If it changes the address, it's a link, however it looks.

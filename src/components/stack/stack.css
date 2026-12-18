@@ -1,0 +1,32 @@
+/*
+ * Stack: puts an even gap between things, in a column or a row. Use it
+ * instead of margins on the children.
+ *
+ *   --row      side by side, wrapping when there's no room
+ *   --between  a row with the items pushed to both ends
+ *   --sm, --lg a smaller or larger gap
+ */
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rs-space-md);
+}
+
+.stack--row,
+.stack--between {
+  flex-flow: row wrap;
+  align-items: center;
+}
+
+.stack--between {
+  justify-content: space-between;
+}
+
+.stack--sm {
+  gap: var(--rs-space-sm);
+}
+
+.stack--lg {
+  gap: var(--rs-space-lg);
+}

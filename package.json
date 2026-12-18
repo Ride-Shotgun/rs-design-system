@@ -5,9 +5,12 @@
   "type": "module",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "test": "playwright test --project=accessibility --project=preferences --project=behaviour-*",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
     "preview": "vite preview",
     "prepare": "husky",
+    "check:contrast": "node scripts/check-contrast.js",
     "lint:css": "stylelint \"src/**/*.css\" \".storybook/**/*.css\"",
     "format": "prettier --write .",
     "tokens": "node build-tokens.js",
@@ -28,6 +31,8 @@
   },
   "homepage": "https://github.com/Ride-Shotgun/rs-design-system#readme",
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0",
     "@storybook/addon-docs": "^10.6.9",
     "@storybook/addon-themes": "^10.6.9",
     "@storybook/html-vite": "^10.6.9",

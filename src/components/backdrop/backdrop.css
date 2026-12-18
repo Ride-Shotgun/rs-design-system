@@ -1,0 +1,13 @@
+/*
+ * Backdrop: the window behind the app. A quiet grey with the theme's colours
+ * gathered in its corners, where the Rail or Sidebar sits. Pages and cards
+ * cover the rest and stay neutral, so colour never competes with the work.
+ *
+ * Only navigation goes straight on it. Everything else goes on a page, a Card
+ * or Glass, which is what npm run check:contrast checks.
+ */
+
+.backdrop {
+  background-color: var(--rs-color-surface-window);
+  background-image: var(--rs-gradient-backdrop);
+}

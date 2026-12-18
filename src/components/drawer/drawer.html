@@ -1,0 +1,82 @@
+<button
+  class="btn btn--lg btn--secondary-stroke"
+  type="button"
+  command="show-modal"
+  commandfor="drawer"
+>
+  Filters
+</button>
+<dialog class="dialog drawer" id="drawer" aria-labelledby="drawer-title">
+  <form class="dialog__form" method="dialog">
+    <header class="dialog__header">
+      <h2 class="dialog__title" id="drawer-title">Filters</h2>
+    </header>
+    <div class="dialog__body">
+      <fieldset class="stack stack--sm">
+        <legend class="form-label">Status</legend>
+        <label class="checkbox">
+          <input
+            class="checkbox__input"
+            type="checkbox"
+            name="status"
+            value="progress"
+            checked
+          />
+          <span class="checkbox__label">In progress</span>
+        </label>
+        <label class="checkbox">
+          <input
+            class="checkbox__input"
+            type="checkbox"
+            name="status"
+            value="changes"
+            checked
+          />
+          <span class="checkbox__label">Needs changes</span>
+        </label>
+        <label class="checkbox">
+          <input
+            class="checkbox__input"
+            type="checkbox"
+            name="status"
+            value="approved"
+          />
+          <span class="checkbox__label">Approved</span>
+        </label>
+        <label class="checkbox">
+          <input
+            class="checkbox__input"
+            type="checkbox"
+            name="status"
+            value="archived"
+          />
+          <span class="checkbox__label">Archived</span>
+        </label>
+      </fieldset>
+    </div>
+    <footer class="dialog__footer">
+      <button class="btn btn--lg btn--ghost" type="reset">Clear</button>
+      <button class="btn btn--lg btn--primary" value="apply">
+        Show projects
+      </button>
+    </footer>
+  </form>
+  <button
+    class="btn btn--icon-sm btn--ghost dialog__close"
+    type="button"
+    command="close"
+    commandfor="drawer"
+    aria-label="Close"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        d="M6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5l5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19Z"
+      />
+    </svg>
+  </button>
+</dialog>

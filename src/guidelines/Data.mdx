@@ -1,0 +1,87 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Data" />
+
+# Showing data
+
+<Lead>
+  People look at data with a question in mind: which one, how many, what's late?
+  Choose the form that answers it fastest.
+</Lead>
+
+<Table
+  label="Choosing how to show data"
+  head={["The question", "Use", "Because"]}
+  rows={[
+    [
+      "How do these compare?",
+      <a href="?path=/docs/components-data-display-data-table--docs">
+        Data Table
+      </a>,
+      "The same fact is in the same column, so the eye runs straight down",
+    ],
+    [
+      "Which of these is it?",
+      <>
+        <a href="?path=/docs/components-layout-card--docs">Cards</a> in a{" "}
+        <a href="?path=/docs/components-layout-grid--docs">Grid</a>
+      </>,
+      "People recognise a picture or a title, and don't compare",
+    ],
+    [
+      "How are we doing?",
+      <a href="?path=/docs/components-data-display-stat--docs">Stat</a>,
+      "One number, large. Three or four in a row, not ten",
+    ],
+    [
+      "What do we know about this one thing?",
+      <a href="?path=/docs/components-data-display-detail-list--docs">
+        Detail List
+      </a>,
+      "Names on the left, values on the right",
+    ],
+    [
+      "How far along is it?",
+      <a href="?path=/docs/components-feedback-progress--docs">Progress</a>,
+      "A length is quicker to judge than a percentage",
+    ],
+  ]}
+/>
+
+If in doubt, use a table. It looks like more work than cards, and it's less: forty
+projects fit on one screen, and people can sort them.
+
+## Tables
+
+- **The first column is the name**, and it's the link. People look for the name and press it.
+- **Then the facts people decide by**, the most important first. The last ones may be off the screen on a phone.
+- **Five to seven columns.** Everything else belongs on the page of the thing itself.
+- **Text to the left, numbers to the right.** Digits then line up, and a large number is visibly longer.
+- **Sort by what people came for.** Newest, or most urgent, not the alphabet by default. Say it in the page's description: _newest first_.
+- **Say how many there are**, above the table. It answers a question, and after filtering it shows that something happened.
+- **Write what's missing.** _Not set_ is a fact. An empty cell could be a mistake.
+
+### Actions in a table
+
+One row: an icon button with a menu at the end of it, always visible. Actions that
+appear only on hover can't be found with a finger or a keyboard.
+
+Several rows: checkboxes at the start. As soon as one is ticked, the line above the table
+shows how many are selected and what can be done with them. It's the same line that
+showed the count, so the table doesn't jump.
+
+## Search, filters and pages
+
+- **They're directly above what they change**, in this order: search, filters, the list.
+- **Filter at once.** An Apply button is only for filters in a drawer, where people choose several things first.
+- **Show what's filtered**, and offer one way to clear it all. A forgotten filter looks like lost data.
+- **Say where a search looks**: _Search projects_. People should know whether a missing result means _it isn't there_ or _it isn't here_.
+- **Put filters in the address**, so that a view can be sent to someone or kept as a bookmark.
+- **Use pages, not an endless list**, where people come back to the same thing. _It was on page 3_ is something they can remember.
+
+## Numbers
+
+- **Give a number something to compare it with.** _12_ says little. _12, across 5 clients_, or _2 overdue_, says whether to worry.
+- **Round it** to what the decision needs. _70%_ is better than _69.84%_.
+- **Put the unit beside it**: 20 shots, 4 GB, £1,200.

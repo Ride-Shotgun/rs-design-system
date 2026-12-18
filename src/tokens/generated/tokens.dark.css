@@ -3,42 +3,78 @@
  */
 
 :root[data-theme="dark"] {
-  --rs-color-surface-page: var(--rs-color-grey-900);
-  --rs-color-surface-raised: var(--rs-color-grey-800);
+  --rs-glass-opacity: 0.55;
+  --rs-glass-opacity-thick: 0.78;
+  --rs-glass-opacity-dense: 0.86;
+  --rs-color-surface-window: var(--rs-color-black);
+  --rs-color-surface-page: var(--rs-color-grey-850);
+  --rs-color-surface-raised: var(--rs-color-grey-750);
   --rs-color-surface-hover: var(--rs-color-white-a5);
   --rs-color-surface-selected: var(--rs-color-white-a10);
   --rs-color-surface-primary-subtle: var(--rs-color-blue-500-a20);
   --rs-color-surface-accent-subtle: var(--rs-color-pink-500-a20);
+  --rs-color-surface-hover-overlay: var(--rs-color-white-a10);
+  --rs-color-surface-group: var(--rs-color-white-a5);
+  --rs-color-surface-accent-subtle-hover: var(--rs-color-pink-500-a30);
+  --rs-color-surface-track: var(--rs-color-grey-700);
+  --rs-color-surface-scrim: var(--rs-color-black-a50);
   --rs-color-text-default: var(--rs-color-grey-300);
   --rs-color-text-strong: var(--rs-color-white);
+  --rs-color-text-subtle: var(--rs-color-grey-350);
   --rs-color-text-accent: var(--rs-color-white);
-  --rs-color-border-default: var(--rs-color-grey-750);
+  --rs-color-text-link: var(--rs-color-blue-100);
+  --rs-color-text-link-accent: var(--rs-color-pink-300);
+  --rs-color-border-default: var(--rs-color-grey-700);
+  --rs-color-border-control: var(--rs-color-grey-500);
   --rs-color-border-strong: var(--rs-color-grey-300);
+  --rs-color-border-accent: var(--rs-color-pink-500);
+  --rs-color-interactive-primary: var(--rs-color-blue-250);
+  --rs-color-interactive-primary-hover: var(--rs-color-blue-500);
+  --rs-color-interactive-primary-active: var(--rs-color-blue-600);
+  --rs-color-focus: var(--rs-color-blue-200);
   --rs-color-status-neutral-bg: var(--rs-color-slate-600);
   --rs-color-status-neutral-text: var(--rs-color-slate-100);
-  --rs-color-status-discovery-bg: var(--rs-color-violet-800);
-  --rs-color-status-discovery-text: var(--rs-color-violet-100);
-  --rs-color-status-info-bg: var(--rs-color-cyan-700);
-  --rs-color-status-info-text: var(--rs-color-cyan-100);
-  --rs-color-status-success-bg: var(--rs-color-green-800);
-  --rs-color-status-success-text: var(--rs-color-green-100);
-  --rs-color-status-warning-bg: var(--rs-color-amber-800);
-  --rs-color-status-warning-text: var(--rs-color-amber-100);
+  --rs-color-status-discovery-bg: var(--rs-color-violet-900);
+  --rs-color-status-discovery-text: var(--rs-color-violet-300);
+  --rs-color-status-info-bg: var(--rs-color-cyan-900);
+  --rs-color-status-info-text: var(--rs-color-cyan-300);
+  --rs-color-status-success-bg: var(--rs-color-green-900);
+  --rs-color-status-success-text: var(--rs-color-green-300);
+  --rs-color-status-warning-bg: var(--rs-color-amber-900);
+  --rs-color-status-warning-text: var(--rs-color-amber-300);
   --rs-color-status-muted-bg: var(--rs-color-grey-700);
   --rs-color-status-muted-text: var(--rs-color-grey-200);
-  --rs-color-status-danger-bg: var(--rs-color-red-700);
-  --rs-color-status-danger-text: var(--rs-color-red-100);
-  --rs-form-field-border-color: var(--rs-color-grey-500);
-  --rs-login-bg: var(--rs-color-blue-500-a10);
-  --rs-nav-cta-bg: var(--rs-color-pink-500-a10);
+  --rs-color-status-danger-bg: var(--rs-color-red-950);
+  --rs-color-status-danger-text: var(--rs-color-red-300);
+  --rs-color-backdrop-start: var(--rs-color-pink-500-a30);
+  --rs-color-backdrop-middle: var(--rs-color-violet-800-a20);
+  --rs-color-backdrop-end: var(--rs-color-blue-300-a40);
+  --rs-shadow-raised:
+    0 0 0 1px var(--rs-color-white-a5), 0 1px 2px 0 var(--rs-color-black-a5),
+    0 4px 14px -8px var(--rs-color-black-a10); /** Cards, tables and the page itself */
+  --rs-shadow-raised-hover:
+    0 0 0 1px var(--rs-color-white-a15), 0 4px 16px 0 var(--rs-color-black-a40),
+    0 4px 16px 0 var(--rs-color-black-a10); /** A card under the pointer */
+  --rs-shadow-glass:
+    0 0 0 1px var(--rs-color-white-a10), 0 8px 24px 0 var(--rs-color-black-a40),
+    0 8px 24px 0 var(--rs-color-black-a10); /** Toolbars and the tab bar */
+  --rs-shadow-overlay:
+    0 0 0 1px var(--rs-color-white-a10), 0 2px 8px 0 var(--rs-color-black-a25),
+    0 12px 40px 0 var(--rs-color-black-a50); /** Menus, dialogs and toasts */
+  --rs-glass-highlight: var(--rs-color-white-a25);
   --rs-table-row-bg-alt: var(--rs-color-white-a3);
   --rs-table-overflow-shadow-color: var(--rs-color-black-a50);
-  --rs-text-btn-secondary-text: var(--rs-color-blue-100);
+  --rs-tabs-tab-bg-selected: var(
+    --rs-color-white-a15
+  ); /** Lighter than the track, so it looks raised here too */
+  --rs-segmented-option-bg-selected: var(
+    --rs-color-white-a15
+  ); /** Lighter than the track, so it looks raised here too */
+  --rs-avatar-bg: var(--rs-color-surface-hover-overlay);
+  --rs-avatar-text: var(--rs-color-text-strong);
   --rs-btn-primary-stroke-bg-hover: var(--rs-color-surface-hover);
-  --rs-btn-secondary-stroke-bg-hover: var(--rs-color-surface-hover);
   --rs-btn-secondary-stroke-text: var(--rs-color-text-strong);
+  --rs-login-bg: var(--rs-color-surface-primary-subtle);
   --rs-nav-link-icon-color: var(--rs-color-text-default);
-  --rs-nav-cta-bg-hover: var(--rs-color-surface-accent-subtle);
-  --rs-table-header-color: var(--rs-color-text-default);
   --rs-table-link-color: var(--rs-color-text-strong);
 }

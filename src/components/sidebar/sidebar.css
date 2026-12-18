@@ -1,0 +1,212 @@
+/*
+ * Sidebar: navigation as a list of names, down the left. It has no surface of
+ * its own: it sits on the window, like the Rail, or inside a Drawer.
+ *
+ * Use it for tools with many places to go, or for the sections of one area,
+ * such as Settings. Most tools need only the Rail. See App Shell.
+ *
+ * Mark the current page with aria-current="page". initSidebar (sidebar.js)
+ * makes the toggle button collapse it to icons.
+ */
+
+.sidebar {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  width: var(--rs-sidebar-width);
+  height: 100%;
+  gap: var(--rs-space-md);
+  padding: var(--rs-space-md) var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-sm);
+
+  transition: width var(--rs-motion-duration-spring)
+    var(--rs-motion-ease-spring);
+}
+
+.drawer > .sidebar {
+  width: 100%;
+}
+
+.sidebar__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rs-space-sm);
+}
+
+.sidebar__name {
+  padding-left: var(--rs-space-sm);
+
+  font-family: var(--rs-font-family-heading);
+  font-size: var(--rs-font-size-md);
+  font-weight: var(--rs-font-weight-bold);
+  letter-spacing: var(--rs-letter-spacing-tight);
+  color: var(--rs-color-text-strong);
+  white-space: nowrap;
+}
+
+.sidebar__body {
+  position: relative;
+
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--rs-space-md);
+
+  overflow: hidden auto;
+}
+
+.sidebar__heading {
+  padding: 0 var(--rs-space-sm) var(--rs-space-xs);
+
+  font-family: inherit;
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-semibold);
+  letter-spacing: normal;
+  color: var(--rs-color-text-default);
+  white-space: nowrap;
+}
+
+.sidebar__link {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--rs-size-control-sm);
+  gap: var(--rs-space-sm);
+  padding: 0 var(--rs-space-sm);
+
+  background: none;
+  border-radius: var(--rs-sidebar-link-radius);
+
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-nav-link-color);
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+
+  cursor: pointer;
+}
+
+.sidebar__icon {
+  flex-shrink: 0;
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: var(--rs-nav-link-icon-color);
+}
+
+.sidebar__count {
+  margin-left: auto;
+}
+
+/* A section that opens. A native <details>, so it needs no JavaScript. */
+
+.sidebar__link::-webkit-details-marker {
+  display: none;
+}
+
+.sidebar__chevron {
+  flex-shrink: 0;
+  width: var(--rs-size-xs);
+  height: var(--rs-size-xs);
+  margin-left: auto;
+
+  fill: currentColor;
+
+  transition: rotate var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+/* It opens and closes by growing, where the browser can animate to auto */
+
+.sidebar__group {
+  interpolate-size: allow-keywords;
+}
+
+.sidebar__group::details-content {
+  transition:
+    block-size var(--rs-motion-duration-spring) var(--rs-motion-ease-spring),
+    content-visibility var(--rs-motion-duration-spring) allow-discrete;
+
+  overflow: clip;
+
+  block-size: 0;
+}
+
+.sidebar__group[open]::details-content {
+  block-size: auto;
+}
+
+.sidebar__sublist {
+  padding-left: calc(var(--rs-size-sm) + var(--rs-space-sm));
+}
+
+/* States */
+
+@media (hover: hover) {
+  .sidebar__link:hover {
+    background-color: var(--rs-nav-link-bg-hover);
+
+    color: var(--rs-nav-link-color-hover);
+  }
+}
+
+.sidebar__link[aria-current="page"] {
+  background-color: var(--rs-nav-link-bg-active);
+  box-shadow: var(--rs-shadow-raised);
+
+  color: var(--rs-nav-link-color-active);
+
+  .sidebar__icon {
+    fill: var(--rs-nav-link-icon-color-active);
+  }
+}
+
+/* Inside the edge, because the body clips what's outside it */
+
+.sidebar__link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+/* Collapsed: icons only. The names are still there for screen readers. */
+
+.sidebar--collapsed {
+  width: calc(
+    var(--rs-size-sm) + 4 * var(--rs-space-sm) + var(--rs-border-width-sm)
+  );
+
+  .sidebar__name,
+  .sidebar__heading,
+  .sidebar__label,
+  .sidebar__count {
+    position: absolute;
+
+    width: 1px;
+    height: 1px;
+
+    overflow: hidden;
+
+    clip-path: inset(50%);
+  }
+
+  .sidebar__header {
+    justify-content: center;
+  }
+
+  .sidebar__chevron,
+  .sidebar__sublist {
+    display: none;
+  }
+}
+
+.sidebar__group[open] .sidebar__chevron {
+  rotate: 180deg;
+}

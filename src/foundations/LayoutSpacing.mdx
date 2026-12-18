@@ -1,0 +1,147 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import { Do, Dont, Lead, Pair, Table } from "../../.storybook/docs-blocks.mdx"
+import { renderScale } from "./token-docs.js"
+
+<Meta title="Foundations/Layout and spacing" />
+
+# Layout and spacing
+
+<Lead>
+  Space is how people see what belongs together before they've read a word. Most
+  of what makes a page look calm or messy is the distance between things.
+</Lead>
+
+## How a window is built
+
+Every tool has the same frame, and [App Shell](?path=/docs/layouts-app-shell--docs)
+gives it to you.
+
+- **The window** is at the back. It holds the navigation and carries the colour theme.
+- **The page** is one solid pane beside the navigation, 8px from the edges of the window. It scrolls on its own, so the navigation never leaves the screen.
+- **Content** sits on the page, in cards, tables and plain text.
+
+Inside the page, everything follows one order, from top to bottom: the sections of
+this place if it has any, the title with the main action, then search and filters,
+then the content. People learn where to look once, and it's true on every page.
+
+<Table
+  label="What goes where on a page"
+  head={["Part", "Component", "Why there"]}
+  rows={[
+    [
+      "Sections of a place",
+      <a href="?path=/docs/components-navigation-section-bar--docs">
+        Section Bar
+      </a>,
+      "Above the title, because it changes everything below it, the title included",
+    ],
+    [
+      "Title and main action",
+      <a href="?path=/docs/components-layout-page-header--docs">Page Header</a>,
+      "The title says where you are. The action is at the end of the same line, where the eye lands after reading it",
+    ],
+    [
+      "Search and filters",
+      <a href="?path=/docs/components-forms-search--docs">Search</a>,
+      "Directly above what they change, never in the header",
+    ],
+    [
+      "Content",
+      "Cards, tables, forms",
+      "The most important first. On a phone, the order is all that's left of the layout",
+    ],
+  ]}
+/>
+
+## Related things are close
+
+**Put less space inside a group than around it.** It's the only rule of spacing that
+can't be broken. A label is 8px from its field and 24px from the next label, so
+nobody has to wonder which one it belongs to.
+
+<Pair>
+  <Do
+    html={`<div class="form" style="width: 14rem"><div><label class="form-label" for="space-1">Name</label><input class="form-field text-input" id="space-1" type="text" /></div><div><label class="form-label" for="space-2">Client</label><input class="form-field text-input" id="space-2" type="text" /></div></div>`}
+  >
+    8px inside a pair, 24px between pairs. Each label has one field.
+  </Do>
+  <Dont
+    html={`<div style="display: grid; gap: var(--rs-space-md); width: 14rem"><label class="form-label" style="margin: 0" for="space-3">Name</label><input class="form-field text-input" id="space-3" type="text" /><label class="form-label" style="margin: 0" for="space-4">Client</label><input class="form-field text-input" id="space-4" type="text" /></div>`}
+  >
+    The same 16px everywhere. Now it's a list of four things.
+  </Dont>
+</Pair>
+
+Try space before you add a box or a line. Most groups need nothing else.
+
+## One scale
+
+There are six steps, and nothing in between. Fewer choices mean that pages made by
+different people look related, and that nobody has to discuss 14px or 15px. The
+steps are multiples of 4, because control heights, line heights and icons are too,
+so things line up without effort.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderScale("space") }} />
+</Unstyled>
+
+When you hesitate between two steps, take the larger one around groups and the
+smaller one inside them.
+
+## Alignment
+
+- **Line things up on the left.** One strong left edge is easier to scan than several, and centred text has none. Centre only what stands alone, such as an empty state.
+- **Numbers go on the right** in a table, so that their digits line up and a larger number looks larger.
+- **Cards in a row are equally high.** [Grid](?path=/docs/components-layout-grid--docs) does this for you.
+
+## Width
+
+**Limit text, not the page.** A line of reading text is comfortable up to about 70
+characters. Longer, and the eye gets lost on the way back to the start of the next
+line. Tables and grids of cards may use the whole page, up to 1600px. Forms don't:
+a field as wide as a screen says that it expects a very long answer.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderScale("width") }} />
+</Unstyled>
+
+These are shown at a tenth of their size.
+
+## Small windows and phones
+
+The same page works everywhere. Nothing is removed on a phone, because people on a
+phone do the same work, only away from their desk.
+
+<Table
+  label="How the layout adapts"
+  head={["Window", "What changes", "Why"]}
+  rows={[
+    [
+      "768px and wider",
+      "Navigation is a rail on the left, and the page floats beside it",
+      "Screens are wide. A bar at the top would take height, which tables need most",
+    ],
+    [
+      "Narrower than 768px",
+      "The rail becomes a tab bar at the bottom and tools at the top right. The page fills the screen",
+      "Thumbs reach the bottom of a phone, not the top",
+    ],
+    [
+      "Less than 752px high",
+      "The rail moves closer together",
+      "Everything in it stays in view without scrolling",
+    ],
+  ]}
+/>
+
+- **Let the content decide.** Grids and toolbars wrap when they run out of room, so they need no breakpoints of their own.
+- **Wide tables scroll inside their own frame**, so the page never scrolls sideways.
+- **Nothing hides behind a bar.** The page keeps room at the bottom for the tab bar, and what gets keyboard focus scrolls clear of it.
+- **Test at 320px.** That's a small phone, and also a normal screen at 400% zoom.
+
+## How dense?
+
+These are tools for work, so they show more at once than a website does: 14px text,
+32px controls, rows of about 48px. Don't make it tighter than that. The space in a
+table is what lets people follow a row with their eyes, and they do it hundreds of
+times a day.

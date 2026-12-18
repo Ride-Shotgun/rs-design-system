@@ -1,0 +1,92 @@
+import { Unstyled } from "@storybook/addon-docs/blocks"
+import "../src/foundations/token-docs.css"
+// Building blocks for the pages in src/foundations and src/guidelines. They're
+// in an MDX file because that's where JSX can be written without a framework
+// in the project. Styles: src/foundations/token-docs.css.
+//
+//   Lead      the sentence or two a page opens with
+//   Table     the first cell of every row is its heading
+//   Figure    a live sample made of the system's own HTML, with a caption
+//   Pair      holds a Do and a Dont, side by side
+
+export const Lead = ({ children }) => (
+  <Unstyled>
+    <div className="rs-docs-lead">{children}</div>
+  </Unstyled>
+)
+
+export const Table = ({ label, head, rows }) => (
+  <Unstyled>
+    <div className="rs-docs">
+      <div
+        className="rs-docs__panel"
+        role="region"
+        aria-label={label}
+        tabIndex="0"
+      >
+        <table className="rs-docs__table rs-docs__table--text">
+          <thead>
+            <tr>
+              {head.map((cell, i) => (
+                <th className="rs-docs__th" scope="col" key={i}>
+                  {cell}
+                </th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {rows.map(([first, ...rest], i) => (
+              <tr key={i}>
+                <th className="rs-docs__td rs-docs__td--name" scope="row">
+                  {first}
+                </th>
+                {rest.map((cell, j) => (
+                  <td className="rs-docs__td" key={j}>
+                    {cell}
+                  </td>
+                ))}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </Unstyled>
+)
+
+export const Figure = ({ html, children }) => (
+  <Unstyled>
+    <figure className="rs-docs rs-docs__figure">
+      <div
+        className="rs-docs__example-stage"
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <figcaption className="rs-docs__caption">{children}</figcaption>
+    </figure>
+  </Unstyled>
+)
+
+export const Pair = ({ children }) => (
+  <Unstyled>
+    <div className="rs-docs">
+      <div className="rs-docs__pair">{children}</div>
+    </div>
+  </Unstyled>
+)
+
+export const Do = ({ html, children, verdict = "Do", kind = "do" }) => (
+  <div className="rs-docs__example">
+    <div
+      className="rs-docs__example-stage"
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+    <div>
+      <span className={`rs-docs__verdict rs-docs__verdict--${kind}`}>
+        {verdict}
+      </span>
+      <span>{children}</span>
+    </div>
+  </div>
+)
+
+export const Dont = (props) => <Do {...props} verdict="Don’t" kind="dont" />

@@ -1,0 +1,47 @@
+<nav class="navigation-menu" aria-label="Main">
+  <ul class="navigation-menu__list">
+    <li class="navigation-menu__section">
+      <a class="navigation-menu__link" href="#" aria-current="page">Overview</a>
+    </li>
+    <li class="navigation-menu__section">
+      <button
+        class="navigation-menu__link"
+        type="button"
+        popovertarget="navigation-work"
+      >
+        Work
+        <svg
+          class="navigation-menu__chevron"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M12 15.4 6 9.4 7.4 8l4.6 4.6L16.6 8 18 9.4l-6 6Z" />
+        </svg>
+      </button>
+      <div class="popover navigation-menu__panel" id="navigation-work" popover>
+        <ul>
+          <li>
+            <a class="navigation-menu__item" href="#">
+              <span class="navigation-menu__title">Projects</span>
+              <span>Everything in production</span>
+            </a>
+          </li>
+          <li>
+            <a class="navigation-menu__item" href="#">
+              <span class="navigation-menu__title">Reviews</span>
+              <span>Shots waiting for feedback</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </li>
+    <li class="navigation-menu__section">
+      <a class="navigation-menu__link" href="#">Clients</a>
+    </li>
+    <li class="navigation-menu__section">
+      <a class="navigation-menu__link" href="#">Reports</a>
+    </li>
+  </ul>
+</nav>

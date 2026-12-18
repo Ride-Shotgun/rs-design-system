@@ -1,0 +1,89 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Dialogs and panels" />
+
+# Dialogs and panels
+
+<Lead>
+  Anything that opens over the page interrupts it. Sometimes that's right. Use
+  the smallest interruption that does the job.
+</Lead>
+
+## From small to large
+
+Start at the top of this list, and go down only as far as you have to.
+
+<Table
+  label="Where something should open"
+  head={["Use", "When", "It interrupts"]}
+  rows={[
+    [
+      "The page itself",
+      "There's room for it. Editing a name in place, opening a row to see more",
+      "Nothing",
+    ],
+    [
+      <a href="?path=/docs/components-data-display-tooltip--docs">Tooltip</a>,
+      "A few words that name or explain a control",
+      "Nothing. It can't hold anything to press",
+    ],
+    [
+      <a href="?path=/docs/components-feedback-popover--docs">Popover</a>,
+      "A quick choice that belongs to one button, such as notifications or themes",
+      "A little. A click anywhere else closes it",
+    ],
+    [
+      <a href="?path=/docs/components-feedback-drawer--docs">Drawer</a>,
+      "Details or filters that need height, while the page behind still helps",
+      "The page stays in view, and waits",
+    ],
+    [
+      <a href="?path=/docs/components-feedback-dialog--docs">Dialog</a>,
+      "One short task that has to be finished or cancelled, such as naming a project",
+      "Completely, for a moment",
+    ],
+    [
+      <a href="?path=/docs/components-feedback-confirmation--docs">
+        Confirmation
+      </a>,
+      "A question before something that can't be undone",
+      "Completely, and on purpose",
+    ],
+    [
+      "A page of its own",
+      "It has several steps, or people will want to come back to it or send it to someone",
+      "It isn't an interruption any more",
+    ],
+  ]}
+/>
+
+## Is it a dialog?
+
+Ask these three questions. If any answer is _yes_, it's a page.
+
+1. Does it need more than about five fields, or a second step?
+2. Will people need something from the page behind, or from somewhere else, while it's open?
+3. Would someone want to bookmark it, or send a link to it?
+
+## Rules for all of them
+
+- **Only when people ask for it.** Nothing opens on its own. A dialog that appears while someone is typing takes their words and their trust.
+- **One at a time.** A dialog that opens another one leaves people lost on the way back. The exception is the question before something is lost.
+- **There's always a way out**: a Cancel or Close button, and Escape. It leaves everything as it was.
+- **It grows from what opened it**, and focus goes back there when it closes. People continue where they were.
+- **The title says what you're doing**: _New project_, not _Form_ or _Attention_.
+
+## Closing with a click outside
+
+A popover, a menu and the Command Menu close when people click somewhere else. They hold
+nothing that could be lost, and the click is the quickest way back.
+
+A dialog with a form doesn't. A hand that slips must not throw away ten minutes of
+typing. If there are changes in it, Cancel and Escape should ask as well. The `close`
+and `cancel` events of the browser's own `<dialog>` let you do that.
+
+## On phones
+
+Popovers stay popovers, as wide as the screen allows. Drawers and dialogs leave a narrow
+edge of the page visible, so it's clear that they lie on top and can be closed.

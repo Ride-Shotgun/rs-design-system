@@ -1,0 +1,121 @@
+import { Canvas, Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+import { renderEasing, renderValues } from "./token-docs.js"
+import * as MotionStories from "./motion.stories.js"
+
+<Meta title="Foundations/Motion" />
+
+# Motion
+
+<Lead>
+  Motion is there to explain, and then to get out of the way. When it's right,
+  nobody notices it. They only feel that the tool makes sense.
+</Lead>
+
+<Canvas of={MotionStories.Spring} sourceState="none" />
+
+## The question it answers
+
+Something moves only when it answers a question that people would otherwise have for a
+moment. If it answers none, it's decoration, and in a tool used all day, decoration
+becomes a delay: 300 milliseconds, two hundred times a day.
+
+<Table
+  label="What moves and why"
+  head={["What moves", "The question it answers", "How"]}
+  rows={[
+    [
+      "The highlight in Tabs, the Rail and segmented controls",
+      "What did I just choose, and what was it before?",
+      "It slides from the old place to the new one",
+    ],
+    [
+      "Menus, popovers and dialogs",
+      "Where did this come from?",
+      "They grow a little from their button while they fade in",
+    ],
+    [
+      "Drawers",
+      "Where does it go when I close it?",
+      "They slide in from their side, and back",
+    ],
+    [
+      "A pressed button",
+      "Did it hear me?",
+      "It gives by 3% under the finger, and comes back",
+    ],
+    [
+      "A live dot, a skeleton, a busy button",
+      "Is it still working?",
+      "A slow loop that stops when the work is done",
+    ],
+  ]}
+/>
+
+## What stays still
+
+- **Hover.** Only the shade changes. The pointer crosses dozens of things on its way somewhere, and if each one moved, the page would never be quiet.
+- **Pages and lists.** They're simply there. Content that comes in piece by piece makes people wait for something that had already loaded.
+- **Anything that bounces.** A bounce asks to be looked at again after the message has arrived.
+
+## How long
+
+<Table
+  label="Durations"
+  head={["Time", "For", "Why"]}
+  rows={[
+    ["100 ms", "A press", "Feels like it happens at the same moment"],
+    [
+      "200 ms",
+      "A change of shade, and leaving",
+      "Long enough to be seen as a change instead of a flicker",
+    ],
+    ["300 ms", "Something new fading in", "The eye needs a moment to find it"],
+    [
+      "420 ms",
+      "Things that travel",
+      "Most of the way is done in the first 150 ms. The rest is settling",
+    ],
+    ["1500 ms", "Loops", "Slow enough not to pull at the corner of your eye"],
+  ]}
+/>
+
+**Leaving is quicker than arriving.** When people open something, they want to see it.
+When they close it, they're already thinking of the next thing.
+
+**Never make people wait for it.** Everything can be pressed while it's still moving.
+
+## Easing
+
+Colours and fades use a plain ease. Things that travel use one spring. Real things
+start quickly when they're pushed and then settle, and a movement at constant speed
+looks like a machine. The spring settles without overshooting, so it's lively without
+calling attention to itself.
+
+<Unstyled>
+  <div dangerouslySetInnerHTML={{ __html: renderEasing() }} />
+</Unstyled>
+
+```css
+.thing {
+  transition: translate var(--rs-motion-duration-spring)
+    var(--rs-motion-ease-spring);
+}
+```
+
+## People who ask for less
+
+Movement makes some people dizzy or sick. When someone has asked their computer for
+less of it, every duration and distance here drops to zero. Things still change,
+they just don't travel, and loops stand still.
+
+You get this for free with the tokens. That's the main reason never to write a
+duration by hand.
+
+## Tokens
+
+<Unstyled>
+  <div
+    dangerouslySetInnerHTML={{ __html: renderValues("motion", "duration") }}
+  />
+</Unstyled>

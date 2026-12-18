@@ -1,0 +1,91 @@
+/*
+ * Progress: how far along something is. A native <progress>, so its value is
+ * announced with no extra roles. Leave out the value attribute when the
+ * amount isn't known, and it shows a moving bar instead.
+ */
+
+.progress {
+  display: grid;
+  gap: var(--rs-space-xs);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+}
+
+.progress__header {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--rs-space-md);
+}
+
+.progress__label {
+  font-weight: var(--rs-font-weight-medium);
+  color: var(--rs-color-text-strong);
+}
+
+.progress__value {
+  font-variant: tabular-nums;
+}
+
+.progress__bar {
+  display: block;
+  width: 100%;
+  height: var(--rs-progress-height);
+
+  background-color: var(--rs-progress-track-bg);
+  border: none;
+  border-radius: var(--rs-radius-full);
+
+  overflow: hidden;
+
+  appearance: none;
+}
+
+/* Each browser has its own part for the filled length. They can't share a
+   rule: a browser drops the whole rule if it doesn't know one of them. */
+
+.progress__bar::-webkit-progress-bar {
+  background-color: transparent;
+}
+
+.progress__bar::-webkit-progress-value {
+  background-color: var(--rs-progress-bar-bg);
+
+  border-radius: var(--rs-radius-full);
+
+  transition: width var(--rs-motion-duration-spring)
+    var(--rs-motion-ease-spring);
+}
+
+.progress__bar::-moz-progress-bar {
+  background-color: var(--rs-progress-bar-bg);
+  border-radius: var(--rs-radius-full);
+}
+
+/* Unknown amount */
+
+.progress__bar:indeterminate {
+  background-image: linear-gradient(
+    var(--rs-progress-bar-bg),
+    var(--rs-progress-bar-bg)
+  );
+  background-position: 50% 0;
+  background-size: 40% 100%;
+  background-repeat: no-repeat;
+
+  animation: rs-progress-slide var(--rs-motion-duration-loop) linear infinite;
+}
+
+.progress__bar:indeterminate::-moz-progress-bar {
+  background-color: transparent;
+}
+
+@keyframes rs-progress-slide {
+  from {
+    background-position: -70% 0;
+  }
+
+  to {
+    background-position: 170% 0;
+  }
+}

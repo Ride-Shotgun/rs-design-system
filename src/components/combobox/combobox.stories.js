@@ -62,9 +62,7 @@ export default {
       return wrapper
     },
   ],
-  parameters: {
-    docs: { source: { excludeDecorators: true } },
-  },
+  parameters: {},
   argTypes: {
     state: {
       control: {

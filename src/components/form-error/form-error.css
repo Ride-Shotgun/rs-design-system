@@ -16,10 +16,10 @@
   margin-top: var(--rs-form-message-margin-top);
 
   background-color: var(--rs-form-error-bg);
-  border-radius: var(--rs-radius-xs);
+  border-radius: var(--rs-radius-sm);
 
   font-size: var(--rs-font-size-xs);
-  font-weight: var(--rs-font-weight-bold);
+  font-weight: var(--rs-font-weight-medium);
   line-height: var(--rs-line-height-body);
   color: var(--rs-form-error-text);
 }

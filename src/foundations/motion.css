@@ -1,0 +1,34 @@
+/* Motion story (Storybook only, not part of the package build) */
+
+.motion-demo {
+  display: grid;
+  justify-items: start;
+  gap: var(--rs-space-md);
+}
+
+/* A ball that runs to the other end of its track */
+
+.motion-demo__track {
+  width: 100%;
+  padding: var(--rs-space-xs);
+
+  background-color: var(--rs-color-surface-hover-overlay);
+  border-radius: var(--rs-radius-full);
+
+  container-type: inline-size;
+}
+
+.motion-demo__ball {
+  width: var(--rs-size-xl);
+  height: var(--rs-size-xl);
+
+  background-color: var(--rs-color-interactive-primary);
+  border-radius: var(--rs-radius-full);
+
+  transition: translate var(--rs-motion-duration-spring)
+    var(--rs-motion-ease-spring);
+}
+
+.motion-demo--there .motion-demo__ball {
+  translate: calc(100cqw - 100%) 0;
+}

@@ -1,26 +1,74 @@
 /*
- * Search field with an attached submit button. Built from existing
- * components: the input is a .form-field .text-input and the button is
- * a .btn, so
- * this file only joins them into one control.
+ * Search: a field for finding something in what's on the page. It's a
+ * .form-field .text-input in the shape of a capsule, with a magnifier in
+ * front. Return searches; the button to clear it is the browser's own, so it
+ * needs no JavaScript, and Escape does the same. (Firefox has no such button.)
+ * Always give it a placeholder: that's how the CSS knows there's text in it.
+ *
+ *   --lg  for the top of a page that is mostly about finding things
+ *
+ * To search the whole tool from anywhere, use the Command Menu.
  */
 
 .search {
+  position: relative;
+
   display: flex;
+  align-items: center;
+  width: 100%;
+  max-width: var(--rs-search-max-width);
 }
 
-/* Square off the edge that meets the button and drop the doubled border */
+.search__icon {
+  position: absolute;
+  left: calc(var(--rs-space-sm) + var(--rs-border-width-md));
+
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: var(--rs-search-icon-color);
+
+  pointer-events: none;
+}
 
 .search__input {
-  flex: 1;
-  min-width: 0;
+  padding: 0 var(--rs-space-sm) 0 calc(var(--rs-size-sm) + var(--rs-space-md));
 
-  border-right: none;
-  border-radius: var(--rs-radius-sm) 0 0 var(--rs-radius-sm);
+  border-radius: var(--rs-search-radius);
 }
 
-.search__btn {
-  flex-shrink: 0;
+/* Clear: the SVG is only a mask shape, its colour comes from the token */
 
-  border-radius: 0 var(--rs-radius-sm) var(--rs-radius-sm) 0;
+.search__input::-webkit-search-cancel-button {
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  background-color: var(--rs-search-icon-color);
+
+  cursor: pointer;
+  appearance: none;
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill-rule='evenodd' d='M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18Zm0-7.900 2.700 2.700 1.100-1.100-2.700-2.700 2.700-2.700-1.100-1.100-2.700 2.700-2.700-2.700-1.100 1.100 2.700 2.700-2.700 2.700 1.100 1.100z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+/* Chrome shows it only on hover; here it stays while there's text to clear */
+
+.search__input:not(:placeholder-shown)::-webkit-search-cancel-button {
+  opacity: 1;
+
+  pointer-events: auto;
+}
+
+/* Size */
+
+.search--lg .search__icon {
+  left: calc(var(--rs-space-sm) + var(--rs-space-xs));
+}
+
+.search--lg .search__input {
+  height: var(--rs-size-control-lg);
+  padding-left: calc(
+    var(--rs-size-sm) + var(--rs-space-md) + var(--rs-space-xs)
+  );
 }

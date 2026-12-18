@@ -1,0 +1,100 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Foundations/Writing" />
+
+# Writing
+
+<Lead>
+  Words are the part of the interface that people actually use. The right one
+  saves a tooltip, a help page and a call to a colleague.
+</Lead>
+
+Write the way you'd explain it to a colleague at the next desk: friendly, short, and
+without showing off. Read it aloud. If you wouldn't say it, don't write it.
+
+## Labels
+
+- **Start a button with a verb**, and say what it does to what: _Send invites_, _Delete project_. People often read only the button. _OK_ and _Submit_ make them go back and read the rest.
+- **Name places with a noun**: _Projects_, _Schedule_, _Settings_. A place is somewhere to go, not something to do.
+- **Use one word for one thing.** If it's _Delete_ in the menu, it's _Delete_ in the question and _Deleted_ in the message. A second word makes people look for a second meaning.
+- **End a menu item with an ellipsis (…) when it asks for something first**, such as _Rename…_. People can then look without fear: choosing it won't do anything yet. Buttons on the page don't need one.
+- **Keep the words when the state changes.** A switch is called _Desktop alerts_, whether it's on or off. _Enable alerts_ is wrong as soon as they're enabled.
+
+<Table
+  label="Words we use"
+  head={["Use", "For", "Not"]}
+  rows={[
+    ["New project", "Making something from nothing", "Add, Create new"],
+    ["Add", "Putting something that exists into a group", "Insert, Attach"],
+    ["Remove", "Taking it out of the group. It still exists", "Delete"],
+    ["Delete", "It's gone", "Erase, Destroy, Trash"],
+    ["Archive", "Out of the way, and it can come back", "Hide, Disable"],
+    ["Save", "Keeping changes in a form", "Submit, Update, Apply"],
+    ["Cancel", "Leaving without doing it", "Dismiss, Abort, No"],
+    ["Close", "Leaving when there's nothing to lose", "Exit, Done"],
+    ["Settings", "Choices that stay", "Preferences, Options"],
+    ["Sign in, Sign out", "", "Log in, Login, Log off"],
+  ]}
+/>
+
+## Style
+
+- **Sentence case everywhere**: _New project_, not _New Project_. It's quicker to read, and nobody has to remember which words get a capital. Names keep theirs.
+- **No full stop** after a label, a title or a single short line. Use one when there's more than one sentence.
+- **Contractions are fine.** _Can't_ is how people speak.
+- **Address people as _you_**, and leave _we_ out of it. _Your changes are saved_, not _We have saved your changes_.
+- **No exclamation marks, no _Oops_, no _please_.** In something people see every day, cheerfulness wears off in a week.
+- **Numbers as digits**: _3 shots_. Spell one out only at the start of a sentence.
+- **Dates with the month in letters**: _12 March 2027_, or _12 Mar 2027_ in a table. 03/12 is March for some and December for others. Use _10 minutes ago_ or _Yesterday_ only for the last few days.
+
+## Errors
+
+An error answers two questions, in this order: what happened, and what can I do now?
+It doesn't say whose fault it was, and it never blames the person.
+
+<Table
+  label="Error messages"
+  head={["Instead of", "Write"]}
+  rows={[
+    ["Invalid input", "Enter a date after 12 March 2027"],
+    ["This field is required", "Enter a project name"],
+    [
+      "Error 413",
+      "The file is larger than 2 GB. Choose a smaller one, or send a link",
+    ],
+    [
+      "Something went wrong",
+      "The invites weren't sent. Check your connection and try again",
+    ],
+    [
+      "You don't have permission",
+      "Only producers can approve a shot. Ask Jo Lee",
+    ],
+  ]}
+/>
+
+If you truly don't know what happened, say what's still safe: _Your changes are still
+here. Try again in a minute._
+
+## Questions
+
+Ask before something that can't be undone, and write the question so that someone who
+reads only the title and the button does the right thing.
+
+- **Title:** the question, with the name of the thing: _Delete "Spring campaign"?_
+- **Text:** what will happen, with numbers: _Its 20 shots and all comments will be deleted. This can't be undone._
+- **Buttons:** the same verb again, _Delete project_, and _Cancel_. Never _Yes_ and _No_: those only make sense to someone who read the question.
+
+## Nothing here yet
+
+An empty place is often the first thing someone sees. Say what will be here, and offer
+the way to get there: _No projects yet. Projects you create or join will appear here._
+After a search, repeat what was searched for, so that a typing mistake is easy to
+spot: _No projects match "wniter"._
+
+## For screen readers
+
+Labels that nobody sees follow the same rules. Say what it is, not what it looks
+like: _Notifications, 2 unread_, not _Bell icon_. Leave out _button_ and _link_, because
+the screen reader says that itself.

@@ -1,0 +1,110 @@
+/*
+ * Navigation menu: the main sections of a site or tool, across the top. A
+ * section with several pages opens a panel of links. Plain links and the
+ * browser's popover, so it needs no JavaScript.
+ *
+ * Mark the current page's link with aria-current="page". In a panel, give
+ * the section's button .navigation-menu__link--current as well.
+ */
+
+.navigation-menu__list {
+  display: flex;
+  align-items: center;
+  width: fit-content;
+  max-width: 100%;
+  gap: var(--rs-border-width-md);
+  padding: var(--rs-border-width-md);
+
+  background-color: var(--rs-tabs-track-bg);
+  border-radius: var(--rs-tabs-radius);
+
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.navigation-menu__link {
+  display: inline-flex;
+  align-items: center;
+  height: var(--rs-size-control-sm);
+  gap: var(--rs-space-xs);
+  padding: 0 var(--rs-space-md);
+
+  background: none;
+  border-radius: var(--rs-tabs-radius);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-nav-link-color);
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+.navigation-menu__chevron {
+  width: var(--rs-size-xs);
+  height: var(--rs-size-xs);
+
+  fill: currentColor;
+
+  transition: rotate var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+/* Panel */
+
+.navigation-menu__panel {
+  padding: var(--rs-space-xs);
+}
+
+.navigation-menu__item {
+  display: grid;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-space-sm);
+
+  border-radius: var(--rs-menu-item-radius);
+
+  color: var(--rs-color-text-default);
+  text-decoration: none;
+}
+
+.navigation-menu__title {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .navigation-menu__item:hover {
+    background-color: var(--rs-nav-link-bg-hover);
+  }
+
+  .navigation-menu__link:hover {
+    color: var(--rs-nav-link-color-hover);
+  }
+}
+
+.navigation-menu__link[aria-current="page"],
+.navigation-menu__link--current {
+  background-color: var(--rs-nav-link-bg-active);
+  box-shadow: var(--rs-shadow-raised);
+
+  color: var(--rs-nav-link-color-active);
+}
+
+.navigation-menu__item[aria-current="page"] {
+  background-color: var(--rs-color-surface-selected);
+}
+
+/* Inside the edge, because the list clips what's outside it */
+
+.navigation-menu__link:focus-visible,
+.navigation-menu__item:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.navigation-menu__section:has(:popover-open) .navigation-menu__chevron {
+  rotate: 180deg;
+}

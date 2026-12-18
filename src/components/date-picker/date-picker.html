@@ -1,0 +1,69 @@
+<div class="date-picker">
+  <input
+    class="form-field date-picker__input"
+    type="date"
+    id="date"
+    name="date"
+    value="2027-03-12"
+  />
+  <button
+    class="btn btn--icon-sm btn--ghost date-picker__button"
+    type="button"
+    popovertarget="date-calendar"
+    aria-label="Choose a date"
+  >
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path
+        fill-rule="evenodd"
+        d="M5 22q-.8 0-1.4-.6T3 20V6q0-.8.6-1.4T5 4h1V2h2v2h8V2h2v2h1q.8 0 1.4.6T21 6v14q0 .8-.6 1.4T19 22H5Zm0-2h14V10H5v10ZM5 8h14V6H5v2Z"
+      />
+    </svg>
+  </button>
+  <div
+    class="popover calendar date-picker__popover"
+    id="date-calendar"
+    popover
+    role="dialog"
+    aria-label="Choose a date"
+  >
+    <div class="calendar__header">
+      <button
+        class="btn btn--icon-sm btn--ghost"
+        type="button"
+        data-step="-1"
+        aria-label="Previous month"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M14 18 8 12l6-6 1.4 1.4L10.8 12l4.6 4.6L14 18Z" />
+        </svg>
+      </button>
+      <span class="calendar__title" aria-live="polite"></span>
+      <button
+        class="btn btn--icon-sm btn--ghost"
+        type="button"
+        data-step="1"
+        aria-label="Next month"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+          focusable="false"
+        >
+          <path d="M12.6 12 8 7.4 9.4 6l6 6-6 6L8 16.6l4.6-4.6Z" />
+        </svg>
+      </button>
+    </div>
+    <table class="calendar__grid" role="grid"></table>
+  </div>
+</div>

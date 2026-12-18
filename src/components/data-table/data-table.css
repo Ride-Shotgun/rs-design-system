@@ -1,0 +1,103 @@
+/*
+ * Data table: a Table whose rows can be sorted and selected. Everything
+ * .table does still applies; initDataTable (data-table.js) adds the rest.
+ *
+ * While rows are selected, the toolbar swaps to the actions for them.
+ */
+
+.data-table {
+  display: grid;
+  gap: var(--rs-space-sm);
+}
+
+.data-table__toolbar,
+.data-table__selection,
+.data-table__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rs-space-sm);
+}
+
+/* As tall as the buttons it may hold, so the table doesn't move */
+
+.data-table__toolbar {
+  min-height: var(--rs-size-control-sm);
+}
+
+.data-table__selection[hidden] {
+  display: none;
+}
+
+.data-table__selection > * {
+  animation: rs-fade-in var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+.data-table__footer {
+  justify-content: space-between;
+}
+
+/* Sort button: the padding makes it tall enough to hit, and the margin takes
+   the same amount back so the heading row stays as high as a plain table's */
+
+.data-table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-space-xs) 0;
+  margin: calc(-1 * var(--rs-space-xs)) 0;
+
+  background: none;
+  border-radius: var(--rs-radius-xs);
+
+  font: inherit;
+  line-height: normal;
+  color: inherit;
+}
+
+[aria-sort] > .data-table__sort {
+  color: var(--rs-color-text-strong);
+}
+
+@media (hover: hover) {
+  .data-table__sort:hover {
+    color: var(--rs-color-text-strong);
+  }
+}
+
+.data-table__sort:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+/* Both arrows until the column is sorted, then only the one that applies */
+
+.data-table__arrow {
+  width: var(--rs-size-xs);
+  height: var(--rs-size-xs);
+
+  fill: currentColor;
+}
+
+[aria-sort="ascending"] .data-table__arrow-down,
+[aria-sort="descending"] .data-table__arrow-up {
+  visibility: hidden;
+}
+
+/* Selection */
+
+.data-table__select {
+  width: 0;
+  padding-right: 0;
+}
+
+.data-table__row--selected {
+  background-color: var(--rs-table-row-bg-selected);
+}
+
+@media (hover: hover) {
+  .data-table__row--selected:hover {
+    background-color: var(--rs-table-row-bg-selected);
+  }
+}

@@ -1,0 +1,38 @@
+import {
+  Controls,
+  Markdown,
+  Primary,
+  Stories,
+  Title,
+  useOf,
+} from "@storybook/addon-docs/blocks"
+import { Lead } from "./docs-blocks.mdx"
+import { guideFor } from "./guides.js"
+// The page every component gets. What it is comes first, then the component
+// itself to try out, then when to use it and why it is the way it is, and the
+// other examples at the end. The words are in name.md, beside its CSS.
+
+export const useGuide = () =>
+  guideFor(useOf("meta").preparedMeta.parameters.fileName)
+
+export const Intro = () => {
+  const { lead } = useGuide()
+  return lead ? <Lead>{lead}</Lead> : null
+}
+
+export const Guide = () => {
+  const { rest } = useGuide()
+  return rest ? <Markdown>{rest}</Markdown> : null
+}
+
+<Title />
+
+<Intro />
+
+<Primary />
+
+<Controls />
+
+<Guide />
+
+<Stories title="Examples" includePrimary={false} />

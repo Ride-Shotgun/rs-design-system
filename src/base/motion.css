@@ -1,0 +1,10 @@
+/*
+ * Shared keyframes. Each one only says where things come from, so they end in
+ * whatever state the component's own CSS gives them.
+ */
+
+@keyframes rs-fade-in {
+  from {
+    opacity: 0;
+  }
+}

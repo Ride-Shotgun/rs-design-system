@@ -1,0 +1,184 @@
+/*
+ * Notifications: what happened while people were elsewhere, newest first.
+ * Opens from the bell in the Rail, and from the same bell on phones. Built
+ * on .popover.
+ *
+ * initNotification (notifications.js) keeps the count, the filter and "Mark
+ * all as read" in step. Each one is a link to the thing it's about. The bold
+ * title, the dot and the word "Unread" for screen readers say that it's new.
+ *
+ * A notification is for something that happened without the person. The result
+ * of what they just did is a Toast.
+ */
+
+.notifications {
+  width: min(
+    var(--rs-notifications-width),
+    calc(100vw - 2 * var(--rs-space-md))
+  );
+  padding: 0;
+
+  overflow: hidden;
+}
+
+.notifications__header,
+.notifications__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-sm) var(--rs-space-md);
+}
+
+.notifications__footer {
+  border-top: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+.notifications__heading {
+  display: flex;
+  align-items: baseline;
+  gap: var(--rs-space-sm);
+}
+
+.notifications__title {
+  font-size: var(--rs-font-size-md);
+}
+
+.notifications__summary {
+  font-size: var(--rs-font-size-xs);
+  font-variant: tabular-nums;
+  color: var(--rs-color-text-subtle);
+}
+
+.notifications__controls {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-space-xs);
+}
+
+/* On phones it's nearly as wide as the window, so it sits in the middle */
+
+@supports (position-area: block-end) {
+  @media (max-width: 767px) {
+    .notifications {
+      justify-self: center;
+
+      position-area: block-end span-all;
+    }
+  }
+}
+
+/* The list */
+
+.notifications__list {
+  max-height: min(var(--rs-notifications-list-max-height), 60vh);
+
+  overflow-y: auto;
+
+  overscroll-behavior: contain;
+}
+
+.notifications__item {
+  border-top: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+.notifications__link {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 0 var(--rs-space-sm);
+  padding: var(--rs-space-sm) var(--rs-space-md);
+
+  color: var(--rs-color-text-default);
+  text-decoration: none;
+}
+
+.notifications__icon {
+  display: grid;
+  place-items: center;
+  width: var(--rs-size-lg);
+  height: var(--rs-size-lg);
+
+  background-color: var(--rs-notifications-icon-bg);
+  border-radius: var(--rs-radius-full);
+
+  color: var(--rs-notifications-icon-color);
+
+  svg {
+    width: var(--rs-size-xs);
+    height: var(--rs-size-xs);
+
+    fill: currentColor;
+  }
+}
+
+.notifications__icon--success {
+  background-color: var(--rs-color-status-success-bg);
+
+  color: var(--rs-color-status-success-text);
+}
+
+.notifications__icon--warning {
+  background-color: var(--rs-color-status-warning-bg);
+
+  color: var(--rs-color-status-warning-text);
+}
+
+.notifications__content {
+  display: grid;
+  min-width: 0;
+}
+
+.notifications__subject {
+  color: var(--rs-color-text-strong);
+}
+
+.notifications__time {
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+/* New ones */
+
+.notifications__unread {
+  display: none;
+  width: var(--rs-space-sm);
+  height: var(--rs-space-sm);
+  margin-top: var(--rs-space-xs);
+
+  background-color: var(--rs-notifications-unread-color);
+  border-radius: var(--rs-radius-full);
+}
+
+.notifications__item--unread {
+  .notifications__subject {
+    font-weight: var(--rs-font-weight-semibold);
+  }
+
+  .notifications__unread {
+    display: block;
+  }
+}
+
+/* States */
+
+@media (hover: hover) {
+  .notifications__link:hover {
+    background-color: var(--rs-notifications-item-bg-hover);
+  }
+}
+
+.notifications__link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.notifications__empty[hidden] {
+  display: none;
+}
+
+@media (forced-colors: active) {
+  .notifications__unread {
+    background-color: Highlight;
+  }
+}

@@ -1,0 +1,158 @@
+/*
+ * Dialog: a task or question that has to be dealt with before going back to
+ * the page. A native <dialog> opened with showModal(), so the browser keeps
+ * focus inside, makes the page behind inert, closes it on Escape and gives
+ * focus back afterwards.
+ *
+ * Buttons open and close it with command and commandfor, with no JavaScript.
+ * initDialog (dialog.js) adds that for browsers that don't have it yet.
+ *
+ * Label it with aria-labelledby. closedby="any" also closes it on a click
+ * outside; leave that off when there's a form, so nothing typed gets lost.
+ *
+ * Drawer and Confirmation are this component with a different shape or role.
+ */
+
+.dialog {
+  flex-direction: column;
+  width: min(var(--rs-dialog-width-md), calc(100% - 2 * var(--rs-space-md)));
+  max-width: none;
+  max-height: calc(100dvh - 2 * var(--rs-space-md));
+  padding: 0;
+  margin: auto;
+
+  background-color: var(--rs-dialog-bg);
+  border: none;
+  border-radius: var(--rs-dialog-radius);
+  box-shadow: var(--rs-dialog-shadow);
+  opacity: 0;
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+
+  /* Leaving is quick; [open] below has the way in. display and overlay keep
+     it on screen while it goes. */
+  transition:
+    opacity var(--rs-motion-duration-exit) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-exit) var(--rs-motion-ease-state),
+    translate var(--rs-motion-duration-enter) var(--rs-motion-ease-state),
+    display var(--rs-motion-duration-enter) allow-discrete,
+    overlay var(--rs-motion-duration-enter) allow-discrete;
+
+  overflow: hidden;
+}
+
+.dialog:not([open]) {
+  scale: var(--rs-motion-scale-enter);
+}
+
+.dialog[open] {
+  display: flex;
+
+  opacity: 1;
+
+  transition:
+    opacity var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-spring) var(--rs-motion-ease-spring),
+    translate var(--rs-motion-duration-spring) var(--rs-motion-ease-spring);
+}
+
+@starting-style {
+  .dialog[open] {
+    scale: var(--rs-motion-scale-enter);
+
+    opacity: 0;
+  }
+}
+
+.dialog::backdrop {
+  background-color: var(--rs-dialog-backdrop-bg);
+  opacity: 0;
+
+  transition:
+    opacity var(--rs-motion-duration-enter) var(--rs-motion-ease-state),
+    display var(--rs-motion-duration-enter) allow-discrete,
+    overlay var(--rs-motion-duration-enter) allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
+}
+
+/* The page behind doesn't scroll */
+
+:root:has(.dialog:modal) {
+  overflow: hidden;
+}
+
+/* Sizes */
+
+.dialog--sm {
+  width: min(var(--rs-dialog-width-sm), calc(100% - 2 * var(--rs-space-md)));
+}
+
+.dialog--lg {
+  width: min(var(--rs-dialog-width-lg), calc(100% - 2 * var(--rs-space-md)));
+}
+
+/* Parts: only the body scrolls, so the title and actions stay in view */
+
+.dialog__form {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.dialog__header {
+  display: grid;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-dialog-padding) var(--rs-dialog-padding) var(--rs-space-md);
+}
+
+/* Clear of the close button */
+
+.dialog:has(.dialog__close) .dialog__header {
+  padding-right: var(--rs-space-2xl);
+}
+
+.dialog__title {
+  font-size: var(--rs-font-size-lg);
+}
+
+.dialog__body {
+  flex: 1;
+  min-height: 0;
+  padding: var(--rs-space-xs) var(--rs-dialog-padding);
+
+  overflow-y: auto;
+}
+
+/* Give a body that's long enough to scroll tabindex="0", so it can be
+   scrolled with the keyboard */
+
+.dialog__body:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.dialog__footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: end;
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-md) var(--rs-dialog-padding) var(--rs-dialog-padding);
+}
+
+.dialog__close {
+  position: absolute;
+  top: var(--rs-space-md);
+  right: var(--rs-space-md);
+}

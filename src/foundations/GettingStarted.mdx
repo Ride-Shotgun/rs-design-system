@@ -1,0 +1,126 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Foundations/Getting started" />
+
+# Getting started
+
+<Lead>
+  Components are plain HTML and CSS. Load the stylesheet, copy a component's
+  HTML from its page here, and it works, whatever the tool is built with.
+</Lead>
+
+## Styles and behaviour
+
+Most components work with CSS alone. `initAll` starts those that need JavaScript:
+Combobox, Command Menu, Data Table, Date Picker, Dialog, Dropdown Menu,
+Notifications, Sidebar, Tabs, Theme Picker and Tooltip. Call it once when the page
+loads.
+
+```js
+import "rs-design-system/style.css"
+import { initAll } from "rs-design-system"
+
+initAll()
+```
+
+For HTML added later, pass the new element: `initAll(element)`. It returns a
+function that removes the listeners again, for when the element goes away.
+
+## Fonts
+
+The stylesheet doesn't load fonts. Add DM Sans (600, 700) and Inter Tight (400,
+500, 600, 700) to your page, from Google Fonts or your own server.
+
+## A first page
+
+Start from [App Shell](?path=/docs/layouts-app-shell--docs). It's a small tool that
+works: navigation, pages, Admin, Settings and the phone layout. Copy the frame, and
+fill it with your own places.
+
+## Light, dark and colour themes
+
+Two attributes on the page's `<html>` element, in any combination. Leave out
+`data-palette` for the Ride Shotgun brand colours.
+
+```html
+<html lang="en" data-theme="dark" data-palette="orchid"></html>
+```
+
+The [Theme Picker](?path=/docs/components-navigation-theme-picker--docs) sets both and
+remembers the choice. Scripts run after the page is first drawn, though, so someone who
+chose dark would see a white flash on every page. To avoid that, put this in the
+`<head>`, before the stylesheet:
+
+```html
+<script>
+  try {
+    const saved = JSON.parse(localStorage.getItem("rs-theme")) ?? {}
+    const { appearance = "system", palette = "brand" } = saved
+    const dark =
+      appearance === "system"
+        ? matchMedia("(prefers-color-scheme: dark)").matches
+        : appearance === "dark"
+    Object.assign(document.documentElement.dataset, {
+      appearance,
+      palette,
+      theme: dark ? "dark" : "light",
+    })
+  } catch {
+    // Storage is off: the page stays as the server sent it
+  }
+</script>
+```
+
+## Messages and confirmations
+
+These are called from your code when something happens.
+
+```js
+import { confirmAction, showToast } from "rs-design-system"
+
+const confirmed = await confirmAction({
+  title: "Delete “Spring campaign”?",
+  description:
+    "Its 20 shots and all comments will be deleted. This can't be undone.",
+  confirmLabel: "Delete project",
+  danger: true,
+})
+
+if (confirmed) showToast({ title: "Project deleted" })
+```
+
+## Reacting to components
+
+Components report what people do with events. They bubble, so one listener on the page
+hears them all. Details are in `event.detail`, and each component's page explains its
+own.
+
+<Table
+  label="Events"
+  head={["Event", "When"]}
+  rows={[
+    ["combobox:change", "An option was chosen"],
+    ["command-menu:select", "A page or an action was chosen"],
+    ["data-table:sort", "A column was sorted"],
+    ["data-table:select", "Rows were selected, or no longer are"],
+    ["menu:select", "A menu item was chosen"],
+    ["notifications:read", "Notifications were read"],
+    ["sidebar:toggle", "The sidebar was folded or opened"],
+    ["tabs:change", "Another tab was opened"],
+    ["theme-picker:change", "Light, dark or a theme was chosen"],
+  ]}
+/>
+
+```js
+document.addEventListener("menu:select", (event) => {
+  console.log(event.detail.value)
+})
+```
+
+## Before you finish
+
+1. Is there one main action, and can everything else be found? See [Actions](?path=/docs/guidelines-actions--docs).
+2. Does it work in dark mode, at 320px, and with the keyboard alone? See [Accessibility](?path=/docs/foundations-accessibility--docs).
+3. Have you looked at it empty, full, loading and broken? See [Feedback](?path=/docs/guidelines-feedback--docs).
+4. Read every label aloud. See [Writing](?path=/docs/foundations-writing--docs).

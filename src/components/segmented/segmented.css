@@ -1,0 +1,133 @@
+/*
+ * Segmented control: two to five options side by side, with one always
+ * chosen. It's a group of radio buttons, so it works in a form, and the arrow
+ * keys move between the options.
+ *
+ *   --block  fills the width, with every option the same size
+ *
+ * The Section Bar is this component made of links: there, aria-current="page"
+ * marks the chosen one.
+ */
+
+.segmented {
+  position: relative;
+
+  display: inline-flex;
+  min-width: 0;
+  max-width: 100%;
+  padding: var(--rs-border-width-md);
+
+  background-color: var(--rs-segmented-track-bg);
+  border-radius: var(--rs-segmented-radius);
+
+  overflow-x: auto;
+  scrollbar-width: none;
+
+  anchor-scope: --rs-segment;
+}
+
+.segmented__option {
+  position: relative;
+  z-index: 1;
+
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: var(--rs-size-control-sm);
+  gap: var(--rs-space-xs);
+  padding: 0 var(--rs-space-md);
+
+  border-radius: var(--rs-segmented-radius);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-color-text-default);
+  text-decoration: none;
+  white-space: nowrap;
+
+  transition: color var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+
+  cursor: pointer;
+}
+
+.segmented__icon {
+  flex-shrink: 0;
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: currentColor;
+}
+
+.segmented--block {
+  display: flex;
+
+  .segmented__option {
+    flex: 1 1 0;
+    padding-inline: var(--rs-space-xs);
+  }
+}
+
+/* States */
+
+@media (hover: hover) {
+  .segmented__option:hover {
+    color: var(--rs-color-text-strong);
+  }
+}
+
+.segmented__option:is([aria-current="page"], :has(:checked)) {
+  background-color: var(--rs-segmented-option-bg-selected);
+  box-shadow: var(--rs-segmented-option-shadow-selected);
+
+  color: var(--rs-color-text-strong);
+}
+
+/* Where the browser can, one highlight slides from option to option instead */
+
+@supports (anchor-scope: --rs-segment) {
+  .segmented__option:is([aria-current="page"], :has(:checked)) {
+    background: none;
+    box-shadow: none;
+
+    anchor-name: --rs-segment;
+  }
+
+  .segmented::before {
+    content: "";
+    position: absolute;
+    inset: anchor(top) anchor(right) anchor(bottom) anchor(left);
+
+    background-color: var(--rs-segmented-option-bg-selected);
+    border-radius: var(--rs-segmented-radius);
+    box-shadow: var(--rs-segmented-option-shadow-selected);
+
+    transition: inset var(--rs-motion-duration-spring)
+      var(--rs-motion-ease-spring);
+
+    position-anchor: --rs-segment;
+  }
+}
+
+/* Inside the edge, because the track clips what's outside it */
+
+.segmented__option:is(:focus-visible, :has(:focus-visible)) {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.segmented__option:has(:disabled) {
+  opacity: var(--rs-opacity-disabled);
+
+  cursor: default;
+}
+
+/* Forced colours drops the fills, so show the chosen one another way */
+
+@media (forced-colors: active) {
+  .segmented__option:is([aria-current="page"], :has(:checked)) {
+    outline: var(--rs-border-width-md) solid Highlight;
+    outline-offset: calc(-1 * var(--rs-border-width-md));
+  }
+}

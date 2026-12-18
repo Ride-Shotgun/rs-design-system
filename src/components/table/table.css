@@ -1,0 +1,111 @@
+/*
+ * Table: rows and columns to read or compare. Always keep it inside
+ * .table-wrapper, so a wide table scrolls by itself instead of the page.
+ * The wrapper has tabindex="0", a role and a label, so it can be scrolled
+ * with the keyboard.
+ *
+ * For sorting and selecting rows, see Data Table.
+ */
+
+.table-wrapper {
+  background-color: var(--rs-color-surface-raised);
+  border-radius: var(--rs-card-radius);
+  box-shadow: var(--rs-card-shadow);
+
+  overflow-x: auto;
+}
+
+.table-wrapper:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.table {
+  width: 100%;
+
+  border-collapse: collapse;
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+}
+
+.table__heading,
+.table__cell {
+  padding: var(--rs-space-sm) var(--rs-space-md);
+
+  text-align: start;
+}
+
+.table__heading {
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-table-header-color);
+  white-space: nowrap;
+}
+
+.table__cell {
+  border-top: var(--rs-border-width-sm) solid var(--rs-table-border-color);
+}
+
+/* The cell that names the row. Use <th scope="row"> for it. */
+
+.table__cell--title {
+  font-weight: var(--rs-font-weight-medium);
+  color: var(--rs-color-text-strong);
+}
+
+/* A picture beside the name */
+
+.table__person {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-space-sm);
+}
+
+/* A quiet second line under the name: a client, a code, another name */
+
+.table__note {
+  display: block;
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-regular);
+  color: var(--rs-color-text-subtle);
+}
+
+/* Numbers line up by digit */
+
+.table__heading--number,
+.table__cell--number {
+  font-variant: tabular-nums;
+  text-align: end;
+}
+
+.table__row {
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+@media (hover: hover) {
+  .table__row:hover {
+    background-color: var(--rs-table-row-bg-hover);
+  }
+}
+
+.table__link {
+  border-radius: var(--rs-radius-xs);
+
+  color: var(--rs-table-link-color);
+  text-decoration: none;
+}
+
+@media (hover: hover) {
+  .table__link:hover {
+    color: var(--rs-table-link-color-hover);
+    text-decoration: underline;
+  }
+}
+
+.table__link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}

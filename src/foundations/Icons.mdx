@@ -1,0 +1,116 @@
+import { Meta, Unstyled } from "@storybook/addon-docs/blocks"
+import { Do, Dont, Lead, Pair, Table } from "../../.storybook/docs-blocks.mdx"
+import { renderIconMeanings } from "./token-docs.js"
+import menu from "../components/menu/menu.html?raw"
+import notifications from "../components/notifications/notifications.html?raw"
+import rail from "../components/rail/rail.html?raw"
+import sectionBar from "../components/section-bar/section-bar.html?raw"
+import themePicker from "../components/theme-picker/theme-picker.html?raw"
+
+<Meta title="Foundations/Icons" />
+
+# Icons
+
+<Lead>
+  An icon is a word that people recognise instead of read. It works only if
+  they've seen it before, and only if it always means the same.
+</Lead>
+
+## When to use one
+
+- **To be found again quickly.** People open the same five places all day. After a week they look for the folder, not for the word _Projects_.
+- **To save room, where everyone knows it**: a magnifier, a cross, a plus, a bell. There are fewer of these than you'd think.
+- **To show what kind of thing it is**, beside its name, in a menu or a list.
+
+Don't put an icon on something just because there's space for one. If every line has
+one, they're only a pattern in front of the text.
+
+**An icon has its name beside it** whenever there's room. Where there isn't, it needs
+a name for screen readers (`aria-label`) and a
+[Tooltip](?path=/docs/components-data-display-tooltip--docs) for everyone else. Try
+saying what the icon means to someone on the phone. If they hesitate, use the word.
+
+<Pair>
+  <Do
+    html={`<button class="btn btn--sm btn--secondary-stroke" type="button">Archive</button><button class="btn btn--sm btn--secondary-stroke" type="button">Export</button>`}
+  >
+    Use words for actions that have no icon everyone knows.
+  </Do>
+  <Dont
+    html={`<button class="btn btn--icon-sm btn--secondary-stroke" type="button" aria-label="Archive"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 8h4V4H4v4Zm6 12h4v-4h-4v4Zm-6 0h4v-4H4v4Zm0-6h4v-4H4v4Zm6 0h4v-4h-4v4Zm6-10v4h4V4h-4Zm-6 4h4V4h-4v4Zm6 6h4v-4h-4v4Zm0 6h4v-4h-4v4Z" /></svg></button><button class="btn btn--icon-sm btn--secondary-stroke" type="button" aria-label="Export"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 20v-9h3v9H5Zm5.5 0V4h3v16h-3Zm5.5 0v-6h3v6h-3Z" /></svg></button>`}
+  >
+    Make people guess, or hover over each one to find out.
+  </Dont>
+</Pair>
+
+## One icon, one meaning
+
+These are taken. Use them for this and nothing else, in every tool. If a shield means
+Admin in one tool and Security in the next, people have learned something wrong.
+
+<Unstyled>
+  <div
+    dangerouslySetInnerHTML={{
+      __html: renderIconMeanings([
+        [rail, "Home", "Where you start"],
+        [rail, "Projects", "Projects and folders"],
+        [rail, "Schedule", "Anything with a date"],
+        [rail, "Reports", "Numbers over time"],
+        [rail, "Admin", "Managing the tool itself"],
+        [rail, "Help", "How to use the tool"],
+        [rail, "Settings", "Choices that stay"],
+        [rail, "Search", "Find something"],
+        [rail, "Create", "Make something new"],
+        [rail, "Notifications", "What happened while you were away"],
+        [rail, "Appearance", "Light, dark and themes"],
+        [sectionBar, "Users", "People"],
+        [sectionBar, "Tenants", "Companies"],
+        [sectionBar, "Clients", "Who the work is for"],
+        [sectionBar, "Services", "Connected tools"],
+        [notifications, "Mark all as read", "Everything is seen"],
+        [menu, "Delete project", "It's gone afterwards"],
+        [themePicker, "System", "The computer's own setting"],
+      ]),
+    }}
+  />
+</Unstyled>
+
+## How they're drawn
+
+Icons are the outlined Material Symbols, on a grid of 24 by 24. Take new ones from the
+same set. One icon with thinner lines or rounder corners looks like it belongs to
+another program.
+
+<Table
+  label="Icon sizes"
+  head={["Size", "Use", "Why"]}
+  rows={[
+    [
+      "16px",
+      "Beside 12px text, and arrows in table headings",
+      "As high as the line",
+    ],
+    ["20px", "Buttons, menus and navigation", "As high as a line of 14px text"],
+    [
+      "24px",
+      "The tab bar on phones",
+      "It's seen further away, and by a moving eye",
+    ],
+    ["40px", "Empty states", "There it's a picture, not a label"],
+  ]}
+/>
+
+- **They take the colour of the text beside them**, with `fill: currentColor`. An icon and its label are one thing, so they change together.
+- **Outlined, not filled.** A filled icon is heavier than the text. We show what's chosen with the shape behind it.
+- **Centre them by eye.** An arrow or a play button looks off-centre when it's measured to be in the middle. Move it until it looks right.
+
+## In HTML
+
+Icons are inline SVG, so they need no font or extra request, and follow the theme.
+Hide them from screen readers: the label says it already.
+
+```html
+<button class="btn btn--icon-sm btn--ghost" type="button" aria-label="Close">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">…</svg>
+</button>
+```

@@ -3,6 +3,9 @@
  * the control with aria-describedby so screen readers read it with the
  * field.
  *
+ * It can say what will be saved, with the value in .code, and offer a way
+ * back with a .text-btn--sm: see the story "With a value and an action".
+ *
  * Like .form-label, it owns the space between itself and the control.
  *
  * Provisional design: see TODO.md.

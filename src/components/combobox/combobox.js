@@ -16,7 +16,7 @@
  * Keyboard (focus stays in the input throughout):
  *   Down / Up    open the list; move to the next / previous option
  *   Alt + Down   open the list without moving
- *   Enter        choose the highlighted option
+ *   Enter        choose the highlighted option, or the only one left
  *   Escape       close the list; if already closed, clear the choice
  *   Tab          close the list and move on
  *
@@ -24,6 +24,10 @@
  * hidden .combobox__value input to its data-value (so it's submitted
  * with the form), and fires a bubbling "combobox:change" event with
  * { value, label } in event.detail.
+ *
+ * Text that isn't an option is never submitted as one: the hidden value is
+ * empty while the text differs from the choice. Leaving the field puts the
+ * choice back, or clears it if the text was deleted.
  */
 
 const OPTION = '[role="option"]'
@@ -91,15 +95,25 @@ export function initCombobox(root) {
     setActive(null)
   }
 
-  const choose = (option) => {
+  const textIsChoice = () => {
+    const current = selected()
+    return input.value === (current ? labelOf(current) : "")
+  }
+
+  // Show an option as chosen: its label in the input, its value submitted
+  const setChoice = (option) => {
     options.forEach((item) => {
       item.setAttribute("aria-selected", String(item === option))
     })
 
+    input.value = option ? labelOf(option) : ""
+    if (valueInput) valueInput.value = option?.dataset.value ?? ""
+  }
+
+  const choose = (option) => {
+    setChoice(option)
     const value = option?.dataset.value ?? ""
-    const label = option ? labelOf(option) : ""
-    input.value = label
-    if (valueInput) valueInput.value = value
+    const label = input.value
 
     root.dispatchEvent(
       new CustomEvent("combobox:change", {
@@ -130,6 +144,11 @@ export function initCombobox(root) {
       open()
       filter(input.value)
       setActive(null)
+      if (valueInput) {
+        valueInput.value = textIsChoice()
+          ? (selected()?.dataset.value ?? "")
+          : ""
+      }
     },
     { signal }
   )
@@ -156,11 +175,16 @@ export function initCombobox(root) {
           break
 
         case "Enter":
-          // Only stop the form submitting when choosing an option
-          if (isOpen() && active) {
+          // Submit the form only when the text is the choice. Otherwise
+          // Enter settles what was typed, or leaves the list open.
+          if (isOpen() && (active || !textIsChoice())) {
             event.preventDefault()
-            choose(active)
-            close()
+            const option =
+              active ?? (visible().length === 1 ? visible()[0] : null)
+            if (option) {
+              choose(option)
+              close()
+            }
           }
           break
 
@@ -198,26 +222,39 @@ export function initCombobox(root) {
     { signal }
   )
 
-  // Leaving the combobox closes it and puts back the chosen label, so the
-  // text never disagrees with the submitted value
+  // Leaving the combobox closes it and settles the text, so it never
+  // disagrees with the submitted value
   root.addEventListener(
     "focusout",
     (event) => {
       if (root.contains(event.relatedTarget)) return
       close()
-      const current = selected()
-      input.value = current ? labelOf(current) : ""
+      if (textIsChoice()) return
+      if (input.value.trim() === "") choose(null)
+      else setChoice(selected())
+    },
+    { signal }
+  )
+
+  // A form reset only restores the input's own text, so put back the first
+  // choice too. Listens on the document because the combobox may be moved
+  // into a form later; the timeout waits for the browser's own reset.
+  document.addEventListener(
+    "reset",
+    (event) => {
+      if (event.target !== input.form) return
+      setTimeout(() => {
+        setChoice(initial)
+        close()
+      })
     },
     { signal }
   )
 
   // Start closed, showing whichever option the markup marks as chosen
+  const initial = selected()
   close()
-  const current = selected()
-  if (current) {
-    input.value = labelOf(current)
-    if (valueInput) valueInput.value = current.dataset.value ?? ""
-  }
+  if (initial) setChoice(initial)
 
   return () => controller.abort()
 }

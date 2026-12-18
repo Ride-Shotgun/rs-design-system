@@ -22,6 +22,10 @@ export default {
   title: "Components/Forms/Select",
   tags: ["autodocs"],
   render,
+  decorators: [
+    (story) =>
+      `<label class="form-label" for="select">Field label</label>${story()}`,
+  ],
   argTypes: {
     error: { control: "boolean" },
   },

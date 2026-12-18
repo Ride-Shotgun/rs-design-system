@@ -1,9 +1,22 @@
+/*
+ * Text button: a low-emphasis action or a standalone link ("View all").
+ * For a link inside a sentence use .link instead.
+ */
+
 .text-btn {
+  position: relative;
+
   display: inline-flex;
   align-items: center;
   gap: var(--rs-space-xs);
+  padding: 0;
 
-  font-weight: var(--rs-font-weight-semibold);
+  background: none;
+  border: 0;
+  border-radius: var(--rs-radius-xs);
+
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
   text-decoration: none;
 
   svg {
@@ -12,6 +25,21 @@
     height: 0.75rem;
 
     fill: currentColor;
+  }
+}
+
+/* The words are too low to hit easily, so the area to press reaches past them */
+
+.text-btn::before {
+  content: "";
+
+  position: absolute;
+  inset: calc(-1 * var(--rs-space-xs));
+}
+
+@media (pointer: coarse) {
+  .text-btn::before {
+    inset: calc(-1 * var(--rs-space-sm)) calc(-1 * var(--rs-space-xs));
   }
 }
 
@@ -29,4 +57,26 @@
 
 .text-btn--secondary {
   color: var(--rs-text-btn-secondary-text);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .text-btn:hover {
+    text-decoration: underline;
+
+    text-underline-offset: 0.2em;
+  }
+}
+
+.text-btn:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.text-btn:disabled,
+.text-btn[aria-disabled="true"] {
+  opacity: var(--rs-opacity-disabled);
+
+  pointer-events: none;
 }

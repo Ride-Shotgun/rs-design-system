@@ -13,33 +13,55 @@
 .form-field {
   width: 100%;
 
-  background-color: transparent;
+  background-color: var(--rs-form-field-bg);
   border: var(--rs-form-field-border-width) solid
     var(--rs-form-field-border-color);
-  border-radius: var(--rs-radius-sm);
+  border-radius: var(--rs-form-field-radius);
 
   font-size: var(--rs-font-size-sm);
-  font-weight: var(--rs-font-weight-bold);
+  font-weight: var(--rs-font-weight-regular);
   color: var(--rs-form-field-text-color);
+
+  transition:
+    border-color var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    box-shadow var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+/* Below 16px, phones zoom in on a field when it's tapped */
+
+@media (pointer: coarse) {
+  .form-field {
+    font-size: var(--rs-font-size-md);
+  }
 }
 
 .form-field::placeholder {
   color: var(--rs-form-field-placeholder-color);
 }
 
-.form-field:hover {
-  border-color: var(--rs-form-field-border-color-hover);
+@media (hover: hover) {
+  .form-field:hover {
+    border-color: var(--rs-form-field-border-color-hover);
+  }
 }
 
-.form-field--error,
-.form-field--error:hover {
+.form-field--error {
   border-color: var(--rs-form-field-border-color-error);
 }
 
-/* After the error rules: focus wins while the field is being edited */
+@media (hover: hover) {
+  .form-field--error:hover {
+    border-color: var(--rs-form-field-border-color-error);
+  }
+}
+
+/* After the error rules: focus wins while the field is being edited. The
+   border alone is the focus indicator, and the halo makes it easier to spot.
+   The outline is only visible in forced colours, which drops shadows. */
 
 .form-field:focus-visible {
   border-color: var(--rs-form-field-border-color-focus);
-  outline: var(--rs-form-field-border-width) solid
-    var(--rs-form-field-border-color-focus);
+  outline: var(--rs-border-width-md) solid transparent;
+  box-shadow: 0 0 0 var(--rs-form-field-focus-width)
+    color-mix(in srgb, var(--rs-form-field-border-color-focus) 24%, transparent);
 }

@@ -1,0 +1,108 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Do, Dont, Lead, Pair } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Foundations/Principles" />
+
+# Principles
+
+<Lead>
+  Six ideas decide everything else in this system. When two rules pull in
+  different directions, come back to these, in this order.
+</Lead>
+
+## The work comes first
+
+People open our tools to see a film, a schedule or a list of shots. The interface
+is the frame around it, and a good frame isn't noticed.
+
+That's why pages and cards are neutral greys and whites. If the interface were
+colourful, a colourful frame of film would have to compete with it, and a red
+warning would be one red thing among many. With a quiet interface, the strongest
+things on screen are the work, its status, and the one thing to do next.
+
+**In practice:** colour themes tint the window behind the app and the main
+buttons, never the surfaces people read from. If you want to make something stand
+out, first try making the things around it quieter.
+
+## One thing matters most
+
+Each page has one main action, and it's the only filled button in the accent
+colour. Everything else is a step quieter.
+
+People scan a page before they read it. One strong button is found at a glance.
+Two strong buttons make them stop, read both and compare, every time they open
+the page, and they open it twenty times a day.
+
+<Pair>
+  <Do
+    html={`<button class="btn btn--lg btn--ghost" type="button">Cancel</button>
+      <button class="btn btn--lg btn--primary" type="button">Send invites</button>`}
+  >
+    Make one action stand out, and keep the rest quiet.
+  </Do>
+  <Dont
+    html={`<button class="btn btn--lg btn--secondary" type="button">Preview</button>
+      <button class="btn btn--lg btn--primary" type="button">Save draft</button>
+      <button class="btn btn--lg btn--primary" type="button">Send invites</button>`}
+  >
+    Fill several buttons in a row. Now nothing is the main action.
+  </Dont>
+</Pair>
+
+**In practice:** if you can't decide which action is the main one, the page is
+probably doing two jobs. Split it.
+
+## The same thing works the same way
+
+A control should do what its neighbour in the next tool does. People learn an
+interface once, and consistency is what lets them use that knowledge again
+without thinking.
+
+This is worth more than a slightly better idea in one place. A clever new date
+field might save a second on one page, and cost a moment of doubt on every other
+page that doesn't have it.
+
+**In practice:** use the component that exists, in the way its page describes.
+If it can't do what you need, improve the component, so that every tool gets it.
+
+## People stay in control
+
+The interface never does something people didn't ask for, never takes away what
+they typed, and always offers a way back.
+
+Mistakes are normal in a tool that's used quickly and often. What matters is what
+a mistake costs. If it can be undone, people work fast and learn by trying. If it
+can't, they slow down for everything, not only for the dangerous things.
+
+**In practice:** prefer undo to a question. Ask first only when something can't
+be undone, and then say exactly what will happen. A dialog with a form never
+closes because someone clicked next to it.
+
+## Depth and movement explain
+
+Things that float above the page are glass and have a shadow, because they're
+temporary and can be put away. Things that belong to the page are flat and solid.
+Movement shows where something came from and where it went. Neither is used for
+decoration.
+
+Depth and movement are the strongest signals an interface has: people can't not
+see them. Used for decoration, they take attention away from the work and give
+nothing back. Used for a reason, they answer a question before it's asked: _what
+is this, and where did it come from?_
+
+**In practice:** if you take the shadow or the animation away and nothing becomes
+harder to understand, leave it away.
+
+## It works for everyone
+
+Every component works with a keyboard, a finger, a screen reader, at 400% zoom,
+and for people who asked their computer for less motion, less transparency or
+more contrast.
+
+This isn't a special mode for a few people. Everyone has bright sun on the screen,
+a broken mouse or a baby on one arm at some point. And in a tool people have to
+use for their job, leaving someone out isn't a detail.
+
+**In practice:** use the components as they are and most of this is done.
+[Accessibility](?path=/docs/foundations-accessibility--docs) lists what's left
+for you.

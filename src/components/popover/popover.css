@@ -1,0 +1,107 @@
+/*
+ * Popover: a small panel that opens beside its button. Menus, the navigation
+ * menu and the date picker build on it.
+ *
+ * Uses the browser's own popover, so it needs no JavaScript: it opens from
+ * popovertarget, sits above everything else, closes on Escape or a click
+ * outside, and gives focus back to the button. It's placed by CSS anchor
+ * positioning and flips when there's no room. A browser without that shows
+ * it in the middle of the window.
+ *
+ *   --end   lines up with the button's far edge, for buttons on the right
+ *   --side  opens beside the button, for the Rail; on phones, where the same
+ *           button is at the top right, it opens below
+ */
+
+.popover {
+  transform-origin: top left;
+
+  width: max-content;
+  max-width: min(
+    var(--rs-popover-max-width),
+    calc(100vw - 2 * var(--rs-space-md))
+  );
+  padding: var(--rs-popover-padding);
+
+  background-color: var(--rs-popover-bg);
+  border: none;
+  border-radius: var(--rs-popover-radius);
+  box-shadow: var(--rs-popover-shadow);
+  opacity: 0;
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+
+  /* Leaving is quick; :popover-open below has the way in. display and
+     overlay keep it on screen while it goes. */
+  transition:
+    opacity var(--rs-motion-duration-exit) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-exit) var(--rs-motion-ease-state),
+    display var(--rs-motion-duration-exit) allow-discrete,
+    overlay var(--rs-motion-duration-exit) allow-discrete;
+}
+
+.popover:not(:popover-open) {
+  scale: var(--rs-motion-scale-enter);
+}
+
+/* It grows a little out of its button */
+
+.popover:popover-open {
+  opacity: 1;
+
+  transition:
+    opacity var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-spring) var(--rs-motion-ease-spring);
+}
+
+@starting-style {
+  .popover:popover-open {
+    scale: var(--rs-motion-scale-enter);
+
+    opacity: 0;
+  }
+}
+
+@supports (position-area: block-end) {
+  .popover {
+    inset: auto;
+
+    margin: var(--rs-space-xs) 0;
+
+    position-area: block-end span-inline-end;
+    position-try-fallbacks:
+      flip-block,
+      flip-inline,
+      flip-block flip-inline;
+  }
+
+  .popover--end {
+    transform-origin: top right;
+
+    position-area: block-end span-inline-start;
+  }
+
+  .popover--side {
+    margin: 0 var(--rs-popover-side-gap);
+
+    position-area: inline-end span-block-end;
+  }
+
+  @media (max-width: 767px) {
+    .popover--side {
+      transform-origin: top right;
+
+      margin: var(--rs-space-sm) 0;
+
+      position-area: block-end span-inline-start;
+    }
+  }
+}
+
+.popover__title {
+  margin-bottom: var(--rs-space-xs);
+
+  font-size: var(--rs-font-size-md);
+}

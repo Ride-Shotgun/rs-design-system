@@ -1,0 +1,122 @@
+/*
+ * Glass: the material of what floats over the page: menus, dialogs, toasts
+ * and bars. Everything else is solid (Card, Table), so there's always
+ * something calm to read and it stays clear what's on top.
+ *
+ * Every glass surface shares the recipe below. The tint and shadow are each
+ * component's own tokens; this adds the blur, with the colours behind it a
+ * little stronger, and a thin rim of light along the edge.
+ *
+ * Use .glass to make a surface that isn't a component:
+ *   --thick  more solid, for small text
+ *   --clear  nearly transparent, over pictures only; its text is white
+ *
+ * Don't put glass inside glass.
+ */
+
+.glass,
+.combobox__popup,
+.dialog,
+.popover,
+.tab-bar,
+.toast,
+.toolbar,
+.tooltip__bubble {
+  backdrop-filter: blur(var(--rs-glass-blur))
+    saturate(var(--rs-glass-saturation));
+
+  isolation: isolate;
+}
+
+/*
+ * Quiet text is a step stronger here, because what's behind can be any
+ * colour. Tooltips are the other way round and have their own text colour.
+ */
+
+.glass,
+.combobox__popup,
+.dialog,
+.popover,
+.tab-bar,
+.toast,
+.toolbar {
+  --rs-color-text-subtle: var(--rs-color-text-default);
+}
+
+/* The rim: a border-wide ring, cut out of a gradient with a mask */
+
+.glass::after,
+.combobox__popup::after,
+.dialog::after,
+.popover::after,
+.tab-bar::after,
+.toast::after,
+.toolbar::after,
+.tooltip__bubble::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  padding: var(--rs-border-width-sm);
+
+  background-image: var(--rs-gradient-glass-rim);
+  border-radius: inherit;
+
+  pointer-events: none;
+
+  mask:
+    linear-gradient(black, black) content-box exclude,
+    linear-gradient(black, black);
+}
+
+/* Bigger panes are thicker, which keeps small text clear of what's behind */
+
+.glass--thick,
+.combobox__popup,
+.dialog,
+.popover,
+.tab-bar,
+.toast {
+  --rs-glass-blur: var(--rs-glass-blur-thick);
+}
+
+/* A surface of its own */
+
+.glass {
+  position: relative;
+
+  padding: var(--rs-space-md);
+
+  background-color: var(--rs-color-glass);
+  border-radius: var(--rs-radius-lg);
+  box-shadow: var(--rs-shadow-glass);
+
+  line-height: var(--rs-line-height-body);
+}
+
+.glass--thick {
+  background-color: var(--rs-color-glass-thick);
+}
+
+.glass--clear {
+  --rs-glass-blur: var(--rs-glass-blur-clear);
+
+  background-color: var(--rs-color-glass-clear);
+
+  color: var(--rs-color-white);
+}
+
+/* Glass relies on fills and shadows, which forced colours removes */
+
+@media (forced-colors: active) {
+  .glass,
+  .combobox__popup,
+  .dialog,
+  .popover,
+  .tab-bar,
+  .toast,
+  .toolbar,
+  .tooltip__bubble {
+    outline: var(--rs-border-width-sm) solid CanvasText;
+  }
+}

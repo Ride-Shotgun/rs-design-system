@@ -4,7 +4,7 @@
 // result for copying.
 import button from "./text-button.html?raw"
 
-const render = ({ variant, size, icon, iconPosition }) => {
+const render = ({ variant, size, icon, iconPosition, disabled }) => {
   const template = document.createElement("template")
   template.innerHTML = button.trim()
   const el = template.content.firstElementChild
@@ -12,6 +12,11 @@ const render = ({ variant, size, icon, iconPosition }) => {
 
   el.classList.replace("text-btn--primary", `text-btn--${variant}`)
   el.classList.replace("text-btn--lg", `text-btn--${size}`)
+  if (disabled) {
+    // A link has no disabled attribute: without an href it can't be used
+    el.removeAttribute("href")
+    el.setAttribute("aria-disabled", "true")
+  }
 
   if (!icon) {
     svg?.remove()
@@ -51,12 +56,14 @@ export default {
       options: ["start", "end"],
       if: { arg: "icon" }, // only shown when icon is on
     },
+    disabled: { control: "boolean" },
   },
   args: {
     variant: "primary",
     size: "lg",
     icon: true,
     iconPosition: "start",
+    disabled: false,
   },
 }
 
@@ -64,4 +71,8 @@ export const Primary = {}
 
 export const Secondary = {
   args: { variant: "secondary" },
+}
+
+export const Disabled = {
+  args: { disabled: true },
 }

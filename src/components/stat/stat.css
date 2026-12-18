@@ -1,0 +1,51 @@
+/*
+ * Stat: one number that matters, with its name and a few words about it. Put
+ * three or four in a Grid at the top of a page. A <dl>, so the name and the
+ * number are read out together.
+ *
+ * Colour the number only when it needs attention:
+ *   --warning, --danger
+ */
+
+.stat {
+  display: grid;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-stat-padding);
+  margin: 0;
+
+  background-color: var(--rs-card-bg);
+  border-radius: var(--rs-card-radius);
+  box-shadow: var(--rs-card-shadow);
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+.stat__label {
+  font-weight: var(--rs-font-weight-medium);
+}
+
+.stat__value {
+  margin: 0;
+
+  font-family: var(--rs-font-family-heading);
+  font-size: var(--rs-font-size-xl);
+  font-weight: var(--rs-font-weight-semibold);
+  font-variant: tabular-nums;
+  letter-spacing: var(--rs-letter-spacing-tight);
+  color: var(--rs-color-text-strong);
+}
+
+.stat__caption {
+  margin: 0;
+}
+
+/* Variants */
+
+.stat--warning .stat__value {
+  color: var(--rs-stat-warning-text);
+}
+
+.stat--danger .stat__value {
+  color: var(--rs-stat-danger-text);
+}

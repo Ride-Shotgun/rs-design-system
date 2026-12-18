@@ -9,6 +9,18 @@
         "$type": "color",
         "$value": "hsl(229 33% 95%)"
       },
+      "150": {
+        "$type": "color",
+        "$value": "hsl(229 22% 91%)"
+      },
+      "200": {
+        "$type": "color",
+        "$value": "hsl(229 45% 78%)"
+      },
+      "250": {
+        "$type": "color",
+        "$value": "hsl(229 33% 54%)"
+      },
       "300": {
         "$type": "color",
         "$value": "hsl(229 33% 52%)"
@@ -40,6 +52,14 @@
       "500-a30": {
         "$type": "color",
         "$value": "hsl(229 33% 32% / 30%)"
+      },
+      "300-a40": {
+        "$type": "color",
+        "$value": "hsl(229 33% 52% / 40%)"
+      },
+      "300-a20": {
+        "$type": "color",
+        "$value": "hsl(229 33% 52% / 20%)"
       }
     },
     "pink": {
@@ -54,6 +74,10 @@
       "200": {
         "$type": "color",
         "$value": "hsl(1 100% 90%)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "hsl(1 100% 82%)"
       },
       "500": {
         "$type": "color",
@@ -93,9 +117,29 @@
         "$type": "color",
         "$value": "hsl(0 0% 85%)"
       },
+      "350": {
+        "$type": "color",
+        "$value": "hsl(0 0% 70%)"
+      },
+      "400": {
+        "$type": "color",
+        "$value": "hsl(0 0% 62%)"
+      },
+      "450": {
+        "$type": "color",
+        "$value": "hsl(0 0% 55%)"
+      },
       "500": {
         "$type": "color",
         "$value": "hsl(0 0% 50%)"
+      },
+      "600": {
+        "$type": "color",
+        "$value": "hsl(0 0% 40%)"
+      },
+      "650": {
+        "$type": "color",
+        "$value": "hsl(0 0% 36%)"
       },
       "700": {
         "$type": "color",
@@ -103,11 +147,15 @@
       },
       "750": {
         "$type": "color",
-        "$value": "hsl(0 0% 17%)"
+        "$value": "hsl(0 0% 16%)"
       },
       "800": {
         "$type": "color",
         "$value": "hsl(0 0% 10%)"
+      },
+      "850": {
+        "$type": "color",
+        "$value": "hsl(0 0% 11%)"
       },
       "900": {
         "$type": "color",
@@ -129,29 +177,57 @@
         "$type": "color",
         "$value": "hsl(263 69% 95%)"
       },
+      "300": {
+        "$type": "color",
+        "$value": "hsl(263 80% 86%)"
+      },
       "800": {
         "$type": "color",
         "$value": "hsl(263 69% 40%)"
+      },
+      "800-a20": {
+        "$type": "color",
+        "$value": "hsl(263 69% 40% / 20%)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "hsl(263 32% 28%)"
       }
     },
     "cyan": {
       "100": {
         "$type": "color",
-        "$value": "hsl(179 100% 90%)"
+        "$value": "hsl(179 60% 90%)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "hsl(179 42% 74%)"
       },
       "700": {
         "$type": "color",
         "$value": "hsl(179 100% 20%)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "hsl(179 42% 17%)"
       }
     },
     "green": {
       "100": {
         "$type": "color",
-        "$value": "hsl(117 84% 90%)"
+        "$value": "hsl(117 55% 90%)"
+      },
+      "300": {
+        "$type": "color",
+        "$value": "hsl(117 42% 76%)"
       },
       "800": {
         "$type": "color",
         "$value": "hsl(117 84% 20%)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "hsl(117 28% 19%)"
       }
     },
     "amber": {
@@ -159,9 +235,17 @@
         "$type": "color",
         "$value": "hsl(42 84% 90%)"
       },
+      "300": {
+        "$type": "color",
+        "$value": "hsl(42 80% 74%)"
+      },
       "800": {
         "$type": "color",
         "$value": "hsl(42 84% 20%)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "hsl(42 48% 18%)"
       }
     },
     "red": {
@@ -169,9 +253,25 @@
         "$type": "color",
         "$value": "hsl(0 74% 94%)"
       },
+      "300": {
+        "$type": "color",
+        "$value": "hsl(0 85% 82%)"
+      },
       "700": {
         "$type": "color",
         "$value": "hsl(0 74% 42%)"
+      },
+      "800": {
+        "$type": "color",
+        "$value": "hsl(0 74% 34%)"
+      },
+      "900": {
+        "$type": "color",
+        "$value": "hsl(0 74% 26%)"
+      },
+      "950": {
+        "$type": "color",
+        "$value": "hsl(0 42% 23%)"
       }
     },
     "black": {
@@ -205,16 +305,58 @@
     "white-a10": {
       "$type": "color",
       "$value": "hsl(0 0% 100% / 10%)"
+    },
+    "black-a10": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0% / 10%)"
+    },
+    "black-a15": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0% / 15%)"
+    },
+    "black-a40": {
+      "$type": "color",
+      "$value": "hsl(0 0% 0% / 40%)"
+    },
+    "white-a15": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100% / 15%)"
+    },
+    "white-a25": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100% / 25%)"
+    },
+    "white-a45": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100% / 45%)"
+    },
+    "white-a80": {
+      "$type": "color",
+      "$value": "hsl(0 0% 100% / 80%)"
     }
   },
   "font-family": {
     "heading": {
       "$type": "fontFamily",
-      "$value": ["DM Sans", "sans-serif"]
+      "$value": ["DM Sans", "sans-serif"],
+      "$description": "Titles and headlines"
     },
     "body": {
       "$type": "fontFamily",
-      "$value": ["Inter Tight", "sans-serif"]
+      "$value": ["Inter Tight", "sans-serif"],
+      "$description": "Everything else"
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": [
+        "ui-monospace",
+        "SFMono-Regular",
+        "Menlo",
+        "Cascadia Mono",
+        "Consolas",
+        "monospace"
+      ],
+      "$description": "Codes, IDs and file names. Each system's own font, so nothing has to load"
     }
   },
   "font-size": {
@@ -244,6 +386,10 @@
       "$type": "fontWeight",
       "$value": 400
     },
+    "medium": {
+      "$type": "fontWeight",
+      "$value": 500
+    },
     "semibold": {
       "$type": "fontWeight",
       "$value": 600
@@ -262,47 +408,71 @@
   "letter-spacing": {
     "tight": {
       "$type": "dimension",
-      "$value": "-0.05em"
+      "$value": "-0.02em"
     }
   },
   "space": {
     "xs": {
       "$type": "dimension",
-      "$value": "0.25rem"
+      "$value": "0.25rem",
+      "$description": "Between an icon and its label"
     },
     "sm": {
       "$type": "dimension",
-      "$value": "0.5rem"
+      "$value": "0.5rem",
+      "$description": "Between related things"
     },
     "md": {
       "$type": "dimension",
-      "$value": "1rem"
+      "$value": "1rem",
+      "$description": "Inside tiles, and between cards"
     },
     "lg": {
       "$type": "dimension",
-      "$value": "1.5rem"
+      "$value": "1.5rem",
+      "$description": "Inside cards, and between parts of a page"
     },
     "xl": {
       "$type": "dimension",
-      "$value": "2rem"
+      "$value": "2rem",
+      "$description": "Around a page"
     },
     "2xl": {
       "$type": "dimension",
-      "$value": "3rem"
+      "$value": "3rem",
+      "$description": "Between the sections of a long page"
     }
   },
   "radius": {
     "xs": {
       "$type": "dimension",
-      "$value": "0.25rem"
+      "$value": "0.25rem",
+      "$description": "Checkboxes and links"
     },
     "sm": {
       "$type": "dimension",
-      "$value": "0.35rem"
+      "$value": "0.375rem",
+      "$description": "Tooltips and small previews"
     },
     "md": {
       "$type": "dimension",
-      "$value": "0.75rem"
+      "$value": "0.5rem",
+      "$description": "Fields and menu items"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "0.75rem",
+      "$description": "Cards, menus and tables"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "1rem",
+      "$description": "Dialogs and the page"
+    },
+    "full": {
+      "$type": "dimension",
+      "$value": "999px",
+      "$description": "Buttons, badges, tabs and search"
     }
   },
   "border-width": {
@@ -320,13 +490,147 @@
     }
   },
   "z": {
+    "sticky": {
+      "$type": "number",
+      "$value": 1,
+      "$description": "For a heading of your own that stays while a list scrolls"
+    },
     "nav": {
       "$type": "number",
-      "$value": 10
+      "$value": 10,
+      "$description": "Navigation that floats over the page"
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": 15,
+      "$description": "The list under a Combobox"
     },
     "modal": {
       "$type": "number",
-      "$value": 20
+      "$value": 20,
+      "$description": "For something of your own over the whole page. Dialog and Toast don't need it"
+    }
+  },
+  "size": {
+    "xs": {
+      "$type": "dimension",
+      "$value": "1rem"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "1.25rem"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "1.5rem"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "2rem"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "2.5rem"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "3rem"
+    }
+  },
+  "opacity": {
+    "40": {
+      "$type": "number",
+      "$value": 0.4
+    },
+    "50": {
+      "$type": "number",
+      "$value": 0.5
+    }
+  },
+  "duration": {
+    "100": {
+      "$type": "duration",
+      "$value": "100ms"
+    },
+    "200": {
+      "$type": "duration",
+      "$value": "200ms"
+    },
+    "300": {
+      "$type": "duration",
+      "$value": "300ms"
+    },
+    "1500": {
+      "$type": "duration",
+      "$value": "1500ms"
+    }
+  },
+  "ease": {
+    "standard": {
+      "$type": "cubicBezier",
+      "$value": [0.25, 0.1, 0.25, 1],
+      "$description": "Changes of colour or shade"
+    },
+    "emphasized": {
+      "$type": "cubicBezier",
+      "$value": [0.2, 0.8, 0.2, 1],
+      "$description": "Things fading in"
+    }
+  },
+  "width": {
+    "3xs": {
+      "$type": "dimension",
+      "$value": "5.25rem"
+    },
+    "2xs": {
+      "$type": "dimension",
+      "$value": "10rem"
+    },
+    "xs": {
+      "$type": "dimension",
+      "$value": "12rem"
+    },
+    "sm": {
+      "$type": "dimension",
+      "$value": "16rem"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "24rem"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "32rem"
+    },
+    "xl": {
+      "$type": "dimension",
+      "$value": "48rem"
+    },
+    "2xl": {
+      "$type": "dimension",
+      "$value": "64rem"
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": "80rem"
+    },
+    "4xl": {
+      "$type": "dimension",
+      "$value": "100rem"
+    }
+  },
+  "blur": {
+    "sm": {
+      "$type": "dimension",
+      "$value": "4px"
+    },
+    "md": {
+      "$type": "dimension",
+      "$value": "16px"
+    },
+    "lg": {
+      "$type": "dimension",
+      "$value": "28px"
     }
   }
 }

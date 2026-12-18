@@ -1,0 +1,93 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Foundations/Overview" />
+
+# Ride Shotgun design system
+
+<Lead>
+  One set of parts, rules and reasons for every internal tool we build, so that
+  someone who knows one tool already knows the next one.
+</Lead>
+
+Our tools are used all day, by people who are busy with something else: a
+shoot, a deadline, a client on the phone. They don't look at the interface.
+They look through it, at the work. This system exists to keep it that way.
+
+It does that in three layers. **Foundations** explain what things look like and
+why: colour, type, space, shape, motion. **Guidelines** help you decide what to
+use when: which control, which panel, which message. **Components** are the
+finished parts, and each page says what the part is for, when something else is
+better, and how it behaves.
+
+## How to use these pages
+
+Every rule here comes with its reason. That's deliberate. A rule without a
+reason can only be obeyed or ignored; a reason lets you make the right call in a
+case nobody wrote down. When a rule gets in the way of the person using your
+tool, follow the reason instead, and tell us, because the rule is probably wrong.
+
+<Table
+  label="Where to start"
+  head={["If you are", "Start with"]}
+  rows={[
+    [
+      "Planning a new tool",
+      <>
+        <a href="?path=/docs/guidelines-navigation--docs">Navigation</a>, then
+        open <a href="?path=/docs/layouts-app-shell--docs">App Shell</a> and
+        click through it
+      </>,
+    ],
+    [
+      "Designing a page",
+      <>
+        <a href="?path=/docs/foundations-principles--docs">Principles</a>,{" "}
+        <a href="?path=/docs/foundations-layout-and-spacing--docs">
+          Layout and spacing
+        </a>{" "}
+        and <a href="?path=/docs/guidelines-actions--docs">Actions</a>
+      </>,
+    ],
+    [
+      "Not sure which part to use",
+      <>
+        <a href="?path=/docs/guidelines-choosing-a-control--docs">
+          Choosing a control
+        </a>
+        ,{" "}
+        <a href="?path=/docs/guidelines-dialogs-and-panels--docs">
+          Dialogs and panels
+        </a>{" "}
+        or <a href="?path=/docs/guidelines-feedback--docs">Feedback</a>
+      </>,
+    ],
+    [
+      "Building it",
+      <a href="?path=/docs/foundations-getting-started--docs">
+        Getting started
+      </a>,
+    ],
+    [
+      "Writing the words in it",
+      <a href="?path=/docs/foundations-writing--docs">Writing</a>,
+    ],
+  ]}
+/>
+
+## What every tool has in common
+
+These five things are the same everywhere. They're what makes our tools feel
+like one product, so they're the only part of the system that isn't up for
+discussion in a single project.
+
+1. **The frame.** Navigation is in the same place, in the same order, in every tool. See [Navigation](?path=/docs/guidelines-navigation--docs).
+2. **One main action.** Each page has one filled, accent-coloured button, and it's always at the top right.
+3. **Colour with a meaning.** Red is always trouble and green is always done, whatever theme someone has chosen.
+4. **The same words.** _Delete_ is never _Remove_ in the next tool, and _Settings_ is never _Preferences_.
+5. **Everyone can use it.** With a mouse, a finger, a keyboard or a screen reader; in light and dark; on a phone.
+
+## What's still open
+
+The system is complete enough to build a tool with, and the look still has to be
+signed off. `TODO.md` in the repository lists what needs a decision.

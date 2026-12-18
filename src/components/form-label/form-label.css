@@ -12,7 +12,7 @@
   margin-bottom: var(--rs-form-label-margin-bottom);
 
   font-size: var(--rs-font-size-sm);
-  font-weight: var(--rs-font-weight-bold);
+  font-weight: var(--rs-font-weight-medium);
   color: var(--rs-form-field-text-color);
 }
 

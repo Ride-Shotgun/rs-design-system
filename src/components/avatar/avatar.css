@@ -1,0 +1,55 @@
+/*
+ * Avatar: a person or client, as a picture or their initials.
+ *
+ * Beside their name it's decoration: use alt="" on the picture and
+ * aria-hidden="true" on initials. On its own it needs the name: alt text,
+ * or role="img" with an aria-label.
+ */
+
+.avatar {
+  display: inline-grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--rs-avatar-size-md);
+  height: var(--rs-avatar-size-md);
+
+  background-color: var(--rs-avatar-bg);
+  border-radius: var(--rs-radius-full);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-avatar-text);
+  text-transform: uppercase;
+
+  overflow: hidden;
+}
+
+.avatar--sm {
+  width: var(--rs-avatar-size-sm);
+  height: var(--rs-avatar-size-sm);
+
+  letter-spacing: var(--rs-letter-spacing-tight);
+}
+
+.avatar--lg {
+  width: var(--rs-avatar-size-lg);
+  height: var(--rs-avatar-size-lg);
+
+  font-size: var(--rs-font-size-sm);
+}
+
+/* One that opens the account menu is as easy to hit as any button */
+
+@media (pointer: coarse) {
+  button.avatar {
+    width: var(--rs-size-control-sm);
+    height: var(--rs-size-control-sm);
+  }
+}
+
+.avatar__img {
+  height: 100%;
+
+  object-fit: cover;
+}

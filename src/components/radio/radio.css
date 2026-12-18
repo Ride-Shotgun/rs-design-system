@@ -1,10 +1,8 @@
 /*
- * Native radio, drawn by the browser: no appearance override, so it keeps
- * the platform's checked, focus and disabled styles.
- *
- * The wrapper matches .checkbox so the two line up in a form. The label
- * wraps the input, so clicking the text selects it without needing an
- * id/for pair.
+ * Native radio with appearance: none, so it keeps keyboard, form and screen
+ * reader behaviour while the dot can grow in. The wrapper matches .checkbox
+ * so the two line up in a form. The label wraps the input, so clicking the
+ * text selects it without needing an id/for pair.
  */
 
 .radio {
@@ -19,13 +17,94 @@
   cursor: pointer;
 }
 
-/* Same size as .checkbox__input; the browser still draws the control */
+/* The label is the target, so for fingers the whole row is taller */
+
+@media (pointer: coarse) {
+  .radio {
+    min-height: var(--rs-size-control-sm);
+  }
+}
+
+/* Same size as .checkbox__input */
 
 .radio__input {
+  display: grid;
   flex-shrink: 0;
+  place-items: center;
   width: 1rem;
   height: 1rem;
   margin: 0;
 
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-form-field-border-width) solid
+    var(--rs-form-field-border-color);
+  border-radius: var(--rs-radius-full);
+
+  transition:
+    background-color var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    border-color var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+    scale var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+
   cursor: pointer;
+  appearance: none;
+}
+
+/* Dot */
+
+.radio__input::before {
+  content: "";
+  scale: 0;
+
+  width: 50%;
+  height: 50%;
+
+  background-color: var(--rs-color-text-inverse);
+  border-radius: var(--rs-radius-full);
+
+  transition: scale var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .radio__input:hover {
+    border-color: var(--rs-form-field-border-color-hover);
+  }
+}
+
+.radio__input:active {
+  scale: var(--rs-motion-scale-press);
+
+  transition-duration: var(--rs-motion-duration-press);
+}
+
+.radio__input:checked {
+  background-color: var(--rs-color-interactive-primary);
+  border-color: var(--rs-color-interactive-primary);
+}
+
+.radio__input:checked::before {
+  scale: 1;
+}
+
+.radio__input:focus-visible {
+  outline: var(--rs-border-width-md) solid
+    var(--rs-form-field-border-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.radio__input:disabled {
+  opacity: var(--rs-opacity-disabled);
+}
+
+/* Forced colours drops the fills, so redraw them with system colours */
+
+@media (forced-colors: active) {
+  .radio__input:checked {
+    background-color: Highlight;
+  }
+
+  .radio__input::before {
+    background-color: HighlightText;
+  }
 }

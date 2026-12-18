@@ -1,0 +1,163 @@
+import { Meta } from "@storybook/addon-docs/blocks"
+import { Lead, Table } from "../../.storybook/docs-blocks.mdx"
+
+<Meta title="Guidelines/Navigation" />
+
+# Navigation
+
+<Lead>
+  Every tool has the same places in the same order. People then spend no time
+  finding their way, not even on the first day with a new tool.
+</Lead>
+
+Try it in [App Shell](?path=/docs/layouts-app-shell--docs): the whole example works.
+
+## The order never changes
+
+This is the [Rail](?path=/docs/components-navigation-rail--docs), from top to bottom.
+Leave out what a tool doesn't have. Never change the order of the rest.
+
+<Table
+  label="The places in the Rail"
+  head={["Place", "When", "Why it's there"]}
+  rows={[
+    ["Logo", "Always", "The way home that everyone tries first"],
+    [
+      "Search",
+      "Always",
+      "The quickest way to anything, for people who know its name. First, because it makes the rest of the list optional",
+    ],
+    [
+      "Create",
+      "Only if the tool makes new things",
+      "The most common reason to open a tool, from wherever you are. A menu, if there's more than one kind",
+    ],
+    ["Home", "Always", "What's waiting for you, and how things are going"],
+    [
+      "The tool's own places",
+      "Three or four",
+      "The reason this tool exists. In the order of the work, not of the alphabet",
+    ],
+    [
+      "Admin",
+      "Only for people who can open it",
+      "Managing the tool, not using it. Last of the places, so it's out of everybody else's way",
+    ],
+    [
+      "Help",
+      "Only if there is help",
+      "At the bottom with everything that's about the tool itself",
+    ],
+    ["Settings", "Always", "The person's own choices"],
+    [
+      "Notifications",
+      "Always",
+      "What happened while you were away. Opens beside the Rail, so you don't leave the page",
+    ],
+    [
+      "Appearance",
+      "Always",
+      "Light, dark and colour themes. Out in the open, because people change it when the light changes",
+    ],
+    [
+      "Account",
+      "Always",
+      "Who you're signed in as, and the way out. The last thing in the list, and the easiest corner to hit",
+    ],
+  ]}
+/>
+
+- **The top is for doing, the middle for going, the bottom for yourself.** Someone who has never seen a tool can guess where to look.
+- **Seven places at most** between Create and Account, Help and Settings included. More than that, and people read the list every time instead of knowing it. Group them, or use a [Sidebar](?path=/docs/components-layout-sidebar--docs).
+- **Names have one word**, and it's always visible. An icon alone has to be learned, and hovering over each one is slow.
+- **Say where you are.** The current place has a filled icon chip and bold text, on all the pages inside it.
+- **Don't show a place that someone can't open.** A locked door is only frustrating. If they've lost access since, explain it on the page.
+- **A count means _you have to do something_.** If it doesn't go away when the work is done, it isn't a count but a decoration, and people stop seeing it.
+
+## Admin and other places with sections
+
+Admin is one place in the Rail, whatever is inside: users, services, tenants, clients,
+projects. The sections are in a
+[Section Bar](?path=/docs/components-navigation-section-bar--docs) above the title, on
+every page of Admin.
+
+Putting each of them in the Rail would fill it with places that most people never
+open. Putting them in a menu would hide them, and it would take two clicks to go from
+Users to Clients, which people who manage a tool do all the time. In a bar they're one
+click apart, and always visible.
+
+- **The place in the Rail opens the first section.** There's no separate start page for Admin; it would only be a list of the same links.
+- **Each section has its own address**, so it can be opened in a new tab, sent to someone and found again.
+- **Leave out the sections someone can't open.** When only one is left, leave out the bar.
+- **The main action belongs to the section**: _Invite people_ in Users, _New client_ in Clients.
+
+## Which kind of navigation?
+
+<Table
+  label="Choosing navigation"
+  head={["To move between", "Use", "Because"]}
+  rows={[
+    [
+      "The main places of a tool",
+      <a href="?path=/docs/components-navigation-rail--docs">Rail</a>,
+      "Always visible, and takes little room",
+    ],
+    [
+      "More than seven places",
+      <a href="?path=/docs/components-layout-sidebar--docs">Sidebar</a>,
+      "A list of names is quicker to scan, and can have groups",
+    ],
+    [
+      "The sections of one place",
+      <a href="?path=/docs/components-navigation-section-bar--docs">
+        Section Bar
+      </a>,
+      "Each is a page with its own title and address",
+    ],
+    [
+      "Views of the same thing",
+      <a href="?path=/docs/components-navigation-tabs--docs">Tabs</a>,
+      "The title stays, and only what's below changes",
+    ],
+    [
+      "Up, from something deep inside",
+      <a href="?path=/docs/components-navigation-breadcrumbs--docs">
+        Breadcrumbs
+      </a>,
+      "Shows how you got there. Only needed from the third level on",
+    ],
+    [
+      "Parts of a long list",
+      <a href="?path=/docs/components-data-display-pagination--docs">
+        Pagination
+      </a>,
+      "People remember which page something was on, and find it again",
+    ],
+    [
+      "Anything, by name",
+      <a href="?path=/docs/components-navigation-command-menu--docs">
+        Command Menu
+      </a>,
+      "Ctrl+K, or ⌘K on a Mac. A shortcut, so everything in it is somewhere else as well",
+    ],
+  ]}
+/>
+
+## On phones
+
+The Rail is split between the two ends of the screen.
+
+- **At the bottom, the [Tab Bar](?path=/docs/components-navigation-tab-bar--docs)**: the four places people use most, and _More_. The thumb is there already.
+- **At the top right**: Search, Notifications, Appearance and Account, in the order they have in the Rail. They open the same panels.
+- **More opens everything**, in a drawer from the left, in the Rail's order. The sections of Admin are listed there by name, so they're two taps away instead of three.
+
+If you're somewhere that isn't in the Tab Bar, _More_ is marked, so that people never
+wonder where they are.
+
+## Moving around
+
+- **Back always works.** Every place, section and filter that someone might want to return to changes the address.
+- **Keep what people had.** When they return to a list, it has the same filters and the same scroll position.
+- **Start at the top** of a new page, and move focus to its title.
+- **Don't open new windows**, except for another website. People lose the way back.
+- **Never hide navigation behind a logo or a gesture.** Shortcuts are extra.

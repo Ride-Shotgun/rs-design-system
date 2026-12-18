@@ -6,5 +6,31 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link
   rel="stylesheet"
-  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;600;700&family=Inter+Tight:wght@400;600;700&display=swap"
+  href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Inter+Tight:wght@400;500;600;700&display=swap"
 />
+<script>
+  /*
+   * A docs page shows some stories in a frame of their own (Dialog, Drawer).
+   * Storybook doesn't pass the toolbar's choices on to those, so copy them
+   * from the page around it, before Storybook reads the address.
+   */
+  ;(() => {
+    if (window.parent === window) return
+    try {
+      const {
+        theme,
+        palette,
+        glass = "on",
+      } = window.parent.document.documentElement.dataset
+      if (!palette) return // the parent is Storybook itself, not a docs page
+      const url = new URL(location.href)
+      url.searchParams.set(
+        "globals",
+        `theme:${theme};palette:${palette};glass:${glass}`
+      )
+      history.replaceState(null, "", url)
+    } catch {
+      // Embedded in another site: keep the defaults
+    }
+  })()
+</script>

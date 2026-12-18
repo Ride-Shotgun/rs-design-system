@@ -1,0 +1,45 @@
+/*
+ * Page header: the page's title, an optional line about it, and the actions
+ * for the whole page. Use one per page, with the only <h1>. Breadcrumbs go
+ * first when the page has a parent.
+ */
+
+.page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: var(--rs-space-md);
+}
+
+/* Full width, so the title and actions start on their own row */
+
+.page-header__breadcrumbs {
+  flex-basis: 100%;
+}
+
+.page-header__text {
+  display: grid;
+  min-width: 0;
+  gap: var(--rs-space-xs);
+}
+
+.page-header__title {
+  font-size: var(--rs-font-size-xl);
+}
+
+/* Focus is moved here when a page opens. It isn't a control, so no ring. */
+
+.page-header__title:focus {
+  outline: none;
+}
+
+.page-header__description {
+  line-height: var(--rs-line-height-body);
+}
+
+.page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-sm);
+}

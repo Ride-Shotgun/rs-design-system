@@ -1,0 +1,44 @@
+/*
+ * Skeleton: holds the place of content that's loading, in roughly its shape,
+ * so the page doesn't jump. Show it only if loading takes a moment.
+ *
+ * Put aria-busy="true" on the region that's loading and aria-hidden="true"
+ * on the skeletons, and say "Loading…" once in visually hidden text.
+ */
+
+.skeleton {
+  display: block;
+  width: 100%;
+  height: var(--rs-size-lg);
+
+  background-color: var(--rs-skeleton-bg);
+
+  border-radius: var(--rs-skeleton-radius);
+
+  animation: rs-skeleton-pulse var(--rs-motion-duration-loop) ease-in-out
+    infinite alternate;
+}
+
+/* A line of text: as tall as the text around it */
+
+.skeleton--text {
+  height: 1em;
+}
+
+.skeleton--text:last-child {
+  width: 60%;
+}
+
+.skeleton--circle {
+  flex-shrink: 0;
+  width: var(--rs-avatar-size-lg);
+  height: var(--rs-avatar-size-lg);
+
+  border-radius: var(--rs-radius-full);
+}
+
+@keyframes rs-skeleton-pulse {
+  to {
+    opacity: 0.5;
+  }
+}

@@ -1,0 +1,75 @@
+/*
+ * Pagination: moves between pages of a long list. Every page is a link, so
+ * it can be bookmarked and opened in a new tab. The current page has
+ * aria-current="page". On the first or last page, remove the href of the
+ * arrow that leads nowhere and add aria-disabled="true".
+ */
+
+.pagination__list {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rs-space-xs);
+}
+
+.pagination__link {
+  display: grid;
+  place-items: center;
+  min-width: var(--rs-size-control-sm);
+  height: var(--rs-size-control-sm);
+  padding: 0 var(--rs-space-sm);
+
+  border-radius: var(--rs-radius-full);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-medium);
+  font-variant: tabular-nums;
+  line-height: normal;
+  color: var(--rs-color-text-default);
+  text-decoration: none;
+
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+}
+
+.pagination__link--arrow {
+  padding: 0;
+}
+
+.pagination__icon {
+  width: var(--rs-size-sm);
+  height: var(--rs-size-sm);
+
+  fill: currentColor;
+}
+
+.pagination__gap {
+  min-width: var(--rs-size-md);
+
+  text-align: center;
+}
+
+/* States */
+
+@media (hover: hover) {
+  .pagination__link:hover {
+    background-color: var(--rs-btn-ghost-bg-hover);
+  }
+}
+
+.pagination__link[aria-current="page"] {
+  background-color: var(--rs-btn-secondary-bg);
+
+  color: var(--rs-btn-secondary-text);
+}
+
+.pagination__link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.pagination__link[aria-disabled="true"] {
+  opacity: var(--rs-opacity-disabled);
+
+  pointer-events: none;
+}

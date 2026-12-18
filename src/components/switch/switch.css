@@ -1,0 +1,121 @@
+/*
+ * Switch: turns a setting on or off, and takes effect straight away. For a
+ * choice that waits for a Save button use .checkbox instead.
+ *
+ * A native checkbox with role="switch" and appearance: none, so it keeps
+ * keyboard, form and screen reader behaviour with no JavaScript. The label
+ * wraps the input, so clicking the text works without an id/for pair.
+ */
+
+.switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-strong);
+
+  cursor: pointer;
+}
+
+/* The label is the target, so for fingers the whole row is taller */
+
+@media (pointer: coarse) {
+  .switch {
+    min-height: var(--rs-size-control-sm);
+  }
+}
+
+/* The transparent border shows the track's edge in forced-colours mode */
+
+.switch__input {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  width: var(--rs-switch-width);
+  height: var(--rs-switch-height);
+  padding: var(--rs-border-width-sm);
+  margin: 0;
+
+  background-color: var(--rs-switch-track-bg);
+  border: var(--rs-border-width-sm) solid transparent;
+  border-radius: var(--rs-radius-full);
+
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+
+  cursor: pointer;
+  appearance: none;
+}
+
+/* Knob: travels on a spring */
+
+.switch__input::before {
+  content: "";
+
+  width: var(--rs-switch-knob-size);
+  height: var(--rs-switch-knob-size);
+
+  background-color: var(--rs-switch-knob-bg);
+  border-radius: var(--rs-radius-full);
+  box-shadow: var(--rs-switch-knob-shadow);
+
+  transition:
+    translate var(--rs-motion-duration-spring) var(--rs-motion-ease-spring),
+    width var(--rs-motion-duration-state) var(--rs-motion-ease-state);
+}
+
+/* States */
+
+.switch__input:checked {
+  background-color: var(--rs-switch-track-bg-on);
+}
+
+.switch__input:checked::before {
+  translate: calc(var(--rs-switch-width) - var(--rs-switch-height)) 0;
+}
+
+/* While pressed the knob stretches towards where it's going */
+
+.switch__input:active::before {
+  width: calc(var(--rs-switch-knob-size) + var(--rs-space-xs));
+}
+
+.switch__input:checked:active::before {
+  translate: calc(
+      var(--rs-switch-width) - var(--rs-switch-height) - var(--rs-space-xs)
+    )
+    0;
+}
+
+.switch__input:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}
+
+.switch:has(:disabled) {
+  opacity: var(--rs-opacity-disabled);
+
+  cursor: not-allowed;
+}
+
+.switch__input:disabled {
+  cursor: not-allowed;
+}
+
+/* Forced colours drops the fills, so redraw them with system colours */
+
+@media (forced-colors: active) {
+  .switch__input::before {
+    background-color: ButtonText;
+  }
+
+  .switch__input:checked {
+    background-color: Highlight;
+  }
+
+  .switch__input:checked::before {
+    background-color: HighlightText;
+  }
+}

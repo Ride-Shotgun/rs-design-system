@@ -1,0 +1,82 @@
+/*
+ * Detail list: what's known about one thing, as names and values. For the
+ * panel that opens from a table row, or a settings page. A <dl>, so each name
+ * is read out with its value.
+ *
+ * Say so when a value is missing, rather than leaving the row out:
+ *   .detail-list__value--empty    nothing there, and that's fine
+ *   .detail-list__value--warning  nothing there, and somebody should fix it
+ *
+ * .detail-list__note adds a few quiet words after a value.
+ */
+
+.detail-list {
+  display: grid;
+  gap: var(--rs-space-sm);
+}
+
+.detail-list__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--rs-space-md);
+}
+
+.detail-list__title {
+  font-family: var(--rs-font-family-body);
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-semibold);
+  line-height: var(--rs-line-height-body);
+  letter-spacing: normal;
+  color: var(--rs-color-text-strong);
+}
+
+.detail-list__rows {
+  padding-inline: var(--rs-space-md);
+  margin: 0;
+
+  background-color: var(--rs-detail-list-bg);
+  border-radius: var(--rs-detail-list-radius);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+}
+
+.detail-list__row {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  align-items: baseline;
+  gap: var(--rs-space-md);
+  padding-block: var(--rs-space-sm);
+}
+
+.detail-list__row + .detail-list__row {
+  border-top: var(--rs-border-width-sm) solid var(--rs-detail-list-border-color);
+}
+
+.detail-list__label {
+  color: var(--rs-color-text-subtle);
+}
+
+.detail-list__value {
+  min-width: 0;
+  margin: 0;
+
+  color: var(--rs-color-text-strong);
+  overflow-wrap: anywhere;
+}
+
+.detail-list__value--empty,
+.detail-list__note {
+  color: var(--rs-color-text-subtle);
+}
+
+/* Moves to the next line as a whole */
+
+.detail-list__note {
+  display: inline-block;
+}
+
+.detail-list__value--warning {
+  color: var(--rs-detail-list-warning-text);
+}

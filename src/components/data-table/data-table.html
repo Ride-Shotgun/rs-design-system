@@ -1,0 +1,171 @@
+<div class="data-table">
+  <div class="data-table__toolbar">
+    <p data-count role="status">4 projects</p>
+    <div class="data-table__selection" hidden>
+      <button class="btn btn--sm btn--secondary-stroke" type="button">
+        Archive
+      </button>
+      <button class="btn btn--sm btn--ghost" type="button" data-clear>
+        Clear selection
+      </button>
+    </div>
+  </div>
+  <div class="table-wrapper" role="region" aria-label="Projects" tabindex="0">
+    <table class="table">
+      <thead>
+        <tr>
+          <th class="table__heading data-table__select" scope="col">
+            <input
+              class="checkbox__input"
+              type="checkbox"
+              aria-label="Select all projects"
+              data-select-all
+            />
+          </th>
+          <th class="table__heading" scope="col">
+            <button class="data-table__sort" type="button">
+              Project
+              <svg
+                class="data-table__arrow"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+              </svg>
+            </button>
+          </th>
+          <th class="table__heading" scope="col">
+            <button class="data-table__sort" type="button">
+              Status
+              <svg
+                class="data-table__arrow"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+              </svg>
+            </button>
+          </th>
+          <th class="table__heading" scope="col">
+            <button class="data-table__sort" type="button">
+              Delivery
+              <svg
+                class="data-table__arrow"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+              </svg>
+            </button>
+          </th>
+          <th class="table__heading table__heading--number" scope="col">
+            <button class="data-table__sort" type="button">
+              Shots
+              <svg
+                class="data-table__arrow"
+                xmlns="http://www.w3.org/2000/svg"
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+                focusable="false"
+              >
+                <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+              </svg>
+            </button>
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="table__row">
+          <td class="table__cell data-table__select">
+            <input
+              class="checkbox__input"
+              type="checkbox"
+              name="project"
+              value="spring-campaign"
+              aria-label="Select Spring campaign"
+            />
+          </td>
+          <th class="table__cell table__cell--title" scope="row">
+            <a class="table__link" href="#">Spring campaign</a
+            ><span class="table__note">John Lewis</span>
+          </th>
+          <td class="table__cell">
+            <span class="badge badge--info">In progress</span>
+          </td>
+          <td class="table__cell" data-sort-value="2027-03-12">12 Mar 2027</td>
+          <td class="table__cell table__cell--number">20</td>
+        </tr>
+        <tr class="table__row">
+          <td class="table__cell data-table__select">
+            <input
+              class="checkbox__input"
+              type="checkbox"
+              name="project"
+              value="product-launch-film"
+              aria-label="Select Product launch film"
+            />
+          </td>
+          <th class="table__cell table__cell--title" scope="row">
+            <a class="table__link" href="#">Product launch film</a
+            ><span class="table__note">Accora</span>
+          </th>
+          <td class="table__cell">
+            <span class="badge badge--warning">Needs changes</span>
+          </td>
+          <td class="table__cell" data-sort-value="2027-04-02">2 Apr 2027</td>
+          <td class="table__cell table__cell--number">8</td>
+        </tr>
+        <tr class="table__row">
+          <td class="table__cell data-table__select">
+            <input
+              class="checkbox__input"
+              type="checkbox"
+              name="project"
+              value="brand-refresh"
+              aria-label="Select Brand refresh"
+            />
+          </td>
+          <th class="table__cell table__cell--title" scope="row">
+            <a class="table__link" href="#">Brand refresh</a
+            ><span class="table__note">AkzoNobel</span>
+          </th>
+          <td class="table__cell">
+            <span class="badge badge--success">Approved</span>
+          </td>
+          <td class="table__cell" data-sort-value="2027-04-19">19 Apr 2027</td>
+          <td class="table__cell table__cell--number">34</td>
+        </tr>
+        <tr class="table__row">
+          <td class="table__cell data-table__select">
+            <input
+              class="checkbox__input"
+              type="checkbox"
+              name="project"
+              value="training-videos"
+              aria-label="Select Training videos"
+            />
+          </td>
+          <th class="table__cell table__cell--title" scope="row">
+            <a class="table__link" href="#">Training videos</a
+            ><span class="table__note">34 St John</span>
+          </th>
+          <td class="table__cell">
+            <span class="badge badge--danger">Overdue</span>
+          </td>
+          <td class="table__cell" data-sort-value="2026-12-01">1 Dec 2026</td>
+          <td class="table__cell table__cell--number">112</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

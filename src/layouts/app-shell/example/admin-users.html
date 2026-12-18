@@ -1,0 +1,457 @@
+<header class="page-header">
+  <div class="page-header__text">
+    <h1 class="page-header__title">Users</h1>
+    <p class="page-header__description">
+      Everyone who can sign in, and what they can do.
+    </p>
+  </div>
+  <div class="page-header__actions">
+    <button class="btn btn--lg btn--primary" type="button">
+      <svg
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          fill-rule="evenodd"
+          d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2Z"
+        /></svg
+      >Invite people
+    </button>
+  </div>
+</header>
+<div class="stack">
+  <div class="stack stack--row stack--sm">
+    <div data-include="search" data-placeholder="Search users"></div>
+    <span class="select select--pill"
+      ><select class="form-field select__input" aria-label="Role">
+        <option>Any role</option>
+        <option>Owner</option>
+        <option>Producer</option>
+        <option>Artist</option>
+        <option>Reviewer</option>
+      </select></span
+    >
+  </div>
+  <div class="data-table">
+    <div class="data-table__toolbar">
+      <p data-count role="status">5 users</p>
+    </div>
+    <div class="table-wrapper" role="region" aria-label="Users" tabindex="0">
+      <table class="table">
+        <thead>
+          <tr>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Name<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Role<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Status<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <button class="data-table__sort" type="button">
+                Last active<svg
+                  class="data-table__arrow"
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path class="data-table__arrow-up" d="M12 5 7 10h10l-5-5Z" />
+                  <path class="data-table__arrow-down" d="m12 19 5-5H7l5 5Z" />
+                </svg>
+              </button>
+            </th>
+            <th class="table__heading" scope="col">
+              <span class="visually-hidden">Actions</span>
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="table__row">
+            <th
+              class="table__cell table__cell--title"
+              scope="row"
+              data-sort-value="Alex Morgan"
+            >
+              <div class="table__person">
+                <span class="avatar" aria-hidden="true">AM</span>
+                <div>
+                  Alex Morgan<span class="table__note">alex@example.com</span>
+                </div>
+              </div>
+            </th>
+            <td class="table__cell">Owner</td>
+            <td class="table__cell">
+              <span class="badge badge--success">Active</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-03-09T14:30">Now</td>
+            <td class="table__cell table__cell--number">
+              <div class="dropdown">
+                <button
+                  class="btn btn--icon-sm btn--ghost"
+                  type="button"
+                  popovertarget="user-am"
+                  aria-haspopup="menu"
+                  aria-label="Actions for Alex Morgan"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="popover popover--end menu"
+                  id="user-am"
+                  popover
+                  role="menu"
+                  aria-label="Actions for Alex Morgan"
+                >
+                  <button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="role"
+                  >
+                    Change role…
+                  </button>
+                  <hr class="menu__separator" />
+                  <button
+                    class="menu__item menu__item--danger"
+                    type="button"
+                    role="menuitem"
+                    data-value="suspend"
+                  >
+                    Suspend…
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="table__row">
+            <th
+              class="table__cell table__cell--title"
+              scope="row"
+              data-sort-value="Jo Lee"
+            >
+              <div class="table__person">
+                <span class="avatar" aria-hidden="true">JL</span>
+                <div>Jo Lee<span class="table__note">jo@example.com</span></div>
+              </div>
+            </th>
+            <td class="table__cell">Producer</td>
+            <td class="table__cell">
+              <span class="badge badge--success">Active</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-03-09T14:20">
+              10 minutes ago
+            </td>
+            <td class="table__cell table__cell--number">
+              <div class="dropdown">
+                <button
+                  class="btn btn--icon-sm btn--ghost"
+                  type="button"
+                  popovertarget="user-jl"
+                  aria-haspopup="menu"
+                  aria-label="Actions for Jo Lee"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="popover popover--end menu"
+                  id="user-jl"
+                  popover
+                  role="menu"
+                  aria-label="Actions for Jo Lee"
+                >
+                  <button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="role"
+                  >
+                    Change role…
+                  </button>
+                  <hr class="menu__separator" />
+                  <button
+                    class="menu__item menu__item--danger"
+                    type="button"
+                    role="menuitem"
+                    data-value="suspend"
+                  >
+                    Suspend…
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="table__row">
+            <th
+              class="table__cell table__cell--title"
+              scope="row"
+              data-sort-value="Priya Kaur"
+            >
+              <div class="table__person">
+                <span class="avatar" aria-hidden="true">PK</span>
+                <div>
+                  Priya Kaur<span class="table__note">priya@example.com</span>
+                </div>
+              </div>
+            </th>
+            <td class="table__cell">Artist</td>
+            <td class="table__cell">
+              <span class="badge badge--success">Active</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-03-08T17:05">
+              Yesterday
+            </td>
+            <td class="table__cell table__cell--number">
+              <div class="dropdown">
+                <button
+                  class="btn btn--icon-sm btn--ghost"
+                  type="button"
+                  popovertarget="user-pk"
+                  aria-haspopup="menu"
+                  aria-label="Actions for Priya Kaur"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="popover popover--end menu"
+                  id="user-pk"
+                  popover
+                  role="menu"
+                  aria-label="Actions for Priya Kaur"
+                >
+                  <button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="role"
+                  >
+                    Change role…
+                  </button>
+                  <hr class="menu__separator" />
+                  <button
+                    class="menu__item menu__item--danger"
+                    type="button"
+                    role="menuitem"
+                    data-value="suspend"
+                  >
+                    Suspend…
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="table__row">
+            <th
+              class="table__cell table__cell--title"
+              scope="row"
+              data-sort-value="Robin Silva"
+            >
+              <div class="table__person">
+                <span class="avatar" aria-hidden="true">RS</span>
+                <div>
+                  Robin Silva<span class="table__note">robin@example.com</span>
+                </div>
+              </div>
+            </th>
+            <td class="table__cell">Artist</td>
+            <td class="table__cell">
+              <span class="badge badge--info">Invited</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-01-01">Never</td>
+            <td class="table__cell table__cell--number">
+              <div class="dropdown">
+                <button
+                  class="btn btn--icon-sm btn--ghost"
+                  type="button"
+                  popovertarget="user-rs"
+                  aria-haspopup="menu"
+                  aria-label="Actions for Robin Silva"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="popover popover--end menu"
+                  id="user-rs"
+                  popover
+                  role="menu"
+                  aria-label="Actions for Robin Silva"
+                >
+                  <button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="role"
+                  >
+                    Change role…</button
+                  ><button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="resend"
+                  >
+                    Send invite again
+                  </button>
+                  <hr class="menu__separator" />
+                  <button
+                    class="menu__item menu__item--danger"
+                    type="button"
+                    role="menuitem"
+                    data-value="cancel"
+                  >
+                    Cancel invite…
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+          <tr class="table__row">
+            <th
+              class="table__cell table__cell--title"
+              scope="row"
+              data-sort-value="Toni Webb"
+            >
+              <div class="table__person">
+                <span class="avatar" aria-hidden="true">TW</span>
+                <div>
+                  Toni Webb<span class="table__note">toni@example.com</span>
+                </div>
+              </div>
+            </th>
+            <td class="table__cell">Reviewer</td>
+            <td class="table__cell">
+              <span class="badge badge--muted">Suspended</span>
+            </td>
+            <td class="table__cell" data-sort-value="2027-01-14T09:00">
+              14 January
+            </td>
+            <td class="table__cell table__cell--number">
+              <div class="dropdown">
+                <button
+                  class="btn btn--icon-sm btn--ghost"
+                  type="button"
+                  popovertarget="user-tw"
+                  aria-haspopup="menu"
+                  aria-label="Actions for Toni Webb"
+                >
+                  <svg
+                    xmlns="http://www.w3.org/2000/svg"
+                    viewBox="0 0 24 24"
+                    aria-hidden="true"
+                    focusable="false"
+                  >
+                    <path
+                      fill-rule="evenodd"
+                      d="M6 10a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm12 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Zm-6 0a2 2 0 1 0 0 4 2 2 0 0 0 0-4Z"
+                    />
+                  </svg>
+                </button>
+                <div
+                  class="popover popover--end menu"
+                  id="user-tw"
+                  popover
+                  role="menu"
+                  aria-label="Actions for Toni Webb"
+                >
+                  <button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="role"
+                  >
+                    Change role…
+                  </button>
+                  <hr class="menu__separator" />
+                  <button
+                    class="menu__item"
+                    type="button"
+                    role="menuitem"
+                    data-value="restore"
+                  >
+                    Restore access
+                  </button>
+                </div>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

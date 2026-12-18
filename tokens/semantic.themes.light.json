@@ -1,0 +1,94 @@
+{
+  "color": {
+    "surface": {
+      "window": {
+        "$type": "color",
+        "$value": "{color.theme.window}"
+      },
+      "selected": {
+        "$type": "color",
+        "$value": "{color.theme.100}"
+      },
+      "primary-subtle": {
+        "$type": "color",
+        "$value": "{color.theme.50}"
+      },
+      "accent-subtle": {
+        "$type": "color",
+        "$value": "{color.theme.100}"
+      },
+      "accent-subtle-hover": {
+        "$type": "color",
+        "$value": "{color.theme.200}"
+      }
+    },
+    "text": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.theme.800}"
+      },
+      "on-accent": {
+        "$type": "color",
+        "$value": "{color.theme.on-accent}"
+      },
+      "link": {
+        "$type": "color",
+        "$value": "{color.theme.800}"
+      },
+      "link-accent": {
+        "$type": "color",
+        "$value": "{color.theme.800}"
+      }
+    },
+    "border": {
+      "accent": {
+        "$type": "color",
+        "$value": "{color.theme.line}"
+      }
+    },
+    "interactive": {
+      "primary": {
+        "$type": "color",
+        "$value": "{color.theme.800}"
+      },
+      "primary-hover": {
+        "$type": "color",
+        "$value": "{color.theme.850}"
+      },
+      "primary-active": {
+        "$type": "color",
+        "$value": "{color.theme.900}"
+      },
+      "accent": {
+        "$type": "color",
+        "$value": "{color.theme.500}"
+      },
+      "accent-hover": {
+        "$type": "color",
+        "$value": "{color.theme.600}"
+      },
+      "accent-active": {
+        "$type": "color",
+        "$value": "{color.theme.700}"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{color.theme.line}"
+    },
+    "backdrop": {
+      "start": {
+        "$type": "color",
+        "$value": "{color.theme.backdrop-start}"
+      },
+      "middle": {
+        "$type": "color",
+        "$value": "{color.theme.backdrop-middle}"
+      },
+      "end": {
+        "$type": "color",
+        "$value": "{color.theme.backdrop-end}"
+      }
+    }
+  }
+}

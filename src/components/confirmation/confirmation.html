@@ -1,0 +1,24 @@
+<dialog
+  class="dialog dialog--sm"
+  id="confirmation"
+  role="alertdialog"
+  aria-labelledby="confirmation-title"
+  aria-describedby="confirmation-text"
+>
+  <form class="dialog__form" method="dialog">
+    <header class="dialog__header">
+      <h2 class="dialog__title" id="confirmation-title">
+        Delete “Spring campaign”?
+      </h2>
+      <p id="confirmation-text">
+        Its 20 shots and all comments will be deleted. This can't be undone.
+      </p>
+    </header>
+    <footer class="dialog__footer">
+      <button class="btn btn--lg btn--ghost" value="" autofocus>Cancel</button>
+      <button class="btn btn--lg btn--danger" value="confirm">
+        Delete project
+      </button>
+    </footer>
+  </form>
+</dialog>

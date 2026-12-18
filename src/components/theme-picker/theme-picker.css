@@ -1,0 +1,147 @@
+/*
+ * Theme picker: light or dark, and the colour theme. Opens from the palette
+ * icon in the Rail, and from the same icon on phones. Built on .popover.
+ *
+ * initThemePicker (theme-picker.js) applies a choice straight away and
+ * remembers it. "System" follows the computer's own setting, and is what
+ * people get until they choose.
+ *
+ * Each scene is a small drawing of the app in its own colours: data-palette
+ * on the drawing is all it takes.
+ */
+
+.theme-picker {
+  width: min(
+    var(--rs-theme-picker-width),
+    calc(100vw - 2 * var(--rs-space-md))
+  );
+}
+
+.theme-picker:popover-open {
+  display: grid;
+  gap: var(--rs-space-md);
+}
+
+/* On phones it's nearly as wide as the window, so it sits in the middle */
+
+@supports (position-area: block-end) {
+  @media (max-width: 767px) {
+    .theme-picker {
+      justify-self: center;
+
+      position-area: block-end span-all;
+    }
+  }
+}
+
+.theme-picker__heading {
+  padding-bottom: var(--rs-space-xs);
+
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+}
+
+.theme-picker__themes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--rs-space-xs);
+}
+
+.theme-picker__accents {
+  display: flex;
+  justify-content: space-between;
+}
+
+.theme-picker__option {
+  position: relative;
+
+  display: grid;
+  align-content: start;
+  justify-items: center;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-space-xs);
+
+  border-radius: var(--rs-theme-picker-radius);
+
+  font-size: var(--rs-font-size-xs);
+  text-align: center;
+
+  transition: background-color var(--rs-motion-duration-state)
+    var(--rs-motion-ease-state);
+
+  cursor: pointer;
+}
+
+/* A scene: the window in the theme's colours, the page, and one button */
+
+.theme-picker__scene {
+  position: relative;
+
+  width: 100%;
+  aspect-ratio: 8 / 5;
+
+  background-color: var(--rs-color-surface-window);
+  background-image: var(--rs-gradient-backdrop);
+  border-radius: var(--rs-radius-sm);
+  box-shadow: inset 0 0 0 var(--rs-border-width-sm)
+    var(--rs-theme-picker-edge-color);
+}
+
+.theme-picker__scene::before {
+  content: "";
+  position: absolute;
+  inset: var(--rs-space-xs) var(--rs-space-xs) var(--rs-space-xs) 20%;
+
+  background-color: var(--rs-color-surface-page);
+  border-radius: var(--rs-radius-xs);
+  box-shadow: var(--rs-shadow-raised);
+}
+
+.theme-picker__scene::after {
+  content: "";
+  position: absolute;
+  right: var(--rs-space-sm);
+  bottom: var(--rs-space-sm);
+
+  width: 24%;
+  height: var(--rs-space-sm);
+
+  background-color: var(--rs-color-interactive-accent);
+  border-radius: var(--rs-radius-full);
+}
+
+/* An accent: one colour over a neutral window */
+
+.theme-picker__dot {
+  width: var(--rs-size-md);
+  height: var(--rs-size-md);
+
+  background-color: var(--rs-color-interactive-accent);
+  border-radius: var(--rs-radius-full);
+  box-shadow: inset 0 0 0 var(--rs-border-width-sm)
+    var(--rs-theme-picker-edge-color);
+}
+
+/* States */
+
+@media (hover: hover) {
+  .theme-picker__option:hover {
+    background-color: var(--rs-theme-picker-option-bg-hover);
+  }
+}
+
+.theme-picker__option:has(:checked) {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+
+  .theme-picker__scene,
+  .theme-picker__dot {
+    outline: var(--rs-border-width-md) solid var(--rs-theme-picker-ring-color);
+    outline-offset: var(--rs-border-width-md);
+  }
+}
+
+.theme-picker__option:has(:focus-visible) {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-sm);
+}

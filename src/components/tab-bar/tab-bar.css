@@ -1,0 +1,58 @@
+/*
+ * Tab bar: the main navigation on phones, in place of the Rail. The four
+ * places people use most, and More, which opens the rest in a Drawer.
+ *
+ * App Shell keeps it at the bottom of the window, floating over the page.
+ * Mark the current place with aria-current="page". When it isn't one of the
+ * four, mark More with aria-current="true".
+ */
+
+.tab-bar {
+  position: relative;
+
+  display: flex;
+  padding: var(--rs-space-xs);
+
+  background-color: var(--rs-tab-bar-bg);
+  border-radius: var(--rs-radius-full);
+  box-shadow: var(--rs-tab-bar-shadow);
+}
+
+.tab-bar__link {
+  display: grid;
+  flex: 1 1 0;
+  align-content: center;
+  justify-items: center;
+  min-width: 0;
+  min-height: var(--rs-tab-bar-item-height);
+  gap: var(--rs-border-width-md);
+
+  background: none;
+  border-radius: var(--rs-radius-full);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-medium);
+  line-height: normal;
+  color: var(--rs-color-text-default);
+  text-decoration: none;
+}
+
+.tab-bar__icon {
+  width: var(--rs-size-md);
+  height: var(--rs-size-md);
+
+  fill: currentColor;
+}
+
+/* States */
+
+.tab-bar__link[aria-current] {
+  background-color: var(--rs-tab-bar-item-bg-active);
+
+  color: var(--rs-color-text-strong);
+}
+
+.tab-bar__link:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}

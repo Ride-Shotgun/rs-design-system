@@ -5,6 +5,8 @@
  * from a token.
  *
  * Pair it with a .form-label whose for matches the select's id.
+ *
+ *   --pill  a capsule as wide as its text, for filters beside a Search
  */
 
 .select {
@@ -36,13 +38,26 @@
 /* Right padding keeps long option text clear of the chevron */
 
 .select__input {
-  height: 2rem;
+  height: var(--rs-size-control-sm);
   padding: 0 var(--rs-space-xl) 0 var(--rs-space-sm);
 
-  line-height: 2rem;
+  line-height: var(--rs-size-control-sm);
 
   cursor: pointer;
   appearance: none;
+}
+
+/* Filter */
+
+.select--pill {
+  display: inline-block;
+
+  .select__input {
+    width: auto;
+    padding-left: var(--rs-space-md);
+
+    border-radius: var(--rs-radius-full);
+  }
 }
 
 /*
@@ -58,5 +73,65 @@
 
   .select__input::picker-icon {
     display: none;
+  }
+
+  .select__input::picker(select) {
+    transform-origin: top;
+
+    padding: var(--rs-space-xs);
+    margin: var(--rs-space-xs) 0;
+
+    background-color: var(--rs-popover-bg);
+    border: none;
+    border-radius: var(--rs-popover-radius);
+    box-shadow: var(--rs-popover-shadow);
+    opacity: 0;
+
+    backdrop-filter: blur(var(--rs-glass-blur-thick))
+      saturate(var(--rs-glass-saturation));
+
+    transition:
+      opacity var(--rs-motion-duration-exit) var(--rs-motion-ease-state),
+      scale var(--rs-motion-duration-exit) var(--rs-motion-ease-state),
+      display var(--rs-motion-duration-exit) allow-discrete,
+      overlay var(--rs-motion-duration-exit) allow-discrete;
+  }
+
+  .select__input:open::picker(select) {
+    opacity: 1;
+
+    transition:
+      opacity var(--rs-motion-duration-state) var(--rs-motion-ease-state),
+      scale var(--rs-motion-duration-spring) var(--rs-motion-ease-spring);
+  }
+
+  @starting-style {
+    .select__input:open::picker(select) {
+      scale: var(--rs-motion-scale-enter);
+
+      opacity: 0;
+    }
+  }
+
+  .select__input option {
+    min-height: var(--rs-size-control-sm);
+    padding: var(--rs-space-xs) var(--rs-space-sm);
+
+    border-radius: var(--rs-menu-item-radius);
+
+    font-weight: var(--rs-font-weight-regular);
+    color: var(--rs-form-field-text-color);
+  }
+
+  .select__input option:focus-visible {
+    background-color: var(--rs-menu-item-bg-hover);
+    outline: none;
+  }
+
+  @media (hover: hover) {
+    .select__input option:hover {
+      background-color: var(--rs-menu-item-bg-hover);
+      outline: none;
+    }
   }
 }

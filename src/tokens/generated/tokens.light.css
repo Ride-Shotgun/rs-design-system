@@ -5,6 +5,9 @@
 :root {
   --rs-color-blue-50: hsl(229 33% 97%);
   --rs-color-blue-100: hsl(229 33% 95%);
+  --rs-color-blue-150: hsl(229 22% 91%);
+  --rs-color-blue-200: hsl(229 45% 78%);
+  --rs-color-blue-250: hsl(229 33% 54%);
   --rs-color-blue-300: hsl(229 33% 52%);
   --rs-color-blue-500: hsl(229 33% 32%);
   --rs-color-blue-600: hsl(229 33% 25%);
@@ -13,9 +16,12 @@
   --rs-color-blue-500-a10: hsl(229 33% 32% / 10%);
   --rs-color-blue-500-a20: hsl(229 33% 32% / 20%);
   --rs-color-blue-500-a30: hsl(229 33% 32% / 30%);
+  --rs-color-blue-300-a40: hsl(229 33% 52% / 40%);
+  --rs-color-blue-300-a20: hsl(229 33% 52% / 20%);
   --rs-color-pink-50: hsl(1 100% 98%);
   --rs-color-pink-100: hsl(1 100% 95%);
   --rs-color-pink-200: hsl(1 100% 90%);
+  --rs-color-pink-300: hsl(1 100% 82%);
   --rs-color-pink-500: hsl(1 100% 69%);
   --rs-color-pink-600: hsl(1 85% 62%);
   --rs-color-pink-700: hsl(1 85% 52%);
@@ -25,23 +31,42 @@
   --rs-color-pink-500-a30: hsl(1 100% 69% / 30%);
   --rs-color-grey-200: hsl(0 0% 90%);
   --rs-color-grey-300: hsl(0 0% 85%);
+  --rs-color-grey-350: hsl(0 0% 70%);
+  --rs-color-grey-400: hsl(0 0% 62%);
+  --rs-color-grey-450: hsl(0 0% 55%);
   --rs-color-grey-500: hsl(0 0% 50%);
+  --rs-color-grey-600: hsl(0 0% 40%);
+  --rs-color-grey-650: hsl(0 0% 36%);
   --rs-color-grey-700: hsl(0 0% 25%);
-  --rs-color-grey-750: hsl(0 0% 17%);
+  --rs-color-grey-750: hsl(0 0% 16%);
   --rs-color-grey-800: hsl(0 0% 10%);
+  --rs-color-grey-850: hsl(0 0% 11%);
   --rs-color-grey-900: hsl(0 0% 5%);
   --rs-color-slate-100: hsl(215 19% 90%);
   --rs-color-slate-600: hsl(215 19% 20%);
   --rs-color-violet-100: hsl(263 69% 95%);
+  --rs-color-violet-300: hsl(263 80% 86%);
   --rs-color-violet-800: hsl(263 69% 40%);
-  --rs-color-cyan-100: hsl(179 100% 90%);
+  --rs-color-violet-900: hsl(263 32% 28%);
+  --rs-color-violet-800-a20: hsl(263 69% 40% / 20%);
+  --rs-color-cyan-100: hsl(179 60% 90%);
+  --rs-color-cyan-300: hsl(179 42% 74%);
   --rs-color-cyan-700: hsl(179 100% 20%);
-  --rs-color-green-100: hsl(117 84% 90%);
+  --rs-color-cyan-900: hsl(179 42% 17%);
+  --rs-color-green-100: hsl(117 55% 90%);
+  --rs-color-green-300: hsl(117 42% 76%);
   --rs-color-green-800: hsl(117 84% 20%);
+  --rs-color-green-900: hsl(117 28% 19%);
   --rs-color-amber-100: hsl(42 84% 90%);
+  --rs-color-amber-300: hsl(42 80% 74%);
   --rs-color-amber-800: hsl(42 84% 20%);
+  --rs-color-amber-900: hsl(42 48% 18%);
   --rs-color-red-100: hsl(0 74% 94%);
+  --rs-color-red-300: hsl(0 85% 82%);
   --rs-color-red-700: hsl(0 74% 42%);
+  --rs-color-red-800: hsl(0 74% 34%);
+  --rs-color-red-900: hsl(0 74% 26%);
+  --rs-color-red-950: hsl(0 42% 23%);
   --rs-color-black: hsl(0 0% 0%);
   --rs-color-white: hsl(0 0% 100%);
   --rs-color-black-a5: hsl(0 0% 0% / 5%);
@@ -50,50 +75,186 @@
   --rs-color-white-a3: hsl(0 0% 100% / 3%);
   --rs-color-white-a5: hsl(0 0% 100% / 5%);
   --rs-color-white-a10: hsl(0 0% 100% / 10%);
-  --rs-font-family-heading: "DM Sans", sans-serif;
-  --rs-font-family-body: "Inter Tight", sans-serif;
+  --rs-color-black-a10: hsl(0 0% 0% / 10%);
+  --rs-color-black-a15: hsl(0 0% 0% / 15%);
+  --rs-color-black-a40: hsl(0 0% 0% / 40%);
+  --rs-color-white-a15: hsl(0 0% 100% / 15%);
+  --rs-color-white-a25: hsl(0 0% 100% / 25%);
+  --rs-color-white-a45: hsl(0 0% 100% / 45%);
+  --rs-color-white-a80: hsl(0 0% 100% / 80%);
+  --rs-font-family-heading: "DM Sans", sans-serif; /** Titles and headlines */
+  --rs-font-family-body: "Inter Tight", sans-serif; /** Everything else */
+  --rs-font-family-mono:
+    ui-monospace, SFMono-Regular, Menlo, "Cascadia Mono", Consolas, monospace; /** Codes, IDs and file names. Each system's own font, so nothing has to load */
   --rs-font-size-xs: 0.75rem;
   --rs-font-size-sm: 0.875rem;
   --rs-font-size-md: 1rem;
   --rs-font-size-lg: 1.25rem;
   --rs-font-size-xl: 1.75rem;
   --rs-font-weight-regular: 400;
+  --rs-font-weight-medium: 500;
   --rs-font-weight-semibold: 600;
   --rs-font-weight-bold: 700;
   --rs-line-height-body: 1.35;
-  --rs-letter-spacing-tight: -0.05em;
-  --rs-space-xs: 0.25rem;
-  --rs-space-sm: 0.5rem;
-  --rs-space-md: 1rem;
-  --rs-space-lg: 1.5rem;
-  --rs-space-xl: 2rem;
-  --rs-space-2xl: 3rem;
-  --rs-radius-xs: 0.25rem;
-  --rs-radius-sm: 0.35rem;
-  --rs-radius-md: 0.75rem;
+  --rs-letter-spacing-tight: -0.02em;
+  --rs-space-xs: 0.25rem; /** Between an icon and its label */
+  --rs-space-sm: 0.5rem; /** Between related things */
+  --rs-space-md: 1rem; /** Inside tiles, and between cards */
+  --rs-space-lg: 1.5rem; /** Inside cards, and between parts of a page */
+  --rs-space-xl: 2rem; /** Around a page */
+  --rs-space-2xl: 3rem; /** Between the sections of a long page */
+  --rs-radius-xs: 0.25rem; /** Checkboxes and links */
+  --rs-radius-sm: 0.375rem; /** Tooltips and small previews */
+  --rs-radius-md: 0.5rem; /** Fields and menu items */
+  --rs-radius-lg: 0.75rem; /** Cards, menus and tables */
+  --rs-radius-xl: 1rem; /** Dialogs and the page */
+  --rs-radius-full: 999px; /** Buttons, badges, tabs and search */
   --rs-border-width-sm: 1px;
   --rs-border-width-md: 2px;
   --rs-border-width-lg: 3px;
-  --rs-z-nav: 10;
-  --rs-z-modal: 20;
-  --rs-color-surface-page: var(--rs-color-blue-50);
-  --rs-color-surface-raised: var(--rs-color-white);
-  --rs-color-surface-hover: var(--rs-color-blue-50);
-  --rs-color-surface-selected: var(--rs-color-blue-100);
-  --rs-color-surface-primary-subtle: var(--rs-color-blue-50);
-  --rs-color-surface-accent-subtle: var(--rs-color-pink-50);
-  --rs-color-text-default: var(--rs-color-grey-700);
-  --rs-color-text-strong: var(--rs-color-black);
-  --rs-color-text-subtle: var(--rs-color-grey-500);
-  --rs-color-text-inverse: var(--rs-color-white);
-  --rs-color-text-accent: var(--rs-color-pink-600);
-  --rs-color-border-default: var(--rs-color-grey-300);
-  --rs-color-border-strong: var(--rs-color-grey-500);
-  --rs-color-interactive-primary: var(--rs-color-blue-500);
-  --rs-color-interactive-primary-hover: var(--rs-color-blue-600);
-  --rs-color-interactive-accent: var(--rs-color-pink-500);
-  --rs-color-interactive-accent-hover: var(--rs-color-pink-600);
-  --rs-color-focus: var(--rs-color-pink-500);
+  --rs-z-sticky: 1; /** For a heading of your own that stays while a list scrolls */
+  --rs-z-nav: 10; /** Navigation that floats over the page */
+  --rs-z-dropdown: 15; /** The list under a Combobox */
+  --rs-z-modal: 20; /** For something of your own over the whole page. Dialog and Toast don't need it */
+  --rs-size-xs: 1rem;
+  --rs-size-sm: 1.25rem;
+  --rs-size-md: 1.5rem;
+  --rs-size-lg: 2rem;
+  --rs-size-xl: 2.5rem;
+  --rs-size-2xl: 3rem;
+  --rs-opacity-40: 0.4;
+  --rs-opacity-50: 0.5;
+  --rs-duration-100: 100ms;
+  --rs-duration-200: 200ms;
+  --rs-duration-300: 300ms;
+  --rs-duration-1500: 1500ms;
+  --rs-ease-standard: cubic-bezier(
+    0.25,
+    0.1,
+    0.25,
+    1
+  ); /** Changes of colour or shade */
+  --rs-ease-emphasized: cubic-bezier(0.2, 0.8, 0.2, 1); /** Things fading in */
+  --rs-width-3xs: 5.25rem;
+  --rs-width-2xs: 10rem;
+  --rs-width-xs: 12rem;
+  --rs-width-sm: 16rem;
+  --rs-width-md: 24rem;
+  --rs-width-lg: 32rem;
+  --rs-width-xl: 48rem;
+  --rs-width-2xl: 64rem;
+  --rs-width-3xl: 80rem;
+  --rs-width-4xl: 100rem;
+  --rs-blur-sm: 4px;
+  --rs-blur-md: 16px;
+  --rs-blur-lg: 28px;
+  --rs-motion-scale-press: 0.97; /** How far a pressed button shrinks */
+  --rs-motion-scale-enter: 0.96; /** How small a menu or dialog starts */
+  --rs-glass-opacity: 0.62; /** Bars over a solid page */
+  --rs-glass-opacity-thick: 0.8; /** Menus, popovers and toasts, which hold small text */
+  --rs-glass-opacity-dense: 0.86; /** Dialogs and drawers, which hold forms */
+  --rs-glass-opacity-clear: 0.16; /** Over pictures only */
+  --rs-glass-saturation: 1.8; /** Keeps colours alive behind the blur */
+  --rs-combobox-popup-bg: var(--rs-color-glass-thick);
+  --rs-dialog-bg: var(--rs-color-glass-dense);
+  --rs-popover-bg: var(--rs-color-glass-thick);
+  --rs-toast-bg: var(--rs-color-glass-thick);
+  --rs-tooltip-bg: var(--rs-color-glass-inverse);
+  --rs-toolbar-bg: var(--rs-color-glass);
+  --rs-tab-bar-bg: var(--rs-color-glass-thick);
+  --rs-color-surface-window: var(
+    --rs-color-blue-150
+  ); /** Behind the app, where navigation sits. The only surface a colour theme tints */
+  --rs-color-surface-page: var(--rs-color-blue-50); /** The page itself */
+  --rs-color-surface-raised: var(
+    --rs-color-white
+  ); /** What lies on the page: cards, tables, fields */
+  --rs-color-surface-hover: var(
+    --rs-color-blue-50
+  ); /** A row under the pointer */
+  --rs-color-surface-selected: var(
+    --rs-color-blue-100
+  ); /** A row that's chosen */
+  --rs-color-surface-primary-subtle: var(
+    --rs-color-blue-50
+  ); /** A quiet tint of the primary colour */
+  --rs-color-surface-accent-subtle: var(
+    --rs-color-pink-50
+  ); /** A quiet tint of the accent colour */
+  --rs-color-surface-hover-overlay: var(
+    --rs-color-blue-500-a10
+  ); /** Hover on any surface, glass included */
+  --rs-color-surface-group: var(
+    --rs-color-black-a5
+  ); /** A quiet group of rows inside a card or dialog */
+  --rs-color-surface-accent-subtle-hover: var(
+    --rs-color-pink-200
+  ); /** Hover on the accent tint */
+  --rs-color-surface-track: var(
+    --rs-color-grey-300
+  ); /** The empty part of a progress bar */
+  --rs-color-surface-scrim: var(
+    --rs-color-black-a25
+  ); /** Dims the page behind a dialog */
+  --rs-color-text-default: var(--rs-color-grey-700); /** Body text */
+  --rs-color-text-strong: var(
+    --rs-color-black
+  ); /** Headings, labels and anything that matters most */
+  --rs-color-text-subtle: var(
+    --rs-color-grey-650
+  ); /** Hints, captions and placeholders */
+  --rs-color-text-inverse: var(
+    --rs-color-white
+  ); /** On the opposite of the page */
+  --rs-color-text-accent: var(--rs-color-pink-800); /** Accent-coloured text */
+  --rs-color-text-on-accent: var(--rs-color-blue-900); /** On an accent fill */
+  --rs-color-text-on-primary: var(--rs-color-white); /** On a primary fill */
+  --rs-color-text-link-accent: var(
+    --rs-color-pink-800
+  ); /** Links under the pointer */
+  --rs-color-text-on-danger: var(--rs-color-white); /** On a danger fill */
+  --rs-color-border-default: var(
+    --rs-color-grey-300
+  ); /** Lines between things */
+  --rs-color-border-control: var(
+    --rs-color-grey-450
+  ); /** The edge of a field or checkbox: 3:1 against any surface */
+  --rs-color-border-strong: var(
+    --rs-color-grey-500
+  ); /** The edge of a field under the pointer */
+  --rs-color-border-accent: var(
+    --rs-color-pink-600
+  ); /** An accent-coloured edge */
+  --rs-color-interactive-primary: var(
+    --rs-color-blue-500
+  ); /** Switches, checkboxes, the secondary button */
+  --rs-color-interactive-primary-hover: var(
+    --rs-color-blue-600
+  ); /** Under the pointer */
+  --rs-color-interactive-accent: var(
+    --rs-color-pink-500
+  ); /** The one main action on a page */
+  --rs-color-interactive-accent-hover: var(
+    --rs-color-pink-600
+  ); /** Under the pointer */
+  --rs-color-interactive-primary-active: var(
+    --rs-color-blue-700
+  ); /** While pressed */
+  --rs-color-interactive-accent-active: var(
+    --rs-color-pink-700
+  ); /** While pressed */
+  --rs-color-interactive-off: var(
+    --rs-color-grey-500
+  ); /** A switch that's off */
+  --rs-color-interactive-danger: var(
+    --rs-color-red-700
+  ); /** Actions that can't be undone */
+  --rs-color-interactive-danger-hover: var(
+    --rs-color-red-800
+  ); /** Under the pointer */
+  --rs-color-interactive-danger-active: var(
+    --rs-color-red-900
+  ); /** While pressed */
   --rs-color-status-neutral-bg: var(--rs-color-slate-100);
   --rs-color-status-neutral-text: var(--rs-color-slate-600);
   --rs-color-status-discovery-bg: var(--rs-color-violet-100);
@@ -108,71 +269,286 @@
   --rs-color-status-muted-text: var(--rs-color-grey-700);
   --rs-color-status-danger-bg: var(--rs-color-red-100);
   --rs-color-status-danger-text: var(--rs-color-red-700);
-  --rs-space-gutter: var(--rs-space-sm);
+  --rs-color-backdrop-start: var(
+    --rs-color-pink-500-a30
+  ); /** Bottom left of the window */
+  --rs-color-backdrop-middle: var(
+    --rs-color-violet-800-a20
+  ); /** Top right of the window */
+  --rs-color-backdrop-end: var(
+    --rs-color-blue-300-a20
+  ); /** Top left of the window */
+  --rs-space-gutter: var(
+    --rs-space-sm
+  ); /** The page's side margins on small screens */
+  --rs-size-control-sm: var(
+    --rs-size-lg
+  ); /** Height of fields and small buttons */
+  --rs-size-control-lg: var(--rs-size-xl); /** Height of large buttons */
+  --rs-opacity-disabled: var(
+    --rs-opacity-50
+  ); /** Anything that can't be used */
+  --rs-motion-duration-press: var(
+    --rs-duration-100
+  ); /** Going down under a press */
+  --rs-motion-duration-state: var(
+    --rs-duration-200
+  ); /** A change of colour or shade */
+  --rs-motion-ease-state: var(
+    --rs-ease-standard
+  ); /** Goes with duration-state */
+  --rs-motion-duration-enter: var(
+    --rs-duration-300
+  ); /** Something new fading in */
+  --rs-motion-duration-loop: var(
+    --rs-duration-1500
+  ); /** One turn of a loop, such as a skeleton */
+  --rs-motion-ease-enter: var(
+    --rs-ease-emphasized
+  ); /** Goes with duration-enter */
+  --rs-motion-distance-sm: var(--rs-space-xs); /** A small shift */
+  --rs-motion-distance-md: var(--rs-space-sm); /** How far a toast rises */
+  --rs-motion-duration-exit: var(
+    --rs-duration-200
+  ); /** Leaving: quicker than arriving */
+  --rs-shadow-raised:
+    0 0 0 1px var(--rs-color-black-a5), 0 1px 2px 0 var(--rs-color-black-a5),
+    0 4px 14px -8px var(--rs-color-black-a10); /** Cards, tables and the page itself */
+  --rs-shadow-raised-hover:
+    0 0 0 1px var(--rs-color-black-a5), 0 1px 3px 0 var(--rs-color-black-a5),
+    0 4px 16px 0 var(--rs-color-black-a10); /** A card under the pointer */
+  --rs-shadow-glass:
+    0 0 0 1px var(--rs-color-black-a5), 0 1px 3px 0 var(--rs-color-black-a5),
+    0 8px 24px 0 var(--rs-color-black-a10); /** Toolbars and the tab bar */
+  --rs-shadow-overlay:
+    0 0 0 1px var(--rs-color-black-a5), 0 2px 8px 0 var(--rs-color-black-a10),
+    0 12px 40px 0 var(--rs-color-black-a15); /** Menus, dialogs and toasts */
+  --rs-glass-blur: var(--rs-blur-md); /** Behind bars */
+  --rs-glass-blur-thick: var(--rs-blur-lg); /** Behind menus and dialogs */
+  --rs-glass-blur-clear: var(--rs-blur-sm); /** Over pictures */
+  --rs-glass-highlight: var(
+    --rs-color-white-a80
+  ); /** The thin line of light along the edge */
+  --rs-alert-radius: var(--rs-radius-md);
+  --rs-alert-padding: var(--rs-space-md);
+  --rs-avatar-size-sm: var(--rs-size-md);
+  --rs-avatar-size-md: var(--rs-size-lg);
+  --rs-avatar-size-lg: var(--rs-size-xl);
+  --rs-badge-height: var(--rs-size-md);
+  --rs-badge-radius: var(--rs-radius-full);
   --rs-btn-group-gap: var(--rs-space-sm);
-  --rs-btn-primary-stroke-border-color-hover: var(--rs-color-pink-700);
+  --rs-btn-radius: var(--rs-radius-full);
+  --rs-calendar-cell-size: var(--rs-size-lg);
+  --rs-card-radius: var(--rs-radius-lg);
+  --rs-card-padding: var(--rs-space-lg);
+  --rs-card-gap: var(--rs-space-md);
+  --rs-command-menu-width: var(--rs-width-lg);
+  --rs-command-menu-list-max-height: var(--rs-width-md);
+  --rs-container-width-sm: var(--rs-width-xl);
+  --rs-container-width-md: var(--rs-width-2xl);
+  --rs-container-width-lg: var(--rs-width-3xl);
   --rs-copy-flow-space: var(--rs-space-md);
+  --rs-detail-list-radius: var(--rs-radius-md);
+  --rs-dialog-radius: var(--rs-radius-xl);
+  --rs-dialog-padding: var(--rs-space-lg);
+  --rs-dialog-width-sm: var(--rs-width-md);
+  --rs-dialog-width-md: var(--rs-width-lg);
+  --rs-dialog-width-lg: var(--rs-width-xl);
+  --rs-drawer-width: var(--rs-width-md);
+  --rs-empty-state-max-width: var(--rs-width-md);
   --rs-form-field-border-width: var(--rs-border-width-sm);
-  --rs-form-field-border-color-error: var(--rs-color-red-700);
   --rs-form-label-margin-bottom: var(--rs-space-sm);
   --rs-form-group-gap-horizontal: var(--rs-space-md);
   --rs-form-group-gap-vertical: var(--rs-space-sm);
   --rs-form-gap: var(--rs-space-lg);
   --rs-form-message-margin-top: var(--rs-space-xs);
   --rs-form-error-bg: var(--rs-color-red-700);
-  --rs-login-bg: var(--rs-color-blue-500);
-  --rs-modal-backdrop-bg: var(--rs-color-black-a50);
-  --rs-nav-cta-bg-hover: var(--rs-color-pink-200);
+  --rs-form-field-radius: var(--rs-radius-md);
+  --rs-form-field-focus-width: var(--rs-border-width-lg);
+  --rs-grid-item-width-xs: var(--rs-width-2xs);
+  --rs-grid-item-width-sm: var(--rs-width-xs);
+  --rs-grid-item-width-md: var(--rs-width-sm);
+  --rs-grid-item-width-lg: var(--rs-width-md);
+  --rs-menu-min-width: var(--rs-width-xs);
+  --rs-menu-item-radius: var(--rs-radius-md);
+  --rs-popover-radius: var(--rs-radius-lg);
+  --rs-popover-padding: var(--rs-space-md);
+  --rs-popover-max-width: var(--rs-width-md);
+  --rs-popover-side-gap: var(
+    --rs-space-xl
+  ); /** From a button in the Rail to past the Rail's edge */
+  --rs-progress-height: var(--rs-space-sm);
+  --rs-sidebar-width: var(--rs-width-sm);
+  --rs-sidebar-link-radius: var(--rs-radius-md);
+  --rs-skeleton-radius: var(--rs-radius-sm);
+  --rs-switch-width: var(--rs-size-xl);
+  --rs-switch-height: var(--rs-size-md);
+  --rs-switch-knob-size: var(--rs-size-sm);
+  --rs-switch-knob-bg: var(--rs-color-white);
+  --rs-switch-knob-shadow: 0 1px 2px 0 var(--rs-color-black-a25);
   --rs-table-row-bg-alt: var(--rs-color-black-a5);
   --rs-table-overflow-shadow-color: var(--rs-color-black-a25);
-  --rs-alert-primary-bg: var(--rs-color-surface-primary-subtle);
-  --rs-alert-warning-bg: var(--rs-color-surface-accent-subtle);
+  --rs-tabs-radius: var(--rs-radius-full);
+  --rs-toast-radius: var(--rs-radius-lg);
+  --rs-toast-width: var(--rs-width-md);
+  --rs-tooltip-radius: var(--rs-radius-sm);
+  --rs-tooltip-max-width: var(--rs-width-sm);
+  --rs-toolbar-radius: var(--rs-radius-full);
+  --rs-app-shell-gap: var(--rs-space-sm);
+  --rs-app-shell-main-radius: var(--rs-radius-xl);
+  --rs-app-shell-page-width: var(--rs-width-4xl);
+  --rs-app-shell-wash-height: var(--rs-width-sm);
+  --rs-app-shell-wash-opacity: var(--rs-opacity-40);
+  --rs-search-max-width: var(--rs-width-md);
+  --rs-search-radius: var(--rs-radius-full);
+  --rs-rail-width: var(--rs-width-3xs);
+  --rs-rail-chip-width: var(--rs-size-2xl);
+  --rs-rail-chip-radius: var(--rs-radius-lg);
+  --rs-tab-bar-item-height: var(--rs-size-2xl);
+  --rs-stat-padding: var(--rs-space-md);
+  --rs-notifications-width: var(--rs-width-md);
+  --rs-notifications-list-max-height: var(--rs-width-md);
+  --rs-theme-picker-width: var(--rs-width-md);
+  --rs-theme-picker-radius: var(--rs-radius-md);
+  --rs-theme-picker-edge-color: var(
+    --rs-color-black-a10
+  ); /** Keeps a pale theme's edge visible */
+  --rs-segmented-radius: var(--rs-radius-full);
+  --rs-color-text-link: var(--rs-color-interactive-primary); /** Links */
+  --rs-color-focus: var(
+    --rs-color-interactive-primary
+  ); /** The focus ring, on every control */
+  --rs-alert-info-bg: var(--rs-color-status-info-bg);
+  --rs-alert-info-text: var(--rs-color-status-info-text);
+  --rs-alert-success-bg: var(--rs-color-status-success-bg);
+  --rs-alert-success-text: var(--rs-color-status-success-text);
+  --rs-alert-warning-bg: var(--rs-color-status-warning-bg);
+  --rs-alert-warning-text: var(--rs-color-status-warning-text);
+  --rs-alert-danger-bg: var(--rs-color-status-danger-bg);
+  --rs-alert-danger-text: var(--rs-color-status-danger-text);
+  --rs-alert-neutral-bg: var(--rs-color-status-neutral-bg);
+  --rs-alert-neutral-text: var(--rs-color-status-neutral-text);
   --rs-app-logo-color: var(--rs-color-text-strong);
+  --rs-avatar-bg: var(--rs-color-status-neutral-bg);
+  --rs-avatar-text: var(--rs-color-status-neutral-text);
+  --rs-badge-count-bg: var(--rs-color-interactive-accent);
+  --rs-badge-count-text: var(--rs-color-text-on-accent);
   --rs-breadcrumb-link-color: var(--rs-color-text-subtle);
-  --rs-breadcrumb-link-color-hover: var(--rs-color-interactive-accent);
+  --rs-breadcrumb-link-color-hover: var(--rs-color-text-strong);
   --rs-btn-primary-bg: var(--rs-color-interactive-accent);
   --rs-btn-primary-bg-hover: var(--rs-color-interactive-accent-hover);
-  --rs-btn-primary-text: var(--rs-color-text-inverse);
-  --rs-btn-primary-stroke-border-color: var(--rs-color-interactive-accent);
+  --rs-btn-primary-text: var(--rs-color-text-on-accent);
+  --rs-btn-primary-stroke-border-color: var(
+    --rs-color-surface-accent-subtle-hover
+  );
+  --rs-btn-primary-stroke-border-color-hover: var(
+    --rs-color-surface-accent-subtle-hover
+  );
   --rs-btn-primary-stroke-bg-hover: var(--rs-color-surface-accent-subtle);
   --rs-btn-primary-stroke-text: var(--rs-color-text-accent);
   --rs-btn-secondary-bg: var(--rs-color-interactive-primary);
   --rs-btn-secondary-bg-hover: var(--rs-color-interactive-primary-hover);
-  --rs-btn-secondary-text: var(--rs-color-text-inverse);
-  --rs-btn-secondary-stroke-border-color: var(--rs-color-interactive-primary);
-  --rs-btn-secondary-stroke-border-color-hover: var(
-    --rs-color-interactive-primary-hover
-  );
-  --rs-btn-secondary-stroke-bg-hover: var(--rs-color-surface-primary-subtle);
+  --rs-btn-secondary-text: var(--rs-color-text-on-primary);
+  --rs-btn-secondary-stroke-border-color: var(--rs-color-border-default);
+  --rs-btn-secondary-stroke-border-color-hover: var(--rs-color-border-default);
+  --rs-btn-secondary-stroke-bg-hover: var(--rs-color-surface-hover-overlay);
   --rs-btn-secondary-stroke-text: var(--rs-color-interactive-primary);
-  --rs-combobox-popup-bg: var(--rs-color-surface-raised);
+  --rs-btn-primary-bg-active: var(--rs-color-interactive-accent-active);
+  --rs-btn-secondary-bg-active: var(--rs-color-interactive-primary-active);
+  --rs-btn-ghost-text: var(--rs-color-text-strong);
+  --rs-btn-ghost-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-btn-danger-bg: var(--rs-color-interactive-danger);
+  --rs-btn-danger-bg-hover: var(--rs-color-interactive-danger-hover);
+  --rs-btn-danger-bg-active: var(--rs-color-interactive-danger-active);
+  --rs-btn-danger-text: var(--rs-color-text-on-danger);
+  --rs-calendar-day-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-calendar-day-bg-selected: var(--rs-color-interactive-primary);
+  --rs-calendar-day-text-selected: var(--rs-color-text-on-primary);
+  --rs-calendar-today-border-color: var(--rs-color-border-accent);
+  --rs-card-bg: var(--rs-color-surface-raised);
+  --rs-card-shadow: var(--rs-shadow-raised);
+  --rs-card-shadow-hover: var(--rs-shadow-raised-hover);
+  --rs-combobox-popup-shadow: var(--rs-shadow-overlay);
   --rs-combobox-option-bg-hover: var(--rs-color-surface-hover);
   --rs-combobox-option-check-color: var(--rs-color-interactive-primary);
   --rs-copy-link-color: var(--rs-color-text-strong);
   --rs-copy-link-color-hover: var(--rs-color-interactive-accent);
-  --rs-form-field-border-color: var(--rs-color-border-default);
+  --rs-detail-list-bg: var(--rs-color-surface-group);
+  --rs-detail-list-border-color: var(--rs-color-border-default);
+  --rs-detail-list-warning-text: var(--rs-color-status-warning-text);
+  --rs-dialog-shadow: var(--rs-shadow-overlay);
+  --rs-dialog-backdrop-bg: var(--rs-color-surface-scrim);
+  --rs-form-field-border-color: var(--rs-color-border-control);
   --rs-form-field-border-color-hover: var(--rs-color-border-strong);
-  --rs-form-field-border-color-focus: var(--rs-color-focus);
+  --rs-form-field-border-color-error: var(--rs-color-status-danger-text);
   --rs-form-field-placeholder-color: var(--rs-color-text-subtle);
   --rs-form-field-text-color: var(--rs-color-text-strong);
   --rs-form-label-required-color: var(--rs-color-status-danger-text);
-  --rs-form-select-icon-color: var(--rs-color-interactive-accent);
+  --rs-form-select-icon-color: var(--rs-color-text-subtle);
   --rs-form-hint-color: var(--rs-color-text-default);
   --rs-form-error-text: var(--rs-color-text-inverse);
+  --rs-form-field-bg: var(--rs-color-surface-raised);
+  --rs-login-bg: var(--rs-color-interactive-primary);
+  --rs-menu-item-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-menu-danger-text: var(--rs-color-status-danger-text);
+  --rs-menu-danger-bg-hover: var(--rs-color-status-danger-bg);
   --rs-nav-link-color: var(--rs-color-text-default);
   --rs-nav-link-color-hover: var(--rs-color-text-strong);
   --rs-nav-link-color-active: var(--rs-color-text-strong);
-  --rs-nav-link-bg-hover: var(--rs-color-surface-hover);
-  --rs-nav-link-bg-active: var(--rs-color-surface-selected);
+  --rs-nav-link-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-nav-link-bg-active: var(--rs-color-surface-raised);
   --rs-nav-link-icon-color: var(--rs-color-interactive-primary);
-  --rs-nav-link-icon-color-active: var(--rs-color-interactive-accent);
+  --rs-nav-link-icon-color-active: var(--rs-color-text-link-accent);
   --rs-nav-cta-bg: var(--rs-color-surface-accent-subtle);
+  --rs-nav-cta-bg-hover: var(--rs-color-surface-accent-subtle-hover);
   --rs-nav-cta-text: var(--rs-color-text-accent);
+  --rs-popover-shadow: var(--rs-shadow-overlay);
+  --rs-progress-track-bg: var(--rs-color-surface-track);
+  --rs-progress-bar-bg: var(--rs-color-interactive-primary);
+  --rs-skeleton-bg: var(--rs-color-surface-track);
+  --rs-switch-track-bg: var(--rs-color-interactive-off);
+  --rs-switch-track-bg-on: var(--rs-color-interactive-primary);
   --rs-table-header-color: var(--rs-color-text-subtle);
-  --rs-table-link-color: var(--rs-color-interactive-primary);
-  --rs-table-link-color-hover: var(--rs-color-interactive-accent);
+  --rs-table-link-color-hover: var(--rs-color-text-link-accent);
   --rs-table-overflow-fade-color: var(--rs-color-surface-raised);
-  --rs-text-btn-primary-text: var(--rs-color-interactive-accent);
-  --rs-text-btn-secondary-text: var(--rs-color-interactive-primary);
+  --rs-table-border-color: var(--rs-color-border-default);
+  --rs-table-row-bg-hover: var(--rs-color-surface-hover);
+  --rs-table-row-bg-selected: var(--rs-color-surface-selected);
+  --rs-tabs-track-bg: var(--rs-color-surface-hover-overlay);
+  --rs-tabs-tab-bg-selected: var(--rs-color-surface-raised);
+  --rs-tabs-tab-shadow-selected: var(--rs-shadow-raised);
+  --rs-text-btn-primary-text: var(--rs-color-text-link-accent);
+  --rs-toast-shadow: var(--rs-shadow-overlay);
+  --rs-tooltip-text: var(--rs-color-surface-raised);
   --rs-user-img-bg: var(--rs-color-surface-page);
+  --rs-toolbar-shadow: var(--rs-shadow-glass);
+  --rs-app-shell-main-bg: var(--rs-color-surface-page);
+  --rs-app-shell-main-shadow: var(--rs-shadow-raised);
+  --rs-search-icon-color: var(--rs-color-text-subtle);
+  --rs-rail-link-color: var(--rs-color-text-default);
+  --rs-rail-link-color-active: var(--rs-color-text-strong);
+  --rs-rail-chip-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-rail-chip-bg-active: var(--rs-color-text-strong);
+  --rs-rail-chip-icon-active: var(--rs-color-surface-raised);
+  --rs-tab-bar-shadow: var(--rs-shadow-glass);
+  --rs-tab-bar-item-bg-active: var(--rs-color-surface-hover-overlay);
+  --rs-stat-warning-text: var(--rs-color-status-warning-text);
+  --rs-stat-danger-text: var(--rs-color-status-danger-text);
+  --rs-notifications-item-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-notifications-unread-color: var(
+    --rs-color-interactive-accent
+  ); /** The dot on one that hasn't been read */
+  --rs-notifications-icon-bg: var(--rs-color-surface-group);
+  --rs-notifications-icon-color: var(--rs-color-text-default);
+  --rs-theme-picker-option-bg-hover: var(--rs-color-surface-hover-overlay);
+  --rs-segmented-track-bg: var(--rs-color-surface-hover-overlay);
+  --rs-segmented-option-bg-selected: var(--rs-color-surface-raised);
+  --rs-segmented-option-shadow-selected: var(--rs-shadow-raised);
+  --rs-form-field-border-color-focus: var(--rs-color-focus);
+  --rs-link-color: var(--rs-color-text-link);
+  --rs-table-link-color: var(--rs-color-text-link);
+  --rs-text-btn-secondary-text: var(--rs-color-text-link);
+  --rs-theme-picker-ring-color: var(
+    --rs-color-focus
+  ); /** Round the theme that's chosen */
 }
