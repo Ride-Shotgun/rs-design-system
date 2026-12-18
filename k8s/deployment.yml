@@ -1,0 +1,100 @@
+# The released Storybook. docker-release.yml writes the image version.
+# Internal only: don't give this address a public hostname, there is no login.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rs-design-system
+  namespace: rs
+  labels:
+    app.kubernetes.io/name: rs-design-system
+    app.kubernetes.io/component: frontend
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rs-design-system
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rs-design-system
+        app.kubernetes.io/component: frontend
+    spec:
+      terminationGracePeriodSeconds: 30
+      imagePullSecrets:
+        - name: private-docker-hub
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: rs-design-system
+          image: rideshotgun/rs-design-system:1.0.0
+          imagePullPolicy: Always
+          ports:
+            - name: web
+              containerPort: 8080
+              protocol: TCP
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Mi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rs-design-system
+  namespace: rs
+  labels:
+    app.kubernetes.io/name: rs-design-system
+    app.kubernetes.io/component: frontend
+spec:
+  selector:
+    app.kubernetes.io/name: rs-design-system
+  ports:
+    - name: http
+      port: 80
+      targetPort: web
+      protocol: TCP
+  type: LoadBalancer
+  loadBalancerIP: 192.168.7.177

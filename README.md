@@ -50,3 +50,18 @@ The tests need their browsers once: `npx playwright install`.
 When a screenshot test fails, look at the report it opens. If the change is one
 you meant, save the new pictures with `npm run test:visual:update` and commit
 them. Each operating system has its own set.
+
+## Where Storybook runs
+
+In Kubernetes, at internal addresses only. There is no login, so don't give
+either one a public hostname.
+
+| Version  | Address                | Updates when                                      | ArgoCD reads                     |
+| -------- | ---------------------- | ------------------------------------------------- | -------------------------------- |
+| Dev      | `http://192.168.7.176` | `dev_version` in `.release.yaml` changes on `dev` | Branch `deploy-dev`, `k8s/dev`   |
+| Released | `http://192.168.7.177` | `version` in `.release.yaml` changes on `main`    | Branch `main`, `k8s` (top level) |
+
+Merging `dev` into `main` releases nothing until `version` changes too. The
+release workflow then updates the version everywhere else.
+
+`deploy-dev` is written by the workflow. Don't commit to it.

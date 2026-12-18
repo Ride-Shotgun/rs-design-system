@@ -1,0 +1,20 @@
+# Markdown is only ignored in the root: the .md files in src are shown in Storybook
+*.md
+.env*
+*.log
+.git
+.gitignore
+.github
+.husky
+.claude
+.vscode
+node_modules
+dist
+storybook-static
+tests
+test-results
+playwright-report
+k8s
+Dockerfile
+.dockerignore
+.release.yaml

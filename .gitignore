@@ -42,3 +42,9 @@ storybook-static/
 # Playwright
 test-results/
 playwright-report/
+
+#RS
+**/.old
+**/.temp
+**/.dev
+**/secrets
