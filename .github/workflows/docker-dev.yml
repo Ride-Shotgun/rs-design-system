@@ -1,0 +1,95 @@
+name: Deploy dev
+
+# Change `dev_version` in .release.yaml on dev to deploy it:
+#   1. the image is built and pushed as :dev-<dev_version>;
+#   2. k8s/dev/deployment.yml, naming that image, is committed to the
+#      `deploy-dev` branch, which ArgoCD deploys.
+# Nothing is committed to `dev` itself, so nobody has to pull after a push.
+# Releases from main use `version`: see docker-release.yml.
+on:
+  push:
+    branches: [dev]
+    paths: [".release.yaml"]
+
+permissions:
+  contents: write
+
+# A newer push replaces a build that's still running
+concurrency:
+  group: deploy-dev
+  cancel-in-progress: true
+
+env:
+  IMAGE: ${{ vars.DOCKERHUB_NAMESPACE || 'rideshotgun' }}/rs-design-system
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # .release.yaml also changes for a release, which leaves dev as it is
+      - name: Check whether dev_version is already deployed
+        id: check
+        run: |
+          version=$(yq -r '.dev_version' .release.yaml)
+          if ! echo "$version" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Error: dev_version '$version' is not MAJOR.MINOR.PATCH"
+            exit 1
+          fi
+          tag="dev-$version"
+          echo "TAG=$tag" >> "$GITHUB_ENV"
+
+          if git ls-remote --exit-code origin refs/heads/deploy-dev; then
+            git fetch --depth=1 origin deploy-dev
+            if git show FETCH_HEAD:k8s/dev/deployment.yml | grep -q "image: ${IMAGE}:${tag}$"; then
+              echo "$tag is already deployed. Skipping."
+              echo "deploy=false" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+          fi
+          echo "deploy=true" >> "$GITHUB_OUTPUT"
+
+      - uses: docker/setup-buildx-action@v3
+        if: steps.check.outputs.deploy == 'true'
+      - uses: docker/login-action@v3
+        if: steps.check.outputs.deploy == 'true'
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+      - uses: docker/build-push-action@v6
+        if: steps.check.outputs.deploy == 'true'
+        with:
+          context: .
+          push: true
+          tags: ${{ env.IMAGE }}:${{ env.TAG }}
+          labels: |
+            org.opencontainers.image.version=${{ env.TAG }}
+            org.opencontainers.image.revision=${{ github.sha }}
+            org.opencontainers.image.source=${{ github.server_url }}/${{ github.repository }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+      # Only once the image is on Docker Hub: from here on ArgoCD may pull it.
+      - name: Commit the manifest to deploy-dev
+        if: steps.check.outputs.deploy == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          sed -i -E "s|(image: ).*|\1${IMAGE}:${TAG}|" k8s/dev/deployment.yml
+          grep -q "image: ${IMAGE}:${TAG}$" k8s/dev/deployment.yml
+
+          # An index of its own, so the commit holds the manifest and nothing else
+          export GIT_INDEX_FILE="$RUNNER_TEMP/deploy-dev-index"
+          git add k8s/dev/deployment.yml
+          tree=$(git write-tree)
+
+          # On top of the previous deploy, if there is one
+          parent=()
+          if git ls-remote --exit-code origin refs/heads/deploy-dev; then
+            git fetch --depth=1 origin deploy-dev
+            parent=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          commit=$(git commit-tree "$tree" "${parent[@]}" -m "Deploy ${TAG}")
+          git push origin "$commit:refs/heads/deploy-dev"
