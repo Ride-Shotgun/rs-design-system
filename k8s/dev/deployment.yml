@@ -1,0 +1,101 @@
+# The dev Storybook, built from the `dev` branch. ArgoCD reads this file from
+# the `deploy-dev` branch, where docker-dev.yml has filled in the image tag.
+# Internal only: don't give this address a public hostname, there is no login.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rs-design-system-dev
+  namespace: rs
+  labels:
+    app.kubernetes.io/name: rs-design-system-dev
+    app.kubernetes.io/component: frontend
+spec:
+  replicas: 1
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxUnavailable: 0
+      maxSurge: 1
+  revisionHistoryLimit: 5
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rs-design-system-dev
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rs-design-system-dev
+        app.kubernetes.io/component: frontend
+    spec:
+      terminationGracePeriodSeconds: 30
+      imagePullSecrets:
+        - name: private-docker-hub
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: rs-design-system-dev
+          image: rideshotgun/rs-design-system:dev-0.0.0
+          imagePullPolicy: Always
+          ports:
+            - name: web
+              containerPort: 8080
+              protocol: TCP
+          lifecycle:
+            preStop:
+              exec:
+                command: ["sleep", "5"]
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 10
+            timeoutSeconds: 3
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: web
+            periodSeconds: 30
+            timeoutSeconds: 5
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: 10m
+              memory: 32Mi
+            limits:
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop:
+                - ALL
+          volumeMounts:
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 32Mi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: rs-design-system-dev
+  namespace: rs
+  labels:
+    app.kubernetes.io/name: rs-design-system-dev
+    app.kubernetes.io/component: frontend
+spec:
+  selector:
+    app.kubernetes.io/name: rs-design-system-dev
+  ports:
+    - name: http
+      port: 80
+      targetPort: web
+      protocol: TCP
+  type: LoadBalancer
+  loadBalancerIP: 192.168.7.176
