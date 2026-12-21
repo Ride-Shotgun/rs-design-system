@@ -14,7 +14,7 @@ const toElement = () => {
   return template.content.firstElementChild
 }
 
-const render = ({ state, value }) => {
+const render = ({ state, value, disabled }) => {
   const el = toElement()
   const input = el.querySelector(".combobox__input")
   const popup = el.querySelector(".combobox__popup")
@@ -23,6 +23,8 @@ const render = ({ state, value }) => {
 
   // Set the attribute (not the property) so it shows in "Show code"
   if (value) input.setAttribute("value", value)
+
+  if (disabled) input.setAttribute("disabled", "")
 
   if (state !== "closed") {
     input.setAttribute("aria-expanded", "true")
@@ -77,10 +79,12 @@ export default {
       description: "Text typed into the input.",
       control: "text",
     },
+    disabled: { control: "boolean" },
   },
   args: {
     state: "open",
     value: "",
+    disabled: false,
   },
 }
 
@@ -93,6 +97,7 @@ export const Interactive = {
   argTypes: {
     state: { table: { disable: true } },
     value: { table: { disable: true } },
+    disabled: { table: { disable: true } },
   },
 }
 
@@ -104,4 +109,8 @@ export const Closed = {
 
 export const NoResults = {
   args: { state: "empty", value: "Zzz" },
+}
+
+export const Disabled = {
+  args: { state: "closed", disabled: true },
 }

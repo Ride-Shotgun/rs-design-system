@@ -1,6 +1,6 @@
 /*
- * Base for every text-entry control: border, type and the hover, error
- * and focus states. Use it alongside the control's own class, which adds
+ * Base for every text-entry control: border, type and the hover, error,
+ * focus and disabled states. Use it alongside the control's own class, which adds
  * only what's different (height, padding, line height):
  *
  *   <input class="form-field text-input">
@@ -42,4 +42,20 @@
   border-color: var(--rs-form-field-border-color-focus);
   outline: var(--rs-form-field-border-width) solid
     var(--rs-form-field-border-color-focus);
+}
+
+/* Last, so it overrides the hover and error states */
+
+.form-field:disabled {
+  background-color: var(--rs-color-surface-disabled);
+  border-color: var(--rs-color-border-disabled);
+  opacity: 1; /* iOS Safari fades disabled fields */
+
+  color: var(--rs-color-text-disabled);
+
+  cursor: not-allowed;
+}
+
+.form-field:disabled::placeholder {
+  color: var(--rs-color-text-disabled);
 }

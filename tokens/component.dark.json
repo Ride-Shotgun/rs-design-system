@@ -40,9 +40,9 @@
     }
   },
   "table": {
-    "header-color": {
+    "sort-icon-color-sorted": {
       "$type": "color",
-      "$value": "{color.text.default}"
+      "$value": "{color.text.strong}"
     },
     "link-color": {
       "$type": "color",

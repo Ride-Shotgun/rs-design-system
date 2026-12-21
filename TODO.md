@@ -53,17 +53,51 @@ dropdown (the popup list) was put together without a design.
   - [ ] **No results message**: currently small text in the hint colour.
   - [ ] **Maximum height**: the list scrolls past `15rem`; confirm.
   - [ ] **Dark mode**: check every part above in the dark theme.
-- [ ] **Test the behaviour** (`combobox.js`, the Interactive story) with
-      a keyboard, a mouse and a screen reader (VoiceOver, NVDA). It
-      hasn't been tested in a browser yet.
-- [ ] **Z-index for popups**: there's no token between `--rs-z-nav` (10)
-      and `--rs-z-modal` (20), so the popup has no z-index and may sit
-      under later positioned content. Add a `--rs-z-dropdown` (or
-      similar) token.
+- [ ] **Test the behaviour** (`combobox.js`, the Interactive story).
+      Accessibility checks come after the design system's framework is in
+      place.
+  - [x] **Mouse**: clicking into the input toggles the dropdown.
+  - [ ] **Keyboard**
+  - [ ] **Screen reader** (VoiceOver, NVDA)
+- [x] **Z-index for popups**: the popup uses `--rs-z-dropdown` (15), between
+      `--rs-z-nav` (10) and `--rs-z-modal` (20).
 - [ ] **Client initials badge**: the reference design shows a coloured
       circle with initials before each option. That's a separate
       component with no design or colour tokens yet; options can hold it
       once it exists.
+
+### Tag — `src/components/tag/`
+
+- [ ] **Long code tags**: tags don't wrap or shorten, so a long service name
+      can overflow a narrow space. Decide how to shorten them; the end is
+      the part that differs, so it should stay visible.
+
+### Table — `src/components/table/`
+
+- [ ] **Bulk actions**: what people can do with the ticked rows, and
+      whether that needs a "3 selected" bar.
+- [ ] **Favourite star**: left out for now. Needs a design, including hover and
+      "is a favourite" states.
+- [ ] **Row actions**: a "…" button and menu at the end of each row. Needs
+      a Menu component.
+- [ ] **Person cell**: photo, name and email. Needs an Avatar component.
+- [ ] **Empty and loading states**, and page controls for long lists.
+
+### Info table — `src/components/info-table/`
+
+- [ ] **Hide empty fields**: a button to show or hide rows without a value.
+- [ ] **Drawer**: the panel this will often sit in. Needs its own component.
+
+### Colours
+
+- [ ] **Project status colours**: matched to the general status colours by
+      meaning, as the original values weren't available. Confirm each one,
+      especially Cancelled, which is the same red as Archive failed. The
+      mapping is in `src/components/status/status.css`.
+- [ ] **Secondary stroke border in dark mode**: dark blue on near-black, so
+      it's hard to see. Affects every `.btn--secondary-stroke`, including
+      the filters in **Patterns › Active Filters**. Needs a dark value for
+      `--rs-btn-secondary-stroke-border-color` and its hover.
 
 ## Not designed yet
 
@@ -76,11 +110,12 @@ yet.
       **Patterns › Form** (`src/patterns/form/`) is provisional; review.
 - [ ] **Form width**: fields fill their container, which is very wide on
       large screens. Decide on a maximum width for forms.
-- [ ] **Disabled and read-only states** for every field, checkbox and
-      radio. There are no disabled tokens (colour or opacity) yet.
+- [ ] **Review the disabled state**: fields, checkboxes, radios and buttons
+      use provisional greys (`--rs-color-surface-disabled`,
+      `--rs-color-text-disabled`, `--rs-color-border-disabled`). Check both
+      themes.
+- [ ] **Read-only state** for fields.
 - [ ] **Toggle switch** for on/off settings.
-- [ ] **Indeterminate checkbox**: the "some selected" state, for "select
-      all" above a table.
 - [ ] **File upload**: the native input looks very different in each
       browser.
 - [ ] **Input prefix and suffix**: units or currency inside the field
@@ -97,5 +132,5 @@ yet.
       `interactive-accent` (pink) as the nearest match to the reference's
       `hsl(1, 100%, 69%)`; confirm.
 - [ ] **`--rs-color-text-subtle` contrast**: fails WCAG AA for small text
-      in light mode, and is used for placeholders, breadcrumb links and table
-      headers.
+      in light mode, and is used for placeholders and breadcrumb
+      links.

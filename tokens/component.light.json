@@ -134,7 +134,7 @@
     },
     "field-border-color-error": {
       "$type": "color",
-      "$value": "{color.red.700}"
+      "$value": "{color.border.danger}"
     },
     "field-placeholder-color": {
       "$type": "color",
@@ -178,7 +178,7 @@
     },
     "error-bg": {
       "$type": "color",
-      "$value": "{color.red.700}"
+      "$value": "{color.surface.danger}"
     },
     "error-text": {
       "$type": "color",
@@ -240,9 +240,41 @@
     }
   },
   "table": {
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.default}"
+    },
+    "title-color-hover": {
+      "$type": "color",
+      "$value": "{color.text.strong}"
+    },
+    "header-bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
     "header-color": {
       "$type": "color",
-      "$value": "{color.text.subtle}"
+      "$value": "{color.text.default}"
+    },
+    "sort-icon-color": {
+      "$type": "color",
+      "$value": "{color.interactive.accent}"
+    },
+    "sort-icon-color-sorted": {
+      "$type": "color",
+      "$value": "{color.interactive.primary}"
+    },
+    "row-bg-hover": {
+      "$type": "color",
+      "$value": "{color.surface.hover}"
+    },
+    "row-bg-selected": {
+      "$type": "color",
+      "$value": "{color.surface.selected}"
     },
     "link-color": {
       "$type": "color",
@@ -263,6 +295,24 @@
     "overflow-shadow-color": {
       "$type": "color",
       "$value": "{color.black-a25}"
+    }
+  },
+  "tag": {
+    "height": {
+      "$type": "dimension",
+      "$value": "{space.lg}"
+    },
+    "bg": {
+      "$type": "color",
+      "$value": "{color.surface.raised}"
+    },
+    "border-color": {
+      "$type": "color",
+      "$value": "{color.border.default}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{color.text.default}"
     }
   },
   "text-btn": {

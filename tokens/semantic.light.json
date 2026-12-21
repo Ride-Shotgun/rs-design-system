@@ -24,6 +24,14 @@
       "accent-subtle": {
         "$type": "color",
         "$value": "{color.pink.50}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.200}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.700}"
       }
     },
     "text": {
@@ -46,6 +54,10 @@
       "accent": {
         "$type": "color",
         "$value": "{color.pink.600}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.500}"
       }
     },
     "border": {
@@ -56,6 +68,14 @@
       "strong": {
         "$type": "color",
         "$value": "{color.grey.500}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.300}"
+      },
+      "danger": {
+        "$type": "color",
+        "$value": "{color.red.700}"
       }
     },
     "interactive": {

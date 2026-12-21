@@ -22,8 +22,8 @@
   right: var(--rs-space-xs);
   translate: 0 -50%;
 
-  width: 1.25rem;
-  height: 1.25rem;
+  width: var(--rs-size-icon-lg);
+  height: var(--rs-size-icon-lg);
 
   background-color: var(--rs-form-select-icon-color);
 
@@ -33,13 +33,17 @@
     center / contain no-repeat;
 }
 
+.select:has(.select__input:disabled)::after {
+  background-color: var(--rs-color-text-disabled);
+}
+
 /* Right padding keeps long option text clear of the chevron */
 
 .select__input {
-  height: 2rem;
+  height: var(--rs-size-control-sm);
   padding: 0 var(--rs-space-xl) 0 var(--rs-space-sm);
 
-  line-height: 2rem;
+  line-height: var(--rs-size-control-sm);
 
   cursor: pointer;
   appearance: none;

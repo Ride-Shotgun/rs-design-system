@@ -1,0 +1,110 @@
+/*
+ * Status pills: three components sharing one shape, dot and set of
+ * colours. Add one modifier to set the colours:
+ *
+ *   .project-status  where a project is in its lifecycle
+ *   .service-status  whether a service is up; always has a dot
+ *   .status          any other state, with the modifier chosen by what
+ *                    the state means; add .status--dot for a dot
+ *
+ *   <span class="project-status project-status--draft">Draft</span>
+ *   <span class="service-status service-status--online">Online</span>
+ *   <span class="status status--success">Active</span>
+ *
+ * The text always names the status, so colour is never the only cue.
+ * Without a modifier, a pill falls back to the muted colours. Middle
+ * alignment keeps pills with and without a dot level.
+ */
+
+.status,
+.project-status,
+.service-status {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+
+  background-color: var(--rs-color-status-muted-bg);
+  border-radius: var(--rs-radius-md);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-bold);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-status-muted-text);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+/* Dot: sized from the text and takes its colour */
+
+.status--dot::before,
+.service-status::before {
+  content: "";
+
+  flex-shrink: 0;
+  width: 0.5em;
+  height: 0.5em;
+
+  background-color: currentColor;
+  border-radius: var(--rs-radius-xs);
+}
+
+/*
+ * Colours: each project and service status is listed with the general
+ * status whose colours it uses. To recolour one, move its selector.
+ */
+
+.status--neutral,
+.project-status--draft {
+  background-color: var(--rs-color-status-neutral-bg);
+
+  color: var(--rs-color-status-neutral-text);
+}
+
+.status--info,
+.project-status--production {
+  background-color: var(--rs-color-status-info-bg);
+
+  color: var(--rs-color-status-info-text);
+}
+
+.status--success,
+.project-status--complete,
+.service-status--online {
+  background-color: var(--rs-color-status-success-bg);
+
+  color: var(--rs-color-status-success-text);
+}
+
+.status--warning,
+.project-status--archiving,
+.service-status--degraded {
+  background-color: var(--rs-color-status-warning-bg);
+
+  color: var(--rs-color-status-warning-text);
+}
+
+.status--danger,
+.project-status--archive-failed,
+.project-status--cancelled,
+.service-status--offline {
+  background-color: var(--rs-color-status-danger-bg);
+
+  color: var(--rs-color-status-danger-text);
+}
+
+.status--discovery,
+.project-status--pre-production {
+  background-color: var(--rs-color-status-discovery-bg);
+
+  color: var(--rs-color-status-discovery-text);
+}
+
+.status--muted,
+.project-status--auto-archived,
+.project-status--archived {
+  background-color: var(--rs-color-status-muted-bg);
+
+  color: var(--rs-color-status-muted-text);
+}

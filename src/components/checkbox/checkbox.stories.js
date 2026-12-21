@@ -4,7 +4,7 @@
 // result for copying.
 import checkbox from "./checkbox.html?raw"
 
-const render = ({ label, checked, error }) => {
+const render = ({ label, checked, error, disabled }) => {
   const template = document.createElement("template")
   template.innerHTML = checkbox.trim()
   const el = template.content.firstElementChild
@@ -18,6 +18,8 @@ const render = ({ label, checked, error }) => {
     input.setAttribute("aria-invalid", "true")
   }
 
+  if (disabled) input.setAttribute("disabled", "")
+
   return el.outerHTML
 }
 
@@ -29,11 +31,13 @@ export default {
     label: { control: "text" },
     checked: { control: "boolean" },
     error: { control: "boolean" },
+    disabled: { control: "boolean" },
   },
   args: {
     label: "Checkbox label",
     checked: false,
     error: false,
+    disabled: false,
   },
 }
 
@@ -46,4 +50,23 @@ export const Checked = {
 // Not named Error, which would shadow the global Error constructor
 export const WithError = {
   args: { error: true },
+}
+
+export const Disabled = {
+  args: { disabled: true },
+}
+
+export const DisabledChecked = {
+  args: { checked: true, disabled: true },
+}
+
+// Only JavaScript can set this state, so it returns a live element
+export const Indeterminate = {
+  render: (args) => {
+    const template = document.createElement("template")
+    template.innerHTML = render(args)
+    const el = template.content.firstElementChild
+    el.querySelector(".checkbox__input").indeterminate = true
+    return el
+  },
 }

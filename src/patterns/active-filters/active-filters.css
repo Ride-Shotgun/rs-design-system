@@ -1,0 +1,22 @@
+/*
+ * Pattern: the filters applied to a list, each removed by clicking it.
+ * Owns layout only: every filter is a small .btn--secondary-stroke and
+ * "Clear all" is a .text-btn, so both keep their own component styles.
+ *
+ *   - The whole button removes the filter. The cross is decorative.
+ *   - Text is "Group: Value", so each filter makes sense on its own.
+ *   - The aria-label adds "Remove filter" in front of the same text.
+ *   - Show "Clear all" when there are two or more filters.
+ *   - Remove the whole group when no filters are left.
+ *
+ * Removing a filter is up to the page. Afterwards, move focus to the next
+ * filter, or the previous one if it was last. If none are left, move it
+ * to the results, so keyboard users don't lose their place.
+ */
+
+.active-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rs-space-sm);
+}

@@ -18,36 +18,36 @@
 
 .btn--sm {
   font-size: var(--rs-font-size-sm);
-  line-height: 2rem;
+  line-height: var(--rs-size-control-sm);
 }
 
 .btn--icon-sm {
   display: grid;
   place-items: center;
-  width: 2rem;
+  width: var(--rs-size-control-sm);
 }
 
 .btn--sm,
 .btn--icon-sm {
-  height: 2rem;
+  height: var(--rs-size-control-sm);
 
   border-radius: var(--rs-radius-xs);
 }
 
 .btn--lg {
   font-size: var(--rs-font-size-md);
-  line-height: 2.5rem;
+  line-height: var(--rs-size-control-md);
 }
 
 .btn--icon-lg {
   display: grid;
   place-items: center;
-  width: 2.5rem;
+  width: var(--rs-size-control-md);
 }
 
 .btn--lg,
 .btn--icon-lg {
-  height: 2.5rem;
+  height: var(--rs-size-control-md);
 
   border-radius: var(--rs-radius-sm);
 }
@@ -98,4 +98,27 @@
     background-color: var(--rs-btn-secondary-stroke-bg-hover);
     border-color: var(--rs-btn-secondary-stroke-border-color-hover);
   }
+}
+
+/*
+ * Disabled: use the disabled attribute on a <button>. A link can't be
+ * disabled, so give it aria-disabled="true" and remove its href. Last in
+ * the file so it overrides the variants and their hover states.
+ */
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  background-color: var(--rs-color-surface-disabled);
+  border-color: var(--rs-color-border-disabled);
+
+  color: var(--rs-color-text-disabled);
+
+  cursor: not-allowed;
+}
+
+.btn--primary-stroke:disabled,
+.btn--primary-stroke[aria-disabled="true"],
+.btn--secondary-stroke:disabled,
+.btn--secondary-stroke[aria-disabled="true"] {
+  background: none;
 }

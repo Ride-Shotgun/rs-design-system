@@ -1,0 +1,255 @@
+/*
+ * Table: rows of data that scroll sideways when the columns don't fit.
+ * Sorting and selecting rows are optional; the behaviour for both, and
+ * for clickable rows, comes from table.js (initTable / initTables).
+ *
+ *   .table                    the wrapper, which scrolls
+ *   .table__table             the <table>
+ *   .table__heading           a column's <th>
+ *   .table__sort              <button> inside a heading that can be sorted
+ *   .table__row               a <tr> in the body
+ *   .table__cell              a <td>
+ *   .table__link              the row's link; clicking the row follows it
+ *   .table__detail            smaller second line under a title
+ *   .table__thumbnail         frame for a small preview, any shape of image
+ *   .table__thumbnail-image   the <img>, shown whole rather than cropped
+ *   .table__thumbnail-icon    <svg> to show instead when there's no image
+ *   .table__status            added to a status pill to fill its column
+ *
+ * Modifiers:
+ *   __heading--control and __cell--control  narrow column for a checkbox
+ *   __heading--thumbnail and __cell--thumbnail  column for a thumbnail
+ *   __heading--center                       centred heading
+ *   __cell--title                           the text that names the row
+ *
+ * Columns have a fixed layout: set each one's width on its heading, and
+ * columns without one share what's left. Text that doesn't fit is cut off
+ * with an ellipsis.
+ *
+ * Styling follows real state, so it can't disagree with it: the sorted
+ * column is the one with aria-sort, and a selected row is one whose
+ * checkbox is ticked.
+ */
+
+/*
+ * Shadows show at an edge when there's more to scroll to. The fades move
+ * with the content and cover the shadows at each end.
+ */
+
+.table {
+  padding: 0 var(--rs-space-gutter);
+
+  background:
+    linear-gradient(
+        to right,
+        var(--rs-table-overflow-fade-color) 40%,
+        transparent
+      )
+      left / var(--rs-space-xl) 100% no-repeat local,
+    linear-gradient(
+        to left,
+        var(--rs-table-overflow-fade-color) 40%,
+        transparent
+      )
+      right / var(--rs-space-xl) 100% no-repeat local,
+    radial-gradient(
+        farthest-side at 0 50%,
+        var(--rs-table-overflow-shadow-color),
+        transparent
+      )
+      left / var(--rs-space-md) 100% no-repeat scroll,
+    radial-gradient(
+        farthest-side at 100% 50%,
+        var(--rs-table-overflow-shadow-color),
+        transparent
+      )
+      right / var(--rs-space-md) 100% no-repeat scroll,
+    var(--rs-table-overflow-fade-color);
+
+  overflow-x: auto;
+}
+
+.table__table {
+  width: 100%;
+  min-width: 960px;
+
+  border-collapse: collapse;
+
+  font-size: var(--rs-font-size-sm);
+  color: var(--rs-table-text);
+  text-align: left;
+
+  table-layout: fixed;
+}
+
+/* Headings */
+
+.table__heading {
+  padding: 0 var(--rs-space-sm) var(--rs-space-sm);
+
+  background-color: var(--rs-table-header-bg);
+  border-bottom: var(--rs-border-width-md) solid var(--rs-table-border-color);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-bold);
+  color: var(--rs-table-header-color);
+}
+
+.table__heading--control {
+  width: 45px;
+}
+
+/* The thumbnail's width plus the cell's padding */
+
+.table__heading--thumbnail {
+  width: calc(var(--rs-space-2xl) * 4 / 3 + var(--rs-space-sm) * 2);
+}
+
+.table__heading--center {
+  text-align: center;
+}
+
+.table__heading:has(.table__sort) {
+  cursor: pointer;
+}
+
+.table__sort {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-xs);
+  padding: 0;
+
+  background: none;
+  border: none;
+
+  font-weight: inherit;
+  color: inherit;
+}
+
+/* Chevron: up for descending, down otherwise. The SVG is only a mask
+   shape, its colour comes from the token. */
+
+.table__sort::after {
+  content: "";
+
+  flex-shrink: 0;
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
+
+  background-color: var(--rs-table-sort-icon-color);
+
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12,15.4l-6-6L7.4,8L12,12.6L16.6,8L18,9.4l-6,6Z'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.table__heading[aria-sort] .table__sort::after {
+  background-color: var(--rs-table-sort-icon-color-sorted);
+}
+
+.table__heading[aria-sort="descending"] .table__sort::after {
+  rotate: 180deg;
+}
+
+/* Rows */
+
+.table__row {
+  transition: background-color 0.2s ease-in-out;
+}
+
+.table__row:has(.table__link) {
+  cursor: pointer;
+}
+
+.table__row:hover {
+  background-color: var(--rs-table-row-bg-hover);
+}
+
+.table__row:has(.table__select:checked) {
+  background-color: var(--rs-table-row-bg-selected);
+}
+
+.table__cell {
+  padding: var(--rs-space-sm);
+
+  border-bottom: var(--rs-border-width-sm) solid var(--rs-table-border-color);
+
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: top;
+
+  overflow: hidden;
+}
+
+.table__row:has(.table__thumbnail) .table__cell {
+  vertical-align: middle;
+}
+
+.table__row:last-child .table__cell {
+  border-bottom-width: var(--rs-border-width-md);
+}
+
+.table__cell--title {
+  font-weight: var(--rs-font-weight-bold);
+}
+
+.table__row:hover .table__cell--title {
+  color: var(--rs-table-title-color-hover);
+}
+
+/* Looks like plain text: the whole row shows that it can be clicked */
+
+.table__link {
+  color: inherit;
+  text-decoration: none;
+}
+
+.table__detail {
+  display: block;
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-regular);
+  color: var(--rs-color-text-subtle);
+  text-overflow: ellipsis;
+
+  overflow: hidden;
+}
+
+/* Every frame is the same size, so rows line up whatever the image's shape */
+
+.table__thumbnail {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--rs-space-2xl);
+  aspect-ratio: 4 / 3;
+
+  background-color: var(--rs-color-surface-page);
+  border: var(--rs-border-width-sm) solid var(--rs-table-border-color);
+  border-radius: var(--rs-radius-xs);
+
+  overflow: hidden;
+}
+
+.table__thumbnail-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.table__thumbnail-icon {
+  width: var(--rs-size-icon-lg);
+  height: var(--rs-size-icon-lg);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  color: var(--rs-color-text-subtle);
+}
+
+.table__status {
+  display: flex;
+}

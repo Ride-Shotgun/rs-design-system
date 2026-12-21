@@ -18,13 +18,12 @@
   position: relative;
 }
 
-/* No z-index token for popups yet: see TODO.md */
-
 .combobox__popup {
   position: absolute;
   top: 100%;
   right: 0;
   left: 0;
+  z-index: var(--rs-z-dropdown);
 
   padding: var(--rs-space-xs);
   margin-top: var(--rs-space-xs);
@@ -77,8 +76,8 @@
   content: "";
 
   flex-shrink: 0;
-  width: 1rem;
-  height: 1rem;
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
   margin-left: auto;
 
   background-color: var(--rs-combobox-option-check-color);

@@ -17,8 +17,13 @@
 @import url("./components/select/select.css");
 @import url("./components/combobox/combobox.css");
 @import url("./components/search/search.css");
+@import url("./components/status/status.css");
+@import url("./components/tag/tag.css");
+@import url("./components/table/table.css");
+@import url("./components/info-table/info-table.css");
 
 @import url("./patterns/button-group/button-group.css");
+@import url("./patterns/active-filters/active-filters.css");
 @import url("./patterns/checkbox-group/checkbox-group.css");
 @import url("./patterns/radio-group/radio-group.css");
 @import url("./patterns/form/form.css");

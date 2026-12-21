@@ -7,8 +7,8 @@
  */
 
 .text-input {
-  height: 2rem;
+  height: var(--rs-size-control-sm);
   padding: 0 var(--rs-space-sm);
 
-  line-height: 2rem;
+  line-height: var(--rs-size-control-sm);
 }

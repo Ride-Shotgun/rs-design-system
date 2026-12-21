@@ -209,6 +209,8 @@ export const renderTypography = () => {
 const SCALES = {
   space: (cssVar) =>
     `<span class="rs-docs__bar" style="width: var(${cssVar})"></span>`,
+  size: (cssVar) =>
+    `<span class="rs-docs__bar" style="width: var(${cssVar})"></span>`,
   radius: (cssVar) =>
     `<span class="rs-docs__shape" style="border-radius: var(${cssVar})"></span>`,
   "border-width": (cssVar) =>

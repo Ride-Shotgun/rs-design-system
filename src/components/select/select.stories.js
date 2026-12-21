@@ -4,7 +4,7 @@
 // result for copying.
 import select from "./select.html?raw"
 
-const render = ({ error }) => {
+const render = ({ error, disabled }) => {
   const template = document.createElement("template")
   template.innerHTML = select.trim()
   const el = template.content.firstElementChild
@@ -15,6 +15,8 @@ const render = ({ error }) => {
     input.setAttribute("aria-invalid", "true")
   }
 
+  if (disabled) el.querySelector(".select__input").setAttribute("disabled", "")
+
   return el.outerHTML
 }
 
@@ -24,9 +26,11 @@ export default {
   render,
   argTypes: {
     error: { control: "boolean" },
+    disabled: { control: "boolean" },
   },
   args: {
     error: false,
+    disabled: false,
   },
 }
 
@@ -35,4 +39,8 @@ export const Default = {}
 // Not named Error, which would shadow the global Error constructor
 export const WithError = {
   args: { error: true },
+}
+
+export const Disabled = {
+  args: { disabled: true },
 }

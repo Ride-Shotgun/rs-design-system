@@ -4,7 +4,7 @@
 // result for copying.
 import textarea from "./textarea.html?raw"
 
-const render = ({ placeholder, value, error }) => {
+const render = ({ placeholder, value, error, disabled }) => {
   const template = document.createElement("template")
   template.innerHTML = textarea.trim()
   const el = template.content.firstElementChild
@@ -17,6 +17,8 @@ const render = ({ placeholder, value, error }) => {
     el.setAttribute("aria-invalid", "true")
   }
 
+  if (disabled) el.setAttribute("disabled", "")
+
   return el.outerHTML
 }
 
@@ -28,11 +30,13 @@ export default {
     placeholder: { control: "text" },
     value: { control: "text" },
     error: { control: "boolean" },
+    disabled: { control: "boolean" },
   },
   args: {
     placeholder: "Placeholder text",
     value: "",
     error: false,
+    disabled: false,
   },
 }
 
@@ -48,4 +52,8 @@ export const Filled = {
 // Not named Error, which would shadow the global Error constructor
 export const WithError = {
   args: { error: true },
+}
+
+export const Disabled = {
+  args: { disabled: true },
 }

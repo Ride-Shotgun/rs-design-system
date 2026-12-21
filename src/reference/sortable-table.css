@@ -1,0 +1,157 @@
+.sortable-table {
+  overflow: hidden;
+}
+
+.table-overflow {
+  margin: 0 0 var(--spacing-lg);
+
+  overflow: scroll;
+
+  background:
+    linear-gradient(to right, white 40%, transparent) left center / 2rem 100%
+      no-repeat,
+    linear-gradient(to left, white 40%, transparent) right center / 2rem 100%
+      no-repeat,
+    radial-gradient(farthest-side at 0 50%, rgba(0, 0, 0, 0.25), transparent)
+      left center / 1rem 100% no-repeat,
+    radial-gradient(farthest-side at 100% 50%, rgba(0, 0, 0, 0.25), transparent)
+      right center / 1rem 100% no-repeat;
+  background-attachment: local, local, scroll, scroll;
+}
+
+table.data {
+  width: 100%;
+  min-width: 960px;
+  margin: 0 var(--spacing-sm);
+
+  text-align: left;
+  border-collapse: collapse;
+  table-layout: fixed;
+
+  @media (min-width: 960px) {
+    margin: 0 var(--spacing-md);
+  }
+
+  tr {
+    transition: background-color 0.2s ease-in-out;
+  }
+
+  tbody {
+    tr {
+      cursor: pointer;
+    }
+
+    tr:hover {
+      background-color: hsla(229, 33%, 32%, 3%);
+
+      .row-title {
+        color: black;
+      }
+    }
+  }
+
+  tr:last-child td {
+    border-width: 2px;
+  }
+
+  th {
+    padding: 0 var(--spacing-sm) var(--spacing-sm);
+
+    background-color: white;
+
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-bold);
+    color: var(--tempo-grey-700);
+
+    border-bottom: 2px solid var(--divider);
+
+    &.sortable {
+      cursor: pointer;
+
+      &:after {
+        content: "";
+        display: inline-block;
+        opacity: 1;
+        width: 16px;
+        height: 16px;
+        margin: 0 0 0 4px;
+        vertical-align: middle;
+        background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="hsl(1, 100%, 69%)"><path d="M12,15.4l-6-6L7.4,8L12,12.6L16.6,8L18,9.4l-6,6Z"/></svg>');
+
+        background-repeat: no-repeat;
+        background-position: center center;
+        background-size: 16px;
+      }
+
+      &.sort-target {
+        &:after {
+          opacity: 1;
+          background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" height="24px" width="24px" fill="hsl(229, 33%, 32%)"><path d="M12,10.8L7.4,15.4L6,14l6-6l6,6l-1.4,1.4L12,10.8Z"/></svg>');
+        }
+
+        &.reverse-sort:after {
+          background-image: url("../images/icons/sort-up-solid-full.svg");
+        }
+      }
+    }
+  }
+
+  th.align-center {
+    text-align: center;
+  }
+
+  td {
+    padding: var(--spacing-sm);
+
+    border-bottom: 1px solid var(--divider);
+
+    vertical-align: top;
+
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  td:not(.date-tooltip) {
+    overflow: hidden;
+  }
+
+  td.row-title {
+    font-weight: var(--font-weight-bold);
+  }
+}
+
+.date-tooltip {
+  position: relative;
+}
+
+.date-tooltip::after {
+  position: absolute;
+  z-index: 10;
+  bottom: calc(100% - 0.2rem);
+  left: 50%;
+  width: max-content;
+  max-width: 18rem;
+  padding: var(--spacing-xs);
+
+  font-weight: var(--font-weight-bold);
+  color: white;
+  font-size: var(--font-size-xs);
+  white-space: normal;
+
+  content: attr(data-tooltip);
+  background-color: var(--tempo-blue-500);
+  border-radius: var(--border-radius-xs);
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 0.2rem);
+  transition:
+    opacity 150ms ease,
+    transform 150ms ease;
+}
+
+.date-tooltip:hover::after,
+.date-tooltip:focus-within::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}

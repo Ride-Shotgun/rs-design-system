@@ -24,6 +24,10 @@
       "accent-subtle": {
         "$type": "color",
         "$value": "{color.pink.500-a20}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.750}"
       }
     },
     "text": {
@@ -48,6 +52,10 @@
       "strong": {
         "$type": "color",
         "$value": "{color.grey.300}"
+      },
+      "disabled": {
+        "$type": "color",
+        "$value": "{color.grey.700}"
       }
     },
     "status": {

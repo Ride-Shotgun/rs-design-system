@@ -1,0 +1,47 @@
+.project-status {
+  display: block;
+  padding: 0.25rem 0.5rem;
+  border-radius: 100rem;
+  background-color: grey;
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-bold);
+  white-space: nowrap;
+  text-align: center;
+  &.draft {
+    color: var(--status-draft-text);
+    background-color: var(--status-draft-bg);
+  }
+  &.pre-production {
+    color: var(--status-pre-production-text);
+    background-color: var(--status-pre-production-bg);
+  }
+  &.production {
+    color: var(--status-production-text);
+    background-color: var(--status-production-bg);
+  }
+  &.complete {
+    color: var(--status-complete-text);
+    background-color: var(--status-complete-bg);
+  }
+  &.autoarchived {
+    color: var(--status-auto-archived-text);
+    background-color: var(--status-auto-archived-bg);
+  }
+  &.archiving {
+    color: var(--status-archiving-text);
+    background-color: var(--status-archiving-bg);
+  }
+  &.archived {
+    color: var(--status-archived-text);
+    background-color: var(--status-archived-bg);
+  }
+  &.archivefailed {
+    color: var(--status-archive-field-text);
+    background-color: var(--status-archive-field-bg);
+  }
+  &.cancelled {
+    color: var(--status-cancelled-text);
+    background-color: var(--status-cancelled-bg);
+  }
+}

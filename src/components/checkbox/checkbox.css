@@ -20,8 +20,8 @@
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 1rem;
-  height: 1rem;
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
   margin: 0;
 
   background-color: var(--rs-color-surface-raised);
@@ -66,16 +66,46 @@
   outline-offset: var(--rs-border-width-md);
 }
 
-.checkbox__input:checked {
+/* Indeterminate: some, but not all, of a set are ticked. It can only be
+   set from JavaScript (input.indeterminate = true). */
+
+.checkbox__input:checked,
+.checkbox__input:indeterminate {
   background-color: var(--rs-color-interactive-primary);
   border-color: var(--rs-color-interactive-primary);
 }
 
-.checkbox__input:checked:hover {
+.checkbox__input:checked:hover,
+.checkbox__input:indeterminate:hover {
   background-color: var(--rs-color-interactive-primary-hover);
   border-color: var(--rs-color-interactive-primary-hover);
 }
 
-.checkbox__input:checked::before {
+.checkbox__input:checked::before,
+.checkbox__input:indeterminate::before {
   visibility: visible;
+}
+
+.checkbox__input:indeterminate::before {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5,11H19V13H5V11Z'/%3E%3C/svg%3E");
+}
+
+/* Disabled: last, and repeated for :hover, to override the checked hover */
+
+.checkbox:has(.checkbox__input:disabled) {
+  color: var(--rs-color-text-disabled);
+
+  cursor: not-allowed;
+}
+
+.checkbox__input:disabled,
+.checkbox__input:disabled:hover {
+  background-color: var(--rs-color-surface-disabled);
+  border-color: var(--rs-color-border-disabled);
+
+  cursor: not-allowed;
+}
+
+.checkbox__input:disabled::before {
+  background-color: var(--rs-color-text-disabled);
 }

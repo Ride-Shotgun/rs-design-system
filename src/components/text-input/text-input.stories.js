@@ -4,7 +4,7 @@
 // result for copying.
 import textInput from "./text-input.html?raw"
 
-const render = ({ type, placeholder, value, error }) => {
+const render = ({ type, placeholder, value, error, disabled }) => {
   const template = document.createElement("template")
   template.innerHTML = textInput.trim()
   const el = template.content.firstElementChild
@@ -17,6 +17,8 @@ const render = ({ type, placeholder, value, error }) => {
     el.classList.add("form-field--error")
     el.setAttribute("aria-invalid", "true")
   }
+
+  if (disabled) el.setAttribute("disabled", "")
 
   return el.outerHTML
 }
@@ -36,12 +38,14 @@ export default {
     placeholder: { control: "text" },
     value: { control: "text" },
     error: { control: "boolean" },
+    disabled: { control: "boolean" },
   },
   args: {
     type: "text",
     placeholder: "Placeholder text",
     value: "",
     error: false,
+    disabled: false,
   },
 }
 
@@ -59,4 +63,8 @@ export const NumberInput = {
 // Not named Error, which would shadow the global Error constructor
 export const WithError = {
   args: { error: true },
+}
+
+export const Disabled = {
+  args: { disabled: true },
 }

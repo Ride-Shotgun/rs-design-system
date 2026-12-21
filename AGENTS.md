@@ -30,7 +30,9 @@ for now; no framework has been chosen.
 - Every custom property uses the `--rs-` prefix.
 - Three tiers, in order: primitive → semantic → component.
   - Primitives (`--rs-color-blue-500`, `--rs-space-md`) are raw values.
-    Never use them directly in component CSS.
+    Never use colour primitives directly in component CSS; use a semantic or
+    component token. Other primitives (spacing, sizes, type, radii, border
+    widths, z-index) can be used directly.
   - Semantic tokens describe what a value does (`--rs-color-text-default`,
     `--rs-color-border-default`). Themes override these.
   - Component tokens follow `--rs-{component}-{property}-{variant}-{state}`

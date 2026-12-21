@@ -1,0 +1,35 @@
+/*
+ * Tag: a neutral label saying what something is or belongs to, such as a
+ * category or role. For a state, use a status component instead.
+ *
+ * .tag--code is for values people copy, search for or compare character
+ * by character: project codes, service names, IDs. Use it on a <code>
+ * element, next to a field name or under a column heading that says what
+ * the value is.
+ *
+ * The fixed height and middle alignment keep both fonts the same size and
+ * on the same line.
+ */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  height: var(--rs-tag-height);
+  padding: 0 var(--rs-space-sm);
+
+  background-color: var(--rs-tag-bg);
+  border: var(--rs-border-width-sm) solid var(--rs-tag-border-color);
+  border-radius: var(--rs-radius-xs);
+
+  font-size: var(--rs-font-size-xs);
+  font-weight: var(--rs-font-weight-semibold);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-tag-text);
+  white-space: nowrap;
+  vertical-align: middle;
+}
+
+.tag--code {
+  font-family: var(--rs-font-family-mono);
+  font-weight: var(--rs-font-weight-regular);
+}

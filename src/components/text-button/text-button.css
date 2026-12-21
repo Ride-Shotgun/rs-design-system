@@ -2,6 +2,10 @@
   display: inline-flex;
   align-items: center;
   gap: var(--rs-space-xs);
+  padding: 0;
+
+  background: none;
+  border: none;
 
   font-weight: var(--rs-font-weight-semibold);
   text-decoration: none;
@@ -9,7 +13,7 @@
   svg {
     display: block;
     width: auto;
-    height: 0.75rem;
+    height: var(--rs-size-icon-sm);
 
     fill: currentColor;
   }
@@ -29,4 +33,13 @@
 
 .text-btn--secondary {
   color: var(--rs-text-btn-secondary-text);
+}
+
+/* Disabled: see button.css for when to use each attribute */
+
+.text-btn:disabled,
+.text-btn[aria-disabled="true"] {
+  color: var(--rs-color-text-disabled);
+
+  cursor: not-allowed;
 }

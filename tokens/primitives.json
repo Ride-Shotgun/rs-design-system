@@ -215,6 +215,10 @@
     "body": {
       "$type": "fontFamily",
       "$value": ["Inter Tight", "sans-serif"]
+    },
+    "mono": {
+      "$type": "fontFamily",
+      "$value": ["ui-monospace", "Menlo", "Consolas", "monospace"]
     }
   },
   "font-size": {
@@ -291,6 +295,32 @@
       "$value": "3rem"
     }
   },
+  "size": {
+    "control": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "2rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "2.5rem"
+      }
+    },
+    "icon": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "0.75rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "1rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "1.25rem"
+      }
+    }
+  },
   "radius": {
     "xs": {
       "$type": "dimension",
@@ -323,6 +353,10 @@
     "nav": {
       "$type": "number",
       "$value": 10
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": 15
     },
     "modal": {
       "$type": "number",

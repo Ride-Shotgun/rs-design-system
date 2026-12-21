@@ -1,0 +1,99 @@
+/*
+ * Info table: details about one thing, such as a project, client or user,
+ * as a list of labels and values. For many things with the same details,
+ * use a table instead.
+ *
+ * It fills its container and has no background or outside spacing, so it
+ * can sit in a drawer, popover or card.
+ *
+ *   .info-table               the wrapper
+ *   .info-table__title        optional heading
+ *   .info-table__list         the <dl>
+ *   .info-table__row          <div> around one label and its values
+ *   .info-table__label        <dt>
+ *   .info-table__value        <dd>; use several to stack values in a row
+ *
+ * Modifiers:
+ *   __row--stacked            label above the value, for longer content
+ *   __value--group            several tags or buttons that wrap
+ *   __value--code             IDs and other values people copy
+ *
+ * A <dd> with nothing in it, not even a space, shows a dash.
+ */
+
+.info-table {
+  font-size: var(--rs-font-size-sm);
+  color: var(--rs-color-text-default);
+}
+
+.info-table__title {
+  margin: 0 0 var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-sm);
+}
+
+.info-table__list {
+  margin: 0;
+}
+
+/* The same split in every row and every info table, so the values line up
+   when there are several in one drawer */
+
+.info-table__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: baseline;
+  column-gap: var(--rs-space-md);
+  padding: var(--rs-space-sm) 0;
+
+  border-bottom: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+.info-table__row:last-child {
+  border-bottom: none;
+}
+
+/* Same weight and colour as .table__heading, at the size of the values */
+
+.info-table__label {
+  font-weight: var(--rs-font-weight-bold);
+  color: var(--rs-table-header-color);
+}
+
+.info-table__value {
+  grid-column: 2;
+  margin: 0;
+
+  overflow-wrap: anywhere;
+}
+
+.info-table__value + .info-table__value {
+  margin-top: var(--rs-space-sm);
+}
+
+.info-table__value:empty::before {
+  content: "–";
+
+  color: var(--rs-color-text-subtle);
+}
+
+.info-table__value--group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-xs);
+}
+
+.info-table__value--code {
+  font-family: var(--rs-font-family-mono);
+}
+
+/* Stacked */
+
+.info-table__row--stacked {
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--rs-space-xs);
+}
+
+.info-table__row--stacked .info-table__value {
+  grid-column: 1;
+}

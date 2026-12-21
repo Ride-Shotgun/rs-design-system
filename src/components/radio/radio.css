@@ -23,9 +23,21 @@
 
 .radio__input {
   flex-shrink: 0;
-  width: 1rem;
-  height: 1rem;
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
   margin: 0;
 
   cursor: pointer;
+}
+
+/* Disabled: the browser fades the control itself */
+
+.radio:has(.radio__input:disabled) {
+  color: var(--rs-color-text-disabled);
+
+  cursor: not-allowed;
+}
+
+.radio__input:disabled {
+  cursor: not-allowed;
 }

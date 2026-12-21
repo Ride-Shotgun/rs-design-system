@@ -56,7 +56,7 @@ const preview = {
             "Colour",
             ["Primitives", "Semantic"],
             "Typography",
-            "Spacing, radius and border width",
+            "Spacing, size, radius and border width",
             "Z-index",
             "Component tokens",
           ],
@@ -64,7 +64,7 @@ const preview = {
           // components use tokens, patterns arrange components,
           // layouts give patterns and components a place on the page
           "Components",
-          ["Actions", "Forms"],
+          ["Actions", "Forms", "Status and labels", "Data display"],
           "Patterns",
           "Layouts",
           "*",

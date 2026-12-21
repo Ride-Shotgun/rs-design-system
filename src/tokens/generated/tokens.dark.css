@@ -9,11 +9,13 @@
   --rs-color-surface-selected: var(--rs-color-white-a10);
   --rs-color-surface-primary-subtle: var(--rs-color-blue-500-a20);
   --rs-color-surface-accent-subtle: var(--rs-color-pink-500-a20);
+  --rs-color-surface-disabled: var(--rs-color-grey-750);
   --rs-color-text-default: var(--rs-color-grey-300);
   --rs-color-text-strong: var(--rs-color-white);
   --rs-color-text-accent: var(--rs-color-white);
   --rs-color-border-default: var(--rs-color-grey-750);
   --rs-color-border-strong: var(--rs-color-grey-300);
+  --rs-color-border-disabled: var(--rs-color-grey-700);
   --rs-color-status-neutral-bg: var(--rs-color-slate-600);
   --rs-color-status-neutral-text: var(--rs-color-slate-100);
   --rs-color-status-discovery-bg: var(--rs-color-violet-800);
@@ -39,6 +41,6 @@
   --rs-btn-secondary-stroke-text: var(--rs-color-text-strong);
   --rs-nav-link-icon-color: var(--rs-color-text-default);
   --rs-nav-cta-bg-hover: var(--rs-color-surface-accent-subtle);
-  --rs-table-header-color: var(--rs-color-text-default);
+  --rs-table-sort-icon-color-sorted: var(--rs-color-text-strong);
   --rs-table-link-color: var(--rs-color-text-strong);
 }
