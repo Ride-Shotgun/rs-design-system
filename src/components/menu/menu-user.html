@@ -1,0 +1,73 @@
+<button
+  class="btn btn--sm btn--secondary-stroke"
+  type="button"
+  popovertarget="menu-user"
+  style="anchor-name: --menu-user"
+>
+  User name
+</button>
+
+<div
+  class="menu menu--end"
+  id="menu-user"
+  popover
+  style="position-anchor: --menu-user"
+>
+  <ul class="menu__list">
+    <li>
+      <a class="menu__item" href="#">
+        <svg
+          class="menu__icon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            d="M12,15A3,3 0 1 1 12,9A3,3 0 1 1 12,15ZM12,3V5M12,19V21M3,12H5M19,12H21M5.6,5.6L7,7M17,17L18.4,18.4M5.6,18.4L7,17M17,7L18.4,5.6"
+          />
+        </svg>
+        Settings
+      </a>
+    </li>
+    <li>
+      <a class="menu__item" href="#">
+        <svg
+          class="menu__icon"
+          xmlns="http://www.w3.org/2000/svg"
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M10,4H5V20H10M15,8L19,12L15,16M19,12H9" />
+        </svg>
+        Log out
+      </a>
+    </li>
+  </ul>
+  <hr class="menu__separator" />
+  <div class="menu__section">
+    <fieldset class="radio-group radio-group--vertical">
+      <legend class="form-label">Appearance</legend>
+      <div class="radio-group__options">
+        <label class="radio">
+          <input
+            class="radio__input"
+            type="radio"
+            name="menu-user-theme"
+            value="light"
+            checked
+          />
+          <span class="radio__label">Light</span>
+        </label>
+        <label class="radio">
+          <input
+            class="radio__input"
+            type="radio"
+            name="menu-user-theme"
+            value="dark"
+          />
+          <span class="radio__label">Dark</span>
+        </label>
+      </div>
+    </fieldset>
+  </div>
+</div>

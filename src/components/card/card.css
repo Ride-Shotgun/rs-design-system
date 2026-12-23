@@ -1,0 +1,104 @@
+/*
+ * Card: the base every card type is built on. It owns the surface,
+ * border, radius, padding, the gap between items, and the text roles.
+ * Card types add their own class next to .card and style only what
+ * is new to them:
+ *
+ *   <div class="card">
+ *   <div class="card stat-card">
+ *
+ *   .card           the container; fills the width of its parent
+ *   .card__title    heading; pick the heading level that fits the page
+ *   .card__text     supporting text
+ *   .card__meta     small secondary details, such as counts or dates
+ *
+ *   .card__media        frame for an image; the card type sets its size
+ *   .card__media-image  the <img>, shown whole rather than cropped
+ *   .card__media-icon   <svg> to show instead when there's no image
+ *
+ *   .card--compact      less padding, for dense lists and grids of cards
+ *   .card--interactive  the whole card is a link; use it on an <a>
+ */
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--rs-space-xs);
+  padding: var(--rs-space-md);
+
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-md);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+}
+
+.card--compact {
+  padding: var(--rs-space-sm);
+}
+
+/* Heading font, weight and colour come from the reset */
+
+.card__title {
+  font-size: var(--rs-font-size-md);
+}
+
+.card__text {
+  color: var(--rs-color-text-subtle);
+}
+
+.card__meta {
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+/* Same frame as the table thumbnail, so images look alike everywhere */
+
+.card__media {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: var(--rs-color-surface-page);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-sm);
+
+  overflow: hidden;
+}
+
+.card__media-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+.card__media-icon {
+  width: var(--rs-size-icon-lg);
+  height: var(--rs-size-icon-lg);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  color: var(--rs-color-text-subtle);
+}
+
+/* Hover matches form fields; focus uses the shared focus colour */
+
+.card--interactive {
+  text-decoration: none;
+}
+
+.card--interactive:hover {
+  border-color: var(--rs-color-border-strong);
+}
+
+.card--interactive:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-md);
+}

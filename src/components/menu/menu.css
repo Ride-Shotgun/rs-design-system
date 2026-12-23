@@ -1,0 +1,170 @@
+/*
+ * Menu: a list of links and actions that opens next to the button that
+ * toggles it, such as a user menu or a row's actions. It uses the
+ * popover attribute, so the browser does the work, with no JS:
+ *
+ *   - it opens above everything, in the top layer, so no z-index
+ *   - clicking outside it or pressing Escape closes it
+ *   - the button is announced as expanded or collapsed
+ *
+ * Unlike a modal, the rest of the page stays usable.
+ *
+ *   <button popovertarget="row-actions" style="anchor-name: --row-actions">Actions</button>
+ *
+ *   <div class="menu" id="row-actions" popover style="position-anchor: --row-actions">
+ *     <p class="menu__label">Optional group label</p>
+ *     <ul class="menu__list">
+ *       <li>
+ *         <a class="menu__item" href="...">
+ *           <svg class="menu__icon">...</svg>   optional
+ *           Open
+ *           <span class="menu__end">↵</span>   optional hint or check
+ *         </a>
+ *       </li>
+ *     </ul>
+ *     <hr class="menu__separator" />
+ *     <div class="menu__section">Other content, such as a radio group</div>
+ *   </div>
+ *
+ * Each menu needs its own anchor name, set on the button and the menu as
+ * above, so it opens next to the right button. Browsers without anchor
+ * positioning show it in the centre of the window instead.
+ *
+ *   .menu--end             line the menu up with the button's end edge,
+ *                          for a button near the right of the window
+ *   .menu__item--danger    an action that can't easily be undone
+ *   aria-current="true"    on the selected item of a single choice, with
+ *                          a check in .menu__end
+ *
+ * Buttons in the menu don't close it; call hidePopover() when the action
+ * runs, or add popovertarget="id" popovertargetaction="hide".
+ */
+
+/*
+ * Below the button and lined up with its start edge, flipping above it
+ * when there's no room below. Matches the combobox's list.
+ */
+
+.menu {
+  inset: auto;
+
+  max-width: calc(100% - 2 * var(--rs-space-gutter));
+  padding: var(--rs-space-xs);
+  margin: var(--rs-space-xs) 0;
+
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-sm);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+
+  position-area: block-end span-inline-end;
+  position-try-fallbacks: flip-block;
+}
+
+.menu--end {
+  position-area: block-end span-inline-start;
+}
+
+/* A small heading for the items after it */
+
+.menu__label {
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+.menu__list {
+  display: flex;
+  flex-direction: column;
+}
+
+/* A link or button; fills the row so the whole row can be clicked */
+
+.menu__item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: var(--rs-size-control-sm);
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+
+  background-color: transparent;
+  border-radius: var(--rs-radius-xs);
+
+  font-size: var(--rs-font-size-sm);
+  color: var(--rs-color-text-default);
+  text-align: start;
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.menu__item:hover {
+  background-color: var(--rs-color-surface-hover);
+
+  color: var(--rs-color-text-strong);
+}
+
+/* Inside the edge, so the menu's rounded corners don't clip it */
+
+.menu__item:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: calc(-1 * var(--rs-border-width-md));
+}
+
+.menu__item[aria-current="true"] {
+  font-weight: var(--rs-font-weight-semibold);
+  color: var(--rs-color-text-strong);
+}
+
+.menu__item--danger,
+.menu__item--danger:hover {
+  color: var(--rs-color-status-danger-text);
+}
+
+.menu__icon {
+  flex-shrink: 0;
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Pushed to the end of the row: a shortcut hint or a selected check */
+
+.menu__end {
+  display: flex;
+  align-items: center;
+  padding-left: var(--rs-space-md);
+  margin-left: auto;
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+.menu__item[aria-current="true"] .menu__end {
+  color: var(--rs-color-interactive-primary);
+}
+
+.menu__separator {
+  height: 0;
+  margin: var(--rs-space-xs) 0;
+
+  border: none;
+  border-top: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+/* Room for other components, such as a radio group */
+
+.menu__section {
+  padding: var(--rs-space-xs) var(--rs-space-sm);
+}

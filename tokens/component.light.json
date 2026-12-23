@@ -87,6 +87,12 @@
       "$value": "{color.interactive.primary}"
     }
   },
+  "card-grid": {
+    "column-min-width": {
+      "$type": "dimension",
+      "$value": "{size.card.min}"
+    }
+  },
   "combobox": {
     "popup-bg": {
       "$type": "color",
@@ -195,6 +201,26 @@
     "backdrop-bg": {
       "$type": "color",
       "$value": "{color.black-a50}"
+    },
+    "max-width-sm": {
+      "$type": "dimension",
+      "$value": "{size.modal.sm}"
+    },
+    "max-width-md": {
+      "$type": "dimension",
+      "$value": "{size.modal.md}"
+    },
+    "max-width-lg": {
+      "$type": "dimension",
+      "$value": "{size.modal.lg}"
+    },
+    "drawer-duration": {
+      "$type": "duration",
+      "$value": "{duration.md}"
+    },
+    "drawer-easing": {
+      "$type": "cubicBezier",
+      "$value": "{easing.out}"
     }
   },
   "nav": {

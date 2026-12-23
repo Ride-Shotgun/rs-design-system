@@ -8,6 +8,10 @@ Ride Shotgun design system: tokens and components for internal tools.
 Built with Vite and distributed as a package. Components are raw HTML + CSS
 for now; no framework has been chosen.
 
+Read `CONTEXT.md` for the project structure, Storybook groups and story
+conventions, and `TODO.md` for outstanding work. Update `TODO.md` when a
+task leaves something unresolved or resolves an item on it.
+
 ## Hard rules
 
 - No Tailwind, CSS frameworks or utility-class systems.
@@ -42,6 +46,37 @@ for now; no framework has been chosen.
 - Dark mode is handled by overriding semantic tokens under
   `[data-theme="dark"]`. Don't write theme-specific component CSS unless
   the component really behaves differently in dark mode.
+- Tokens are edited in `tokens/*.json`, then built with `npm run tokens`.
+  Never edit `src/tokens/generated/`.
+- Reuse existing tokens before adding new ones. When an existing token is
+  used as a stand-in (e.g. `--rs-size-control-md` for a large icon), say
+  so in a CSS comment and in `TODO.md`.
+
+## Components, patterns and layouts
+
+- A **component** has its own styled block and structure, whatever it
+  contains. A **pattern** arranges existing components and adds only layout
+  CSS. A **layout** is a page region.
+- Each lives in its own folder under `src/components/`, `src/patterns/` or
+  `src/layouts/`, with its CSS, `.html` example(s) and `.stories.js`.
+- Add new CSS to `src/index.css` so it ships, and add new Storybook groups
+  to `storySort` in `.storybook/preview.js`.
+- Build on the base styles that already exist (e.g. every card is a
+  `.card`, every overlay panel a `.modal`), not on copies of them.
+- Prefer native HTML and browser features (`<dialog>`, `popover`, ARIA
+  state attributes) to JS. Any JS is opt-in and exported from `src/index.js`.
+- Components have no fixed widths; they fill their container.
+
+## Stories
+
+- Import the `.html` file with `?raw` and change it with args. Don't
+  duplicate the markup in the story.
+- One `Default` story with controls. Show different real-world content as
+  separate named stories, not as a control.
+- Story-only CSS goes in `.storybook/preview.css`, story-only widths in
+  decorators. "Show code" must show only the markup an app would use.
+- Check new stories with `npx storybook build -o <temp folder>`, outside
+  the repo. The dev server may need restarting to show new folders.
 
 ## CSS
 

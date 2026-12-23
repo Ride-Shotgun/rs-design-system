@@ -1,0 +1,39 @@
+/*
+ * Asset card: one file, with its thumbnail, name, type and when it last
+ * changed. Built on .card with .card--interactive, as it opens the
+ * asset; the thumbnail is .card__media and the type is a Tag. This file
+ * adds only the thumbnail's shape, the one-line name and the meta row.
+ *
+ *   <a class="card card--interactive asset-card" href="...">
+ *     <span class="card__media asset-card__thumbnail">...</span>
+ *     <h3 class="card__title asset-card__name" title="Full name">Name</h3>
+ *     <div class="asset-card__meta">
+ *       <span class="tag">Type</span>
+ *       <span class="card__meta">46m ago</span>
+ *     </div>
+ *   </a>
+ *
+ * Give the name a title attribute with the full name, as long names are
+ * cut short.
+ */
+
+/* Every thumbnail is the same shape, so cards in a grid line up */
+
+.asset-card__thumbnail {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--rs-space-xs);
+}
+
+.asset-card__name {
+  text-overflow: ellipsis;
+  white-space: nowrap;
+
+  overflow: hidden;
+}
+
+.asset-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--rs-space-xs) var(--rs-space-sm);
+}

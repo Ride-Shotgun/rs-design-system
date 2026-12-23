@@ -1,0 +1,39 @@
+<button
+  class="btn btn--sm btn--secondary-stroke"
+  type="button"
+  popovertarget="menu-status-filter"
+  style="anchor-name: --menu-status-filter"
+>
+  Any status
+</button>
+
+<div
+  class="menu"
+  id="menu-status-filter"
+  popover
+  style="position-anchor: --menu-status-filter"
+>
+  <ul class="menu__list">
+    <li>
+      <button class="menu__item" type="button" aria-current="true">
+        Any status
+        <span class="menu__end">
+          <svg
+            class="menu__icon"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <path d="M5,12L10,17L19,7" />
+          </svg>
+        </span>
+      </button>
+    </li>
+    <li>
+      <button class="menu__item" type="button">Online (7)</button>
+    </li>
+    <li>
+      <button class="menu__item" type="button">Unknown (11)</button>
+    </li>
+  </ul>
+</div>

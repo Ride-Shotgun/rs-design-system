@@ -64,7 +64,20 @@ const preview = {
           // components use tokens, patterns arrange components,
           // layouts give patterns and components a place on the page
           "Components",
-          ["Actions", "Forms", "Status and labels", "Data display"],
+          [
+            "Actions",
+            "Navigation",
+            "Forms",
+            "Status and labels",
+            "Data display",
+            "Feedback",
+            "Overlays",
+            // The drawer is a modal variant, so it follows the modal
+            ["Modal", "Drawer", "Menu"],
+            "Cards",
+            // The base card first, then the types built on it
+            ["Card", "*"],
+          ],
           "Patterns",
           "Layouts",
           "*",

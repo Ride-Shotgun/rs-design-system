@@ -1,0 +1,85 @@
+/*
+ * Monitor card: live health of one service, as a status, a few metrics
+ * and an optional sparkline. Built on .card, which supplies the
+ * container and the text roles; this file adds the header and body
+ * layout, the metric values and the sparkline.
+ *
+ *   <div class="card monitor-card">
+ *     <div class="monitor-card__header">
+ *       <h3 class="card__title">Name</h3>
+ *       <span class="service-status service-status--online">Online</span>
+ *     </div>
+ *     <div class="monitor-card__body">
+ *       <dl class="monitor-card__metrics">
+ *         <div class="monitor-card__metric">
+ *           <dt class="card__meta">Traffic</dt>
+ *           <dd class="monitor-card__value">0.91/s</dd>
+ *         </div>
+ *       </dl>
+ *       <svg class="monitor-card__sparkline" viewBox="0 0 80 24">...</svg>
+ *     </div>
+ *   </div>
+ *
+ * The status uses the Service Status component unchanged. A value with
+ * nothing in it, not even a space, shows a dash, as in the info table.
+ */
+
+.monitor-card__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rs-space-sm);
+  margin-bottom: var(--rs-space-xs);
+}
+
+/* Metrics on the left, sparkline lined up with their bottom edge */
+
+.monitor-card__body {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--rs-space-md);
+}
+
+.monitor-card__metrics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-sm) var(--rs-space-md);
+  margin: 0;
+}
+
+.monitor-card__value {
+  margin: 0;
+
+  font-weight: var(--rs-font-weight-bold);
+  color: var(--rs-color-text-strong);
+
+  font-variant-numeric: tabular-nums;
+}
+
+.monitor-card__value:empty::before {
+  content: "–";
+
+  color: var(--rs-color-text-subtle);
+}
+
+/*
+ * The SVG's viewBox is 80 × 24, so the aspect ratio keeps it in shape.
+ * No chart colour token exists yet, so the line uses the subtle text
+ * colour.
+ */
+
+.monitor-card__sparkline {
+  flex-shrink: 0;
+  width: auto;
+  height: var(--rs-size-control-sm);
+  aspect-ratio: 10 / 3;
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  color: var(--rs-color-text-subtle);
+}

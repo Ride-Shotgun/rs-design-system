@@ -319,6 +319,38 @@
         "$type": "dimension",
         "$value": "1.25rem"
       }
+    },
+    "card": {
+      "min": {
+        "$type": "dimension",
+        "$value": "16rem"
+      }
+    },
+    "modal": {
+      "sm": {
+        "$type": "dimension",
+        "$value": "25rem"
+      },
+      "md": {
+        "$type": "dimension",
+        "$value": "37.5rem"
+      },
+      "lg": {
+        "$type": "dimension",
+        "$value": "56rem"
+      }
+    }
+  },
+  "duration": {
+    "md": {
+      "$type": "duration",
+      "$value": "250ms"
+    }
+  },
+  "easing": {
+    "out": {
+      "$type": "cubicBezier",
+      "$value": "cubic-bezier(0.2, 0, 0, 1)"
     }
   },
   "radius": {

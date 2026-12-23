@@ -1,0 +1,291 @@
+/*
+ * Modal: a <dialog> opened with showModal(). The browser does the hard
+ * parts:
+ *
+ *   - it sits in the top layer, above everything, so no z-index
+ *   - the rest of the page is inert: it can't be clicked, focused or
+ *     read by screen readers until the modal closes
+ *   - Escape closes it, and focus goes back to the button that opened it
+ *
+ * Open and close it with buttons, with no JS:
+ *
+ *   <button commandfor="edit-client" command="show-modal">Edit</button>
+ *   <button commandfor="edit-client" command="close">Cancel</button>
+ *
+ * A close button's value becomes dialog.returnValue; listen for the
+ * dialog's "close" event to act on it.
+ *
+ *   <dialog class="modal" id="edit-client" aria-labelledby="..." aria-describedby="...">
+ *     <div class="modal__header">
+ *       <div class="modal__heading">
+ *         <h2 class="modal__title" id="...">Title</h2>
+ *         <p class="modal__description" id="...">Optional</p>
+ *       </div>
+ *       <button class="modal__close" type="button" commandfor="edit-client" command="close" aria-label="Close">...</button>
+ *     </div>
+ *     <div class="modal__body">Any content: a form, table, list, tabs</div>
+ *     <div class="modal__footer">
+ *       <p class="modal__meta">Optional</p>
+ *       <div class="btn-group">...</div>
+ *     </div>
+ *   </dialog>
+ *
+ * The header and footer stay put; the body scrolls when the modal is
+ * taller than the screen. A form in the body can be submitted from the
+ * footer with <button type="submit" form="form-id">.
+ *
+ *   .modal--sm, .modal--lg   narrower or wider than the default
+ *   .modal--drawer           full height on the right, sliding in
+ *   .modal__body--flush      no padding, for edge-to-edge content
+ *   .modal--alert            centred message and actions, with an
+ *                            optional .modal__icon; for confirmations
+ */
+
+/*
+ * The browser centres a modal dialog and hides it when closed; display
+ * is only set while open, so it stays hidden otherwise
+ */
+
+.modal {
+  width: calc(100% - 2 * var(--rs-space-gutter));
+  max-width: var(--rs-modal-max-width-md);
+  max-height: calc(100% - 2 * var(--rs-space-lg));
+  padding: 0;
+
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-md);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-default);
+
+  overflow: hidden;
+}
+
+.modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal--sm {
+  max-width: var(--rs-modal-max-width-sm);
+}
+
+.modal--lg {
+  max-width: var(--rs-modal-max-width-lg);
+}
+
+.modal::backdrop {
+  background-color: var(--rs-modal-backdrop-bg);
+}
+
+/* Stop the page behind scrolling while a modal is open */
+
+:root:has(.modal:modal) {
+  overflow: hidden;
+}
+
+/*
+ * Drawer: the same modal, full height against the right edge, sliding in
+ * as it opens and out as it closes. The size modifiers set its width.
+ * A strip of the page stays visible on narrow screens, so it still reads
+ * as something over the page.
+ *
+ * The slide uses @starting-style for the way in, and allow-discrete on
+ * display and overlay so it stays visible on the way out. Browsers
+ * without these show and hide it without the slide. Reduced motion is
+ * handled in the reset.
+ */
+
+.modal--drawer {
+  translate: 100% 0;
+
+  width: calc(100% - var(--rs-space-xl));
+  height: 100%;
+  max-height: none;
+  margin: 0 0 0 auto;
+
+  border-width: 0 0 0 var(--rs-border-width-sm);
+  border-radius: 0;
+
+  transition:
+    translate var(--rs-modal-drawer-duration) var(--rs-modal-drawer-easing),
+    overlay var(--rs-modal-drawer-duration) allow-discrete,
+    display var(--rs-modal-drawer-duration) allow-discrete;
+}
+
+.modal--drawer[open] {
+  translate: 0 0;
+}
+
+.modal--drawer::backdrop {
+  background-color: transparent;
+
+  transition:
+    background-color var(--rs-modal-drawer-duration)
+      var(--rs-modal-drawer-easing),
+    overlay var(--rs-modal-drawer-duration) allow-discrete,
+    display var(--rs-modal-drawer-duration) allow-discrete;
+}
+
+.modal--drawer[open]::backdrop {
+  background-color: var(--rs-modal-backdrop-bg);
+}
+
+@starting-style {
+  .modal--drawer[open] {
+    translate: 100% 0;
+  }
+
+  .modal--drawer[open]::backdrop {
+    background-color: transparent;
+  }
+}
+
+/* Header: title and description on the left, close button on the right */
+
+.modal__header {
+  display: flex;
+  flex-shrink: 0;
+  align-items: flex-start;
+  gap: var(--rs-space-md);
+  padding: var(--rs-space-lg) var(--rs-space-lg) 0;
+}
+
+.modal__heading {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--rs-space-xs);
+}
+
+/* Heading font, weight and colour come from the reset */
+
+.modal__title {
+  font-size: var(--rs-font-size-lg);
+}
+
+.modal__description {
+  color: var(--rs-color-text-subtle);
+}
+
+.modal__close {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--rs-size-control-sm);
+  height: var(--rs-size-control-sm);
+
+  background-color: transparent;
+  border-radius: var(--rs-radius-xs);
+
+  color: var(--rs-color-text-subtle);
+
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background-color: var(--rs-color-surface-hover);
+
+  color: var(--rs-color-text-strong);
+}
+
+.modal__close:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+}
+
+.modal__close-icon {
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
+
+  fill: currentColor;
+}
+
+/* Body: the only part that scrolls */
+
+.modal__body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-height: 0;
+  gap: var(--rs-space-md);
+  padding: var(--rs-space-lg);
+
+  overflow-y: auto;
+}
+
+.modal__body--flush {
+  padding: 0;
+}
+
+/* Footer: optional meta on the left, actions on the right */
+
+.modal__footer {
+  display: flex;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--rs-space-sm) var(--rs-space-md);
+  padding: var(--rs-space-md) var(--rs-space-lg);
+
+  background-color: var(--rs-color-surface-page);
+  border-top: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+.modal__meta {
+  margin-right: auto;
+
+  font-size: var(--rs-font-size-xs);
+  color: var(--rs-color-text-subtle);
+}
+
+/*
+ * Alert: everything centred, no footer band. Last, so it overrides the
+ * defaults above.
+ */
+
+/* No icon size token is this large; the large control height is used,
+   as for the service card icon */
+
+.modal__icon {
+  width: var(--rs-size-control-md);
+  height: var(--rs-size-control-md);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+
+  color: var(--rs-color-text-strong);
+}
+
+.modal--alert .modal__header {
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rs-space-md);
+  padding: var(--rs-space-xl) var(--rs-space-xl) 0;
+
+  text-align: center;
+}
+
+.modal--alert .modal__title {
+  font-size: var(--rs-font-size-xl);
+}
+
+.modal--alert .modal__body {
+  padding: var(--rs-space-md) var(--rs-space-xl);
+
+  text-align: center;
+}
+
+.modal--alert .modal__footer {
+  justify-content: center;
+  padding: var(--rs-space-sm) var(--rs-space-xl) var(--rs-space-xl);
+
+  background-color: transparent;
+  border-top: none;
+}

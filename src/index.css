@@ -6,6 +6,7 @@
 
 @import url("./components/button/button.css");
 @import url("./components/text-button/text-button.css");
+@import url("./components/tabs/tabs.css");
 @import url("./components/checkbox/checkbox.css");
 @import url("./components/radio/radio.css");
 @import url("./components/form-label/form-label.css");
@@ -21,9 +22,20 @@
 @import url("./components/tag/tag.css");
 @import url("./components/table/table.css");
 @import url("./components/info-table/info-table.css");
+@import url("./components/empty-state/empty-state.css");
+@import url("./components/modal/modal.css");
+@import url("./components/menu/menu.css");
+@import url("./components/card/card.css");
+@import url("./components/stat-card/stat-card.css");
+@import url("./components/service-card/service-card.css");
+@import url("./components/monitor-card/monitor-card.css");
+@import url("./components/endpoint-card/endpoint-card.css");
+@import url("./components/collection-card/collection-card.css");
+@import url("./components/asset-card/asset-card.css");
 
 @import url("./patterns/button-group/button-group.css");
 @import url("./patterns/active-filters/active-filters.css");
 @import url("./patterns/checkbox-group/checkbox-group.css");
 @import url("./patterns/radio-group/radio-group.css");
 @import url("./patterns/form/form.css");
+@import url("./patterns/card-grid/card-grid.css");

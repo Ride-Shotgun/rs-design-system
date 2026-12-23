@@ -15,3 +15,64 @@ body {
 .docs-story {
   background-color: var(--rs-color-surface-page);
 }
+
+/*
+ * Modal story: shows an open modal in place, on the backdrop colour,
+ * instead of in the top layer over the whole page. A dialog opened
+ * without showModal() is positioned absolutely by the browser, so it's
+ * put back in the flow here.
+ */
+
+.sb-modal-preview {
+  display: grid;
+  place-items: center;
+  padding: var(--rs-space-2xl) var(--rs-space-md);
+
+  background-color: var(--rs-modal-backdrop-bg);
+}
+
+/* Most of the window's height, so a long body scrolls as it would on a
+   page */
+
+.sb-modal-preview .modal {
+  position: static;
+
+  max-height: 80vh;
+}
+
+/* Drawer story: a fixed-height area that the drawer fills from the right,
+   clipped so the slide-in starts from its edge */
+
+.sb-modal-preview--drawer {
+  place-items: stretch end;
+  height: 80vh;
+  padding: 0;
+
+  overflow: hidden;
+}
+
+.sb-modal-preview--drawer .modal {
+  max-height: none;
+}
+
+/*
+ * Menu story: shows a closed popover menu in place below its button.
+ * The browser hides a popover until it's opened and positions it in the
+ * top layer, so it's shown and put back in the flow here.
+ */
+
+.sb-menu-preview {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.sb-menu-preview--end {
+  align-items: flex-end;
+}
+
+.sb-menu-preview .menu {
+  position: static;
+
+  display: block;
+}

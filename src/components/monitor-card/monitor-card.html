@@ -1,0 +1,36 @@
+<div class="card monitor-card">
+  <div class="monitor-card__header">
+    <h3 class="card__title">Service name</h3>
+    <span class="service-status service-status--online">Online</span>
+  </div>
+  <div class="monitor-card__body">
+    <dl class="monitor-card__metrics">
+      <div class="monitor-card__metric">
+        <dt class="card__meta">Instances</dt>
+        <dd class="monitor-card__value">2/2</dd>
+      </div>
+      <div class="monitor-card__metric">
+        <dt class="card__meta">Traffic</dt>
+        <dd class="monitor-card__value">0.91/s</dd>
+      </div>
+      <div class="monitor-card__metric">
+        <dt class="card__meta">p95</dt>
+        <dd class="monitor-card__value"></dd>
+      </div>
+      <div class="monitor-card__metric">
+        <dt class="card__meta">5xx</dt>
+        <dd class="monitor-card__value"></dd>
+      </div>
+    </dl>
+    <svg
+      class="monitor-card__sparkline"
+      viewBox="0 0 80 24"
+      role="img"
+      aria-label="Traffic over the last hour"
+    >
+      <polyline
+        points="2,20 10,17 18,18 26,12 34,13 42,9 50,11 58,8 66,14 72,20 78,4"
+      />
+    </svg>
+  </div>
+</div>

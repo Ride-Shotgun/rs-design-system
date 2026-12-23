@@ -1,0 +1,21 @@
+/*
+ * Stat card: one headline figure with a label and an optional sub-line.
+ * Built on .card, which supplies the container and the text roles; this
+ * file adds only the value.
+ *
+ *   <div class="card stat-card">
+ *     <p class="card__text">Label</p>
+ *     <p class="stat-card__value">29</p>
+ *     <p class="card__meta">Optional breakdown</p>
+ *   </div>
+ */
+
+.stat-card__value {
+  font-family: var(--rs-font-family-heading);
+  font-size: var(--rs-font-size-xl);
+  font-weight: var(--rs-font-weight-bold);
+  letter-spacing: var(--rs-letter-spacing-tight);
+  color: var(--rs-color-text-strong);
+
+  font-variant-numeric: tabular-nums;
+}

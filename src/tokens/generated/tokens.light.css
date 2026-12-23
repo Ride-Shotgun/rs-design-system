@@ -74,6 +74,12 @@
   --rs-size-icon-sm: 0.75rem;
   --rs-size-icon-md: 1rem;
   --rs-size-icon-lg: 1.25rem;
+  --rs-size-card-min: 16rem;
+  --rs-size-modal-sm: 25rem;
+  --rs-size-modal-md: 37.5rem;
+  --rs-size-modal-lg: 56rem;
+  --rs-duration-md: 250ms;
+  --rs-easing-out: cubic-bezier(0.2, 0, 0, 1);
   --rs-radius-xs: 0.25rem;
   --rs-radius-sm: 0.35rem;
   --rs-radius-md: 0.75rem;
@@ -123,6 +129,7 @@
   --rs-space-gutter: var(--rs-space-sm);
   --rs-btn-group-gap: var(--rs-space-sm);
   --rs-btn-primary-stroke-border-color-hover: var(--rs-color-pink-700);
+  --rs-card-grid-column-min-width: var(--rs-size-card-min);
   --rs-copy-flow-space: var(--rs-space-md);
   --rs-form-field-border-width: var(--rs-border-width-sm);
   --rs-form-label-margin-bottom: var(--rs-space-sm);
@@ -132,6 +139,11 @@
   --rs-form-message-margin-top: var(--rs-space-xs);
   --rs-login-bg: var(--rs-color-blue-500);
   --rs-modal-backdrop-bg: var(--rs-color-black-a50);
+  --rs-modal-max-width-sm: var(--rs-size-modal-sm);
+  --rs-modal-max-width-md: var(--rs-size-modal-md);
+  --rs-modal-max-width-lg: var(--rs-size-modal-lg);
+  --rs-modal-drawer-duration: var(--rs-duration-md);
+  --rs-modal-drawer-easing: var(--rs-easing-out);
   --rs-nav-cta-bg-hover: var(--rs-color-pink-200);
   --rs-table-row-bg-alt: var(--rs-color-black-a5);
   --rs-table-overflow-shadow-color: var(--rs-color-black-a25);
@@ -151,9 +163,7 @@
   --rs-btn-secondary-bg-hover: var(--rs-color-interactive-primary-hover);
   --rs-btn-secondary-text: var(--rs-color-text-inverse);
   --rs-btn-secondary-stroke-border-color: var(--rs-color-interactive-primary);
-  --rs-btn-secondary-stroke-border-color-hover: var(
-    --rs-color-interactive-primary-hover
-  );
+  --rs-btn-secondary-stroke-border-color-hover: var(--rs-color-interactive-primary-hover);
   --rs-btn-secondary-stroke-bg-hover: var(--rs-color-surface-primary-subtle);
   --rs-btn-secondary-stroke-text: var(--rs-color-interactive-primary);
   --rs-combobox-popup-bg: var(--rs-color-surface-raised);

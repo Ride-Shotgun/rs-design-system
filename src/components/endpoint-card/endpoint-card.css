@@ -1,0 +1,51 @@
+/*
+ * Endpoint card: one API endpoint, as its method, path and the access it
+ * needs. Built on .card with .card--compact, as these usually sit in a
+ * dense grid; this file adds only the layout and the path.
+ *
+ *   <div class="card card--compact endpoint-card">
+ *     <div class="endpoint-card__body">
+ *       <code class="tag tag--code">GET</code>
+ *       <div class="endpoint-card__details">
+ *         <code class="endpoint-card__path">/api/v1/clients</code>
+ *         <div class="endpoint-card__tags">
+ *           <span class="tag">read</span>
+ *           <span class="tag">user</span>
+ *         </div>
+ *       </div>
+ *     </div>
+ *   </div>
+ *
+ * The method, scope and role use the Tag component unchanged.
+ */
+
+/* Method on the left; path and tags stacked beside it */
+
+.endpoint-card__body {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--rs-space-sm);
+}
+
+/* Lets long paths wrap instead of widening the card */
+
+.endpoint-card__details {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: var(--rs-space-xs);
+}
+
+/* Breaks anywhere: paths have few spaces to wrap at */
+
+.endpoint-card__path {
+  font-family: var(--rs-font-family-mono);
+  color: var(--rs-color-text-strong);
+  overflow-wrap: anywhere;
+}
+
+.endpoint-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--rs-space-xs);
+}

@@ -1,1 +1,4 @@
 storybook-static/
+
+# Written by npm run tokens (build-tokens.js); formatting comes from Style Dictionary
+src/tokens/generated/

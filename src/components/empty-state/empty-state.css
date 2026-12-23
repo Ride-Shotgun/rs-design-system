@@ -1,0 +1,75 @@
+/*
+ * Empty state: shown in place of data that isn't there yet, so the
+ * space is never just blank. It says what would be here and, where the
+ * user can fix that, offers the action that does.
+ *
+ *   <div class="empty-state">
+ *     <span class="empty-state__icon"><svg class="empty-state__icon-svg">...</svg></span>
+ *     <h3 class="empty-state__title">No proofs are under way</h3>
+ *     <p class="empty-state__text">Optional: what to do next</p>
+ *     <div class="empty-state__action"><a class="btn ...">New proof</a></div>
+ *   </div>
+ *
+ * It fills the width of its container and centres its content, so it
+ * works on a page, in a card, in place of a table or in a modal body.
+ * Pick the heading level that fits the page. The action is optional:
+ * leave it out when there's nothing for the user to do.
+ *
+ * When it replaces results after the user filters or searches, put it
+ * inside an element with role="status" so the change is announced.
+ */
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--rs-space-sm);
+  padding: var(--rs-space-2xl) var(--rs-space-md);
+
+  font-size: var(--rs-font-size-sm);
+  line-height: var(--rs-line-height-body);
+  text-align: center;
+}
+
+/* The same frame as the service card's icon */
+
+.empty-state__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--rs-size-control-md);
+  height: var(--rs-size-control-md);
+  margin-bottom: var(--rs-space-xs);
+
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-sm);
+
+  color: var(--rs-color-text-subtle);
+}
+
+.empty-state__icon-svg {
+  width: var(--rs-size-icon-lg);
+  height: var(--rs-size-icon-lg);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Heading font, weight and colour come from the reset */
+
+.empty-state__title {
+  font-size: var(--rs-font-size-md);
+}
+
+.empty-state__text {
+  color: var(--rs-color-text-subtle);
+}
+
+.empty-state__action {
+  margin-top: var(--rs-space-sm);
+}

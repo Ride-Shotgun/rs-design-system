@@ -1,0 +1,84 @@
+<dialog
+  class="modal"
+  id="modal-edit-client"
+  aria-labelledby="modal-edit-client-title"
+  aria-describedby="modal-edit-client-description"
+>
+  <div class="modal__header">
+    <div class="modal__heading">
+      <h2 class="modal__title" id="modal-edit-client-title">Edit client</h2>
+      <p class="modal__description" id="modal-edit-client-description">
+        Change its name or slug.
+      </p>
+    </div>
+    <button
+      class="modal__close"
+      type="button"
+      commandfor="modal-edit-client"
+      command="close"
+      aria-label="Close"
+    >
+      <svg
+        class="modal__close-icon"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 24 24"
+        aria-hidden="true"
+      >
+        <path
+          d="M19,6.41L17.59,5L12,10.59L6.41,5L5,6.41L10.59,12L5,17.59L6.41,19L12,13.41L17.59,19L19,17.59L13.41,12Z"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <div class="modal__body">
+    <form class="form" id="modal-edit-client-form">
+      <div>
+        <label class="form-label" for="modal-edit-client-name">Name</label>
+        <input
+          class="form-field text-input"
+          type="text"
+          id="modal-edit-client-name"
+          name="name"
+          value="Client name"
+        />
+      </div>
+      <div>
+        <label class="form-label" for="modal-edit-client-slug">Slug</label>
+        <input
+          class="form-field text-input"
+          type="text"
+          id="modal-edit-client-slug"
+          name="slug"
+          value="client"
+          aria-describedby="modal-edit-client-slug-hint"
+        />
+        <p class="form-hint" id="modal-edit-client-slug-hint">
+          Short identifier used in links and settings.
+        </p>
+      </div>
+    </form>
+  </div>
+
+  <div class="modal__footer">
+    <p class="modal__meta">No changes yet</p>
+    <div class="btn-group">
+      <button
+        class="btn btn--sm btn--primary-stroke"
+        type="button"
+        commandfor="modal-edit-client"
+        command="close"
+        value="cancel"
+      >
+        Cancel
+      </button>
+      <button
+        class="btn btn--sm btn--primary"
+        type="submit"
+        form="modal-edit-client-form"
+      >
+        Save changes
+      </button>
+    </div>
+  </div>
+</dialog>

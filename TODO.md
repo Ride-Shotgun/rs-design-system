@@ -1,7 +1,44 @@
 # To do
 
-Design work outstanding in the design system: provisional UI that needs a
-proper design review, and elements that don't have a design yet.
+Design work outstanding in the design system: what's left to build in this
+phase, provisional UI that needs a proper design review, and elements that
+don't have a design yet.
+
+## Still to build in this phase
+
+- [ ] **Progress charts.** The Monitor Card's sparkline has no chart
+      colour token and uses `--rs-color-text-subtle`; decide chart colours
+      here and apply them to the sparkline too.
+- [ ] **Login panel.**
+- [ ] **Global header.**
+- [ ] **App-specific sub-headers.**
+- [ ] **App-specific sidebars.**
+
+The header, sub-headers and sidebars replace the demo **Layouts › App
+Shell** (`src/layouts/app-shell/`), which isn't shipped. Move its CSS into
+`src/index.css` once it's a real layout, or remove it.
+
+## Housekeeping
+
+- [ ] **Commit the work in progress.** Cards, Card Grid, Tabs, Modal,
+      Drawer, Menu, Empty State, the Form Field story and their token
+      changes are all uncommitted.
+- [ ] **Check in a browser.** These were only checked with lint and a
+      Storybook build, never looked at:
+  - [ ] Modal and Drawer opening and closing for real (`showModal()`,
+        Escape, focus return, page scroll lock, the drawer's slide-in and
+        reduced motion).
+  - [ ] Menu opening from its button, its position next to the button, and
+        flipping above it near the bottom of the window.
+  - [ ] Card Grid columns at different widths.
+  - [ ] Every new component in the dark theme.
+- [ ] **Browser support.** Invoker commands (`commandfor`), the Popover API
+      and CSS anchor positioning are recent. Confirm the browsers the
+      internal tools need; if any are older, add a small opt-in script
+      like `combobox.js`.
+- [ ] **Move combined examples to Patterns** (agreed, deferred): delete
+      confirmation (Modal), edit form in a modal, user menu, status filter
+      (Menu).
 
 ## Needs design review
 
@@ -78,15 +115,70 @@ dropdown (the popup list) was put together without a design.
       whether that needs a "3 selected" bar.
 - [ ] **Favourite star**: left out for now. Needs a design, including hover and
       "is a favourite" states.
-- [ ] **Row actions**: a "…" button and menu at the end of each row. Needs
-      a Menu component.
+- [ ] **Row actions**: a "…" button and menu at the end of each row. The
+      Menu component now exists; add it to the table.
 - [ ] **Person cell**: photo, name and email. Needs an Avatar component.
-- [ ] **Empty and loading states**, and page controls for long lists.
+- [ ] **Empty state**: the Empty State component now exists; add a table
+      example using it.
+- [ ] **Loading state**, and page controls for long lists.
+- [ ] **Row hover transition**: `table.css` hardcodes `0.2s ease-in-out`.
+      Motion tokens now exist (`--rs-duration-md`, `--rs-easing-out`);
+      decide whether to use them or add a shorter duration.
 
 ### Info table — `src/components/info-table/`
 
 - [ ] **Hide empty fields**: a button to show or hide rows without a value.
-- [ ] **Drawer**: the panel this will often sit in. Needs its own component.
+- [x] **Drawer**: the panel this will often sit in. Now **Components ›
+      Overlays › Drawer**.
+
+### Cards — `src/components/card/` and the card types
+
+- [ ] **Review the designs.** Built from the audit screenshot using the
+      base `.card`; not signed off.
+- [ ] **Stat card accent bar**: the "All people" example has a coloured bar
+      along the bottom. Keep it as a stat card option, or drop it?
+- [ ] **Endpoint method colours**: GET, POST, PATCH, DELETE are neutral
+      code tags. The apps colour them; decide whether HTTP methods may use
+      the status colours.
+- [ ] **Endpoint role icon**: the shield icon on the role tag is left out,
+      so scope and role tags look the same.
+- [ ] **Monitor card status**: shown with the Service Status pill rather
+      than a bare dot; the instance count (2/2) is a metric, not a badge.
+      Confirm.
+- [ ] **Card title heading level**: the examples use `<h3>`; apps should
+      choose the level for the page.
+- [ ] **Card Grid minimum width**: `--rs-size-card-min` (16rem) sets when
+      columns drop; confirm.
+
+### Tabs — `src/components/tabs/`
+
+- [ ] **Review the designs** of the pill, pill-with-icon and text styles,
+      including the small size against the primary button.
+
+### Modal and Drawer — `src/components/modal/`
+
+- [ ] **Review the designs**: widths (`sm` 25rem, `md` 37.5rem, `lg`
+      56rem), header, footer band and the alert variant.
+- [ ] **Backdrop click**: doesn't close the modal. Should it for
+      informational modals?
+- [ ] **Drawer motion**: `--rs-duration-md` (250ms) and `--rs-easing-out`
+      are new tokens; confirm.
+
+### Menu — `src/components/menu/`
+
+- [ ] **Review the design.** It matches the Combobox list; both may need a
+      shadow (see Tokens).
+- [ ] **Closing after an action**: buttons in a menu don't close it. Apps
+      call `hidePopover()` or add `popovertargetaction="hide"`; document
+      which.
+- [ ] **Keyboard**: Tab moves between items. Confirm arrow keys aren't
+      needed.
+- [ ] **User menu trigger**: a plain "User name" button until there's an
+      Avatar component.
+
+### Empty State — `src/components/empty-state/`
+
+- [ ] **Review the design.**
 
 ### Colours
 
@@ -133,4 +225,11 @@ yet.
       `hsl(1, 100%, 69%)`; confirm.
 - [ ] **`--rs-color-text-subtle` contrast**: fails WCAG AA for small text
       in light mode, and is used for placeholders and breadcrumb
-      links.
+      links. Card text, card meta, the Empty State text and menu labels
+      also use it.
+- [ ] **Large icon size**: there's no token for app icons or large icons.
+      `--rs-size-control-md` (2.5rem) stands in for the Service Card icon,
+      the Modal alert icon and the Empty State icon.
+- [ ] **Shadows**: there are no shadow tokens. The Menu and Combobox
+      popups are separated from the page by a border only.
+- [ ] **Chart colours**: see Progress charts above.

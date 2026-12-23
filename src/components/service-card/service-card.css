@@ -1,0 +1,87 @@
+/*
+ * Service card: one app or service, with its icon, name, address,
+ * description and current status. Built on .card, which supplies the
+ * container and the text roles; this file adds only the layout of the
+ * header and footer, the icon frame and the description's line limit.
+ *
+ *   <div class="card service-card">
+ *     <div class="service-card__header">
+ *       <span class="service-card__icon"><img class="service-card__icon-image"></span>
+ *       <div class="service-card__heading">
+ *         <h3 class="card__title">Name</h3>
+ *         <p class="card__meta">address</p>
+ *       </div>
+ *     </div>
+ *     <p class="card__text service-card__description">...</p>
+ *     <div class="service-card__footer">
+ *       <span class="service-status service-status--online">Online</span>
+ *       <span class="card__meta">Owner</span>
+ *     </div>
+ *   </div>
+ *
+ * The status uses the Service Status component unchanged.
+ */
+
+.service-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--rs-space-sm);
+  margin-bottom: var(--rs-space-xs);
+}
+
+/* Lets the name and address shrink and wrap next to the icon */
+
+.service-card__heading {
+  min-width: 0;
+}
+
+/*
+ * No icon or avatar size token exists yet; the large control height
+ * matches the two lines of text beside it
+ */
+
+.service-card__icon {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  width: var(--rs-size-control-md);
+  height: var(--rs-size-control-md);
+
+  background-color: var(--rs-color-surface-page);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-sm);
+
+  overflow: hidden;
+}
+
+.service-card__icon-image {
+  width: 100%;
+  height: 100%;
+
+  object-fit: contain;
+}
+
+/* Two lines at most, so cards in a grid stay the same height */
+
+.service-card__description {
+  display: -webkit-box;
+
+  overflow: hidden;
+
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+/* Pinned to the bottom, so footers line up when cards in a row stretch to
+   the same height */
+
+.service-card__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--rs-space-sm);
+  padding-top: var(--rs-space-sm);
+  margin-top: auto;
+}

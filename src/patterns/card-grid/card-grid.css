@@ -1,0 +1,77 @@
+/*
+ * Pattern: arranges cards in equal columns. Owns layout only; the cards
+ * inside keep their own component styles and fill their column.
+ *
+ *   <ul class="card-grid card-grid--3">
+ *     <li class="card-grid__item"><div class="card">...</div></li>
+ *   </ul>
+ *
+ *   .card-grid--2, --3, --4   the most columns; extra cards wrap onto
+ *                             new rows
+ *
+ * A list, so screen readers announce how many cards there are. Cards in
+ * a row stretch to the same height.
+ *
+ * Columns are never narrower than --rs-card-grid-column-min-width. When
+ * there isn't room for the full number, the grid drops columns one at a
+ * time, down to one. It responds to the space the grid has, not the
+ * screen, so it works the same in a sidebar or drawer.
+ */
+
+.card-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--rs-space-md);
+}
+
+/*
+ * Each column is the larger of the minimum width and an even share of
+ * the row (the width less the gaps, divided by the most columns).
+ * min(100%, ...) stops a single column overflowing a container narrower
+ * than the minimum.
+ */
+
+.card-grid--2 {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        min(100%, var(--rs-card-grid-column-min-width)),
+        calc((100% - var(--rs-space-md)) / 2)
+      ),
+      1fr
+    )
+  );
+}
+
+.card-grid--3 {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        min(100%, var(--rs-card-grid-column-min-width)),
+        calc((100% - 2 * var(--rs-space-md)) / 3)
+      ),
+      1fr
+    )
+  );
+}
+
+.card-grid--4 {
+  grid-template-columns: repeat(
+    auto-fill,
+    minmax(
+      max(
+        min(100%, var(--rs-card-grid-column-min-width)),
+        calc((100% - 3 * var(--rs-space-md)) / 4)
+      ),
+      1fr
+    )
+  );
+}
+
+/* A grid item, so the card inside fills the cell's width and height */
+
+.card-grid__item {
+  display: grid;
+}

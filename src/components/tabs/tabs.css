@@ -1,0 +1,170 @@
+/*
+ * Tabs: a row of options where one is selected. The selected tab looks
+ * like the primary button, using its tokens, so the two stay in step.
+ *
+ *   <nav class="tabs tabs--pill" aria-label="Sections">
+ *     <a class="tabs__tab" href="..." aria-current="page">Overview</a>
+ *     <a class="tabs__tab" href="...">Files</a>
+ *   </nav>
+ *
+ *   .tabs--pill   tabs in a track; the selected one is filled
+ *   .tabs--text   tabs on a line; the selected one is underlined
+ *
+ *   .tabs__tab    a link or button
+ *   .tabs__icon   optional <svg> before the label
+ *   .tabs__count  optional number after the label
+ *
+ * The selected tab is set with ARIA, never a class, so what people see
+ * and what screen readers announce can't disagree. Use the attribute
+ * that fits what the tabs do:
+ *
+ *   aria-current="page"     links to other pages or views
+ *   aria-pressed="true"     toggle buttons, such as a theme switch
+ *   aria-selected="true"    role="tab" buttons that show a tab panel;
+ *                           these also need arrow-key handling in JS
+ *
+ * Tabs are the size of a small button. In the pill track, the bar is the
+ * height of a large button.
+ */
+
+.tabs {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rs-space-xs);
+}
+
+.tabs__tab {
+  position: relative;
+
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  height: var(--rs-size-control-sm);
+  gap: var(--rs-space-xs);
+  padding: 0 var(--rs-space-sm);
+
+  background-color: transparent;
+  border-radius: var(--rs-radius-xs);
+
+  font-size: var(--rs-font-size-sm);
+  font-weight: var(--rs-font-weight-semibold);
+  line-height: var(--rs-line-height-body);
+  color: var(--rs-color-text-subtle);
+  text-decoration: none;
+  white-space: nowrap;
+
+  cursor: pointer;
+}
+
+.tabs__tab:hover {
+  color: var(--rs-color-text-strong);
+}
+
+.tabs__tab:focus-visible {
+  outline: var(--rs-border-width-md) solid var(--rs-color-focus);
+  outline-offset: var(--rs-border-width-sm);
+}
+
+.tabs__icon {
+  flex-shrink: 0;
+  width: var(--rs-size-icon-md);
+  height: var(--rs-size-icon-md);
+
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Lighter than the label, in the same colour, so it reads on any tab */
+
+.tabs__count {
+  font-weight: var(--rs-font-weight-regular);
+}
+
+/*
+ * Text and pill rules never apply to the same tab. Text comes first so
+ * each selector follows the less specific ones it could override.
+ */
+
+/*
+ * Text: tabs on a full-width line, with the selected one underlined in
+ * the primary button's colour. The underline sits over the line.
+ */
+
+.tabs--text {
+  display: flex;
+  gap: var(--rs-space-sm);
+
+  border-bottom: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+}
+
+.tabs--text .tabs__tab {
+  height: var(--rs-size-control-md);
+
+  border-radius: 0;
+}
+
+.tabs--text .tabs__tab::after {
+  content: "";
+
+  position: absolute;
+  inset: auto 0 calc(-1 * var(--rs-border-width-sm));
+
+  height: var(--rs-border-width-md);
+
+  background-color: transparent;
+}
+
+.tabs--text
+  .tabs__tab:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-selected="true"]
+  ) {
+  color: var(--rs-color-text-strong);
+}
+
+.tabs--text
+  .tabs__tab:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-selected="true"]
+  )::after {
+  background-color: var(--rs-btn-primary-bg);
+}
+
+/* Pill: a track around the tabs, with the selected one filled */
+
+.tabs--pill {
+  padding: var(--rs-space-xs);
+
+  background-color: var(--rs-color-surface-raised);
+  border: var(--rs-border-width-sm) solid var(--rs-color-border-default);
+  border-radius: var(--rs-radius-sm);
+}
+
+.tabs--pill .tabs__tab:hover {
+  background-color: var(--rs-color-surface-hover);
+}
+
+.tabs--pill
+  .tabs__tab:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-selected="true"]
+  ) {
+  background-color: var(--rs-btn-primary-bg);
+
+  color: var(--rs-btn-primary-text);
+}
+
+.tabs--pill
+  .tabs__tab:is(
+    [aria-current="page"],
+    [aria-pressed="true"],
+    [aria-selected="true"]
+  ):hover {
+  background-color: var(--rs-btn-primary-bg-hover);
+}

@@ -1,0 +1,49 @@
+/*
+ * Collection card: a group of assets, such as a folder or board, with a
+ * preview of what's in it. Built on .card with .card--interactive, as it
+ * opens the collection; the image frames are .card__media. This file
+ * adds only the preview grid and the details layout.
+ *
+ *   <a class="card card--interactive collection-card" href="...">
+ *     <div class="collection-card__preview">
+ *       <span class="card__media collection-card__main">...</span>
+ *       <span class="card__media">...</span>  up to three more
+ *     </div>
+ *     <div class="collection-card__details">
+ *       <h3 class="card__title">Name</h3>
+ *       <p class="card__meta collection-card__end">11 assets</p>
+ *       <p class="card__meta">4 projects</p>
+ *       <p class="card__meta collection-card__end">8 Apr</p>
+ *     </div>
+ *   </a>
+ *
+ * Each frame holds a .card__media-image, or a .card__media-icon when
+ * there's no image to show.
+ */
+
+/* One large image on the left, three small ones stacked on the right */
+
+.collection-card__preview {
+  display: grid;
+  grid-template: repeat(3, 1fr) / 3fr 1fr;
+  aspect-ratio: 2 / 1;
+  gap: var(--rs-space-xs);
+  margin-bottom: var(--rs-space-xs);
+}
+
+.collection-card__main {
+  grid-row: 1 / -1;
+}
+
+/* Name and summary on the left, count and date on the right */
+
+.collection-card__details {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  column-gap: var(--rs-space-sm);
+}
+
+.collection-card__end {
+  text-align: end;
+}
